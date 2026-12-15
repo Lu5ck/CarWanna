@@ -86,7 +86,10 @@ function CWTitleVehicle.generateTooltip(pinkslip)
 
     if CWTitleVehicle.getSandbox().ShowAllParts and pinkSlipModData["Parts"] then
         for part, partData in pairs(pinkSlipModData["Parts"]) do
-            pinkslipRecords = pinkslipRecords .. getText("IGUI_VehiclePart" .. part) .. " " .. tostring(partData.Condition) .. "%\n"
+            -- Hidden parts are not shown to players, missing ones are counted above.
+            if not partData.Hidden and not partData.Missing and partData.Condition then
+                pinkslipRecords = pinkslipRecords .. getText("IGUI_VehiclePart" .. part) .. " " .. tostring(partData.Condition) .. "%\n"
+            end
         end
     end
 

@@ -240,28 +240,27 @@ function CWTitleVehicle.inspectVehicle(player, vehicle, quiet)
                 if not CWTitleVehicle.PartWhitelist[partId] then
                     table.insert(report.missingParts, partId)
                 end
-            else
+            elseif part:getCondition() < minCondition and not CWTitleVehicle.PartWhitelist[partId] then
                 -- Part with damage
-                if part:getCondition() < minCondition and not CWTitleVehicle.PartWhitelist[partId] then
-                    table.insert(report.brokenParts, partId)
-                end
-                -- Container not empty
-                local container = part:getItemContainer()
-                if container and not container:getItems():isEmpty() then
-                    table.insert(report.containerHasItems, partId)
-                end
+                table.insert(report.brokenParts, partId)
             end
         end
+
+        -- Items are never stored on the pinkslip, every part (hidden ones too) must be empty.
+        local container = part:getItemContainer()
+        local deviceData = part:getDeviceData()
+        if (container and not container:getItems():isEmpty()) or (deviceData and deviceData:hasMedia()) then
+            table.insert(report.containerHasItems, partId)
+        end
     end
+
+    local animals = vehicle:getAnimals()
+    report.hasAnimals = animals ~= nil and not animals:isEmpty()
 
     if #report.missingParts > 0 and sandbox.MustHaveAllParts then
         report.notAvailable = true
     end
     if #report.brokenParts > 0 then
-        report.notAvailable = true
-    end
-    if #report.containerHasItems > 0 and sandbox.MustClearInventory then
-        report.itemsBlock = true
         report.notAvailable = true
     end
 
@@ -274,6 +273,13 @@ function CWTitleVehicle.inspectVehicle(player, vehicle, quiet)
     if report.notAvailable and sandbox.AdminOverride and CWTitleVehicle.isAdmin(player) then
         report.adminOverride = true
         report.notAvailable = false
+    end
+
+    -- Always on and not covered by the admin override: anything left inside would be deleted.
+    if #report.containerHasItems > 0 or report.hasAnimals then
+        report.itemsBlock = true
+        report.adminOverride = nil
+        report.notAvailable = true
     end
 
     return report
@@ -294,8 +300,11 @@ function CWTitleVehicle.buildSpawnRequest(player, pinkslip)
     local request = { type = modData.VehicleID }
 
     if modData.Parts then
-        -- Player created pinkslip
+        -- Player created pinkslip (see CWVehicleData.lua)
         request.parts = modData.Parts
+        request.fullstate = (tonumber(modData.CWDataVersion) or 1) >= 2
+        request.state = modData.State
+        request.moddata = modData.VehicleModData
     else
         -- Premade pinkslip
         if type(modData.Condition) == "number" then
@@ -332,6 +341,12 @@ function CWTitleVehicle.buildSpawnRequest(player, pinkslip)
     end
     if type(modData.EngineQuality) == "number" then
         request.enginequality = modData.EngineQuality
+    end
+    if type(modData.EngineLoudness) == "number" then
+        request.engineloudness = modData.EngineLoudness
+    end
+    if type(modData.EnginePower) == "number" then
+        request.enginepower = modData.EnginePower
     end
     if type(modData.Rust) == "number" then
         request.rust = modData.Rust

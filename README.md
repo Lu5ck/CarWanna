@@ -84,6 +84,8 @@ Item parameters control the spawn conditions of the vehicle:
         TirePSI = 30,               /* Optional Default: random, tire pressure */
         Battery = 1,                /* Optional Default: random, battery charge from 0 to 1 */
         EngineQuality = 100,        /* Optional Default: random */
+        EngineLoudness = 37,        /* Optional Default: from the vehicle script */
+        EnginePower = 3600,         /* Optional Default: from the vehicle script */
         isBlacklisted = true,       /* These items will not spawn in the loot tables when pinkslip loot is enabled */
         LootChance = 1,             /* Optional Default: 1, weight in the loot tables */
         Skin = 0,                   /* Optional: which skin the vehicle spawns with, not setting this will randomize the skin */
@@ -93,7 +95,22 @@ Naming convention for items is `VehicleName` or `VehicleName#` where the # is th
 Only items in the `PinkSlip` module are added to the loot tables.
 
 ## Vehicle registration
-With `Enable Vehicle Registration` on, players can right click a vehicle and pick **Create PinkSlip** to turn it back into a pinkslip (`Base.AutoTitle`). The server checks the vehicle again before the pinkslip is made, so the sandbox requirements (key, parts, condition, empty containers, blacklist) can not be skipped by a modified client.
+With `Enable Vehicle Registration` on, players can right click a vehicle and pick **Create PinkSlip** to turn it back into a pinkslip (`Base.AutoTitle`). The server checks the vehicle again before the pinkslip is made, so the sandbox requirements (key, parts, condition, blacklist) can not be skipped by a modified client.
+
+The vehicle must be empty: no items in any container (hidden parts included), no tape or CD in the radio and no animals. This is always on and the admin override does not skip it, because items are never stored on the pinkslip.
+
+A player made pinkslip records the whole vehicle and **Claim Vehicle** puts it back:
+- model, skin, color, rust and blood
+- every part, hidden (`nodisplay`) parts included: the installed item type, missing parts, condition, gas/air/fluid amounts, battery charge and the mechanic skill of the installer
+- details of each part item: times repaired, custom name, color and weight, its mod data
+- mod data on the vehicle and on each part, so data other mods keep there comes back
+- doors (open, locked, lock broken), windows (open), headlight focus, radio settings and presets
+- headlights, lightbar and siren, alarm, hotwired and broken hotwiring, the mechanics id (so parts can not be reinstalled for experience again), and whether the vehicle was entered or moved before
+- engine quality, loudness and power
+
+Keys are not recorded: the player's key is taken and a new key is made for the new vehicle. The new vehicle gets a new vehicle id.
+
+`Fix Nodisplay Parts` only applies to premade pinkslips, the `spawnVehicle` command and pinkslips made by older versions that did not record hidden parts.
 
 ## Tools
 The `Tools` folder holds the PowerShell generators used to build pinkslip definitions. The ConfigGenerator emits Build 42 item syntax; the shop/recipe generators in `CSV2Recipe` still emit Build 41 `recipe` blocks.

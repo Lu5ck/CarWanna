@@ -117,8 +117,10 @@ local function buildTooltipText(vehicle, report)
         text = addPartLines(text, getText("Tooltip_CW_Repair") .. (sandbox.MinmumCondition or 100) .. "%", report.brokenParts, "<RGB:1,0,0> ")
     end
     if #report.containerHasItems > 0 then
-        local itemColor = report.itemsBlock and "<RGB:1,0,0> " or "<RGB:1,1,0> "
-        text = addPartLines(text, getText("Tooltip_CW_HasItems"), report.containerHasItems, itemColor)
+        text = addPartLines(text, getText("Tooltip_CW_HasItems"), report.containerHasItems, "<RGB:1,0,0> ")
+    end
+    if report.hasAnimals then
+        text = text .. " <LINE> <LINE> <RGB:1,0,0> " .. getText("Tooltip_CW_HasAnimals")
     end
 
     if report.blacklisted then

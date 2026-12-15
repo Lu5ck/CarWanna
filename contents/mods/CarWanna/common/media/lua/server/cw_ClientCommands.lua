@@ -61,6 +61,7 @@
 if isClient() then return end
 
 require "CWShared"
+require "CWVehicleData"
 
 CWTitleVehicle = CWTitleVehicle or {}
 CW_fueltankPartNames = {"1000FuelTank","500FuelTank"}
@@ -74,31 +75,6 @@ local noise = function(msg)
         print('[CarWanna]: '..msg)
     end
 end
---[[
-  public void setEngineFeature(int var1, int var2, int var3) {
-      this.engineQuality = PZMath.clamp(var1, 0, 100);
-      this.engineLoudness = (int)((float)var2 / 2.7F);
-      this.enginePower = var3;
-
-         byte var6 = 100;
-         int var7 = (int)((double)var1.getEngineLoudness() * SandboxOptions.getInstance().ZombieAttractionMultiplier.getValue());
-         int var5 = (int)var1.getEngineForce();
-         this.vehicle.setEngineFeature(var6, var7, var5);
-         this.vehicle.transmitEngine();
-   }
-   ]]--
-local function setEngineQuality(vehicle, engineQuality)
-    engineQuality = math.max(engineQuality, 0)
-    engineQuality = math.min(engineQuality, 100)
-
-    local engineLoudness = vehicle:getScript():getEngineLoudness() or 100
-    engineLoudness = engineLoudness * (SandboxVars.ZombieAttractionMultiplier or 1)
-
-    local enginePower = vehicle:getScript():getEngineForce()
-    vehicle:setEngineFeature(engineQuality, engineLoudness, enginePower)
-    vehicle:transmitEngine()
-end
-
 -- Give the vehicle key to the player (B42: the server owns the inventory).
 local function giveKey(player, car, sq)
     local newCarKey = car:createVehicleKey()
@@ -141,6 +117,75 @@ local function addVehicle(args, sq)
     if not car then return nil end
     -- addVehicleDebug does not add the vehicle to the world when the spot is invalid.
     return getVehicleById(car:getId())
+end
+
+-- Hidden ("nodisplay") parts on vehicles that have no recorded data for them.
+local function fixHiddenPart(car, part)
+    if CWTitleVehicle.getSandbox().FixNodisplay then
+        part:setCondition(100)
+        car:transmitPartCondition(part)
+    end
+    noise("Skipping " .. part:getId() .. ", since its set to nodisplay")
+end
+
+-- Visible parts of a vehicle spawned from a premade pinkslip or the spawnVehicle command.
+local function premadePart(car, part, args)
+    local partId = part:getId()
+    if not (part:getItemType() and not part:getItemType():isEmpty()) then
+        -- A part that can not be removed
+        if args.condition then
+            part:setCondition(args.condition)
+            car:transmitPartCondition(part)
+        end
+        return
+    end
+
+    local item = part:getInventoryItem()
+    if not item then
+        return
+    end
+
+    local container = part:getItemContainer()
+    if container and not container:getItems():isEmpty() and args.clear then
+        container:removeAllItems()
+    end
+
+    if args.condition then
+        part:setCondition(args.condition)
+        item:setCondition(args.condition)
+        car:transmitPartCondition(part)
+    end
+
+    if part:getDoor() and part:getDoor():isLockBroken() then
+        noise("Fixing door at " .. partId)
+        part:getDoor():setLockBroken(false)
+        car:transmitPartDoor(part)
+    end
+
+    --This should set the charge on all "battery" items like the 3 on the KI5 Generator
+    if item:IsDrainable() and args.battery and string.find(partId, "Battery") then
+        item:setCurrentUsesFloat(args.battery)
+        car:transmitPartUsedDelta(part)
+    end
+
+    --This part holds fluids of some type and isn't a real container
+    if part:isContainer() and not container then
+        local wheelIndex = part:getWheelIndex()
+        if partId == "GasTank" then
+            if args.gastank then
+                part:setContainerContentAmount(math.min(args.gastank, part:getContainerCapacity()))
+            end
+        elseif wheelIndex ~= -1 then
+            if args.tirepsi then
+                part:setContainerContentAmount(math.min(args.tirepsi, part:getContainerCapacity()))
+                car:setTireInflation(wheelIndex, part:getContainerContentAmount() / part:getContainerCapacity())
+            end
+        elseif args.othertank then
+            part:setContainerContentAmount(math.min(args.othertank, part:getContainerCapacity()))
+        end
+    end
+
+    car:transmitPartModData(part)
 end
 
 --[[
@@ -194,202 +239,48 @@ function Commands.spawnVehicle(player, args)
         car:transmitColorHSV()
     end
 
-    if args.enginequality then
-        setEngineQuality(car,args.enginequality)
-    end
-
     --This repairs all parts on vehicles and also adds all upgrades since "missing" upgrades are parts with 0 health...
     if args.upgrade then
         car:repair()
     end
+
     --
     --Main part loop
     --
-    for i = 0, car:getPartCount() -1
-    do
+    for i = 0, car:getPartCount() - 1 do
         local part = car:getPartByIndex(i)
         local partId = part:getId()
-        if part:getCategory() ~= "nodisplay" then
-        --
-        -- Visible parts that a player can repair.
-        --
-            if part:getItemType() and not part:getItemType():isEmpty() then
-            --This is a "real" part
-                if args.parts then
-                    --
-                    -- New Base.AutoTitle pinkslips, these items are player created.
-                    --
-                    local partdata = args.parts[partId]
-                    if partdata then
-                        if part:getInventoryItem() and part:getInventoryItem():getFullType() == partdata["Item"] then
-                           noise(partdata["Item"].." already installed.")
-                        else
-
-                            if part:getInventoryItem() then
-                                noise("swapping "..part:getInventoryItem():getFullType().." for "..partdata["Item"])
-                                part:setInventoryItem(nil)
-                                car:transmitPartItem(part)
-                            else
-                                noise("Installing "..partdata["Item"])
-                            end
-
-                            local item = instanceItem(partdata["Item"])
-                            if item then
-                                part:setInventoryItem(item)
-                                local tbl = part:getTable("install")
-                                if tbl and tbl.complete then
-                                    VehicleUtils.callLua(tbl.complete, car, part)
-                                end
-                                car:transmitPartItem(part)
-                            else
-                                print("[CarWanna]: Part item "..tostring(partdata["Item"]).." does not exist, "..partId.." left empty.")
-                            end
-                        end
-
-                        if part:getInventoryItem() then
-                            --At this point we should have a InventoryItem on part and can safely do stuff.
-                            part:setCondition(partdata["Condition"])
-                            car:transmitPartCondition(part)
-
-                            --fix this bullshit.
-                            if part:getDoor() and part:getDoor():isLockBroken() then
-                                noise("Fixing door at "..partId)
-                                part:getDoor():setLockBroken(false)
-                                car:transmitPartDoor(part)
-                            end
-
-                            --Parts that hold things, typically spawn with stuff, we'll need to clear those things.
-                            local container = part:getItemContainer()
-                            if container and container:getItems():size() ~= 0 and args.clear then
-                                container:removeAllItems()
-                            end
-
-                            --Parts are like the avatar they can hold things like gas, air, fire, earth and water
-                            local content = partdata["Content"]
-                            if content then
-                                part:setContainerContentAmount(content)
-                                local wheelIndex = part:getWheelIndex()
-                                if wheelIndex ~= -1 then
-                                    noise("Setting tire pressure at index "..wheelIndex)
-                                    car:setTireInflation(wheelIndex, part:getContainerContentAmount() / part:getContainerCapacity())
-                                end
-                            end
-                            --So far the only thing i found using Delta is batteries, so its kinda sort of but not really safe to say these are for batteries.
-                            local delta = partdata["Delta"]
-                            if delta and part:getInventoryItem():IsDrainable() then
-                                part:getInventoryItem():setCurrentUsesFloat(delta)
-                                car:transmitPartUsedDelta(part)
-                            end
-                            --This wasn't required to work previously but vanilla does this so let's do that just in case.
-                            car:transmitPartModData(part)
-                        end
-                    else
-                        noise("removing "..partId..", part does not exist on pinkslip.")
-                        part:setInventoryItem(nil)
-                        --Make advanced vehicles like KI5 work
-                        local tbl = part:getTable("uninstall")
-                        if tbl and tbl.complete then
-                            VehicleUtils.callLua(tbl.complete, car, part)
-                        end
-                        car:transmitPartItem(part)
-                    end
-                    --
-                    -- end of player pinkslip
-                    --
-                else
-                    --
-                    -- Precreated pinkslips end up in here.
-                    --
-                    local item = part:getInventoryItem()
-                    if item then
-                    --
-                    -- This part is "installed" on our vehicle.
-                    --
-
-                       local container = part:getItemContainer()
-                        if container and container:getItems():size() ~= 0 and args.clear then
-                            container:removeAllItems()
-                        end
-
-                        if args.condition then
-                            part:setCondition(args.condition)
-                            item:setCondition(args.condition)
-                            car:transmitPartCondition(part)
-                        end
-
-
-                        if part:getDoor() and part:getDoor():isLockBroken() then
-                            noise("Fixing door at "..partId)
-                            part:getDoor():setLockBroken(false)
-                            car:transmitPartDoor(part)
-                        end
-
-                        --This should set the charge on all "battery" items like the 3 on the KI5 Generator
-                        if item:IsDrainable() and args.battery and string.find(partId, "Battery") then
-                            item:setCurrentUsesFloat(args.battery)
-                            car:transmitPartUsedDelta(part)
-                        end
-
-                        --This part holds fluids of some type and isn't a real container
-                        if part:isContainer() and not container then
-                            local wheelIndex = part:getWheelIndex()
-                            if partId == "GasTank" then
-                                if args.gastank then
-                                    part:setContainerContentAmount(math.min(args.gastank,part:getContainerCapacity()))
-                                end
-                            elseif wheelIndex ~= -1 then
-                                if  args.tirepsi then
-                                    part:setContainerContentAmount(math.min(args.tirepsi,part:getContainerCapacity()))
-                                    car:setTireInflation(wheelIndex, part:getContainerContentAmount() / part:getContainerCapacity())
-                                end
-                            elseif args.othertank then
-                                part:setContainerContentAmount(math.min(args.othertank,part:getContainerCapacity()))
-                            end
-                        end
-
-                        car:transmitPartModData(part)
-                    --
-                    -- End of "installed" parts
-                    --
-                    end
-                    --
-                    -- End of Precreated pinkslips
-                    --
-                end
-            --End of real parts with real items.
-            else
-            --This is a part that can not be removed, we should have a condition for it if not its probably something we cant repair.
-                if args.condition then
-                    part:setCondition(args.condition)
-                    car:transmitPartCondition(part)
-                elseif args.parts and args.parts[partId] then
-                    local newcondition = args.parts[partId]["Condition"] or nil
-                    if newcondition then
-                        part:setCondition(newcondition)
-                        car:transmitPartCondition(part)
-                    end
-                end
-            --
-            --End of parts we can not remove.
-            --
+        local hidden = part:getCategory() == "nodisplay"
+        if args.parts then
+            -- Player made pinkslip (Base.AutoTitle), see CWVehicleData.lua
+            local partdata = args.parts[partId]
+            if partdata then
+                CWTitleVehicle.restorePart(car, part, partdata, args.clear, args.fullstate)
+            elseif hidden then
+                -- Pinkslip made before hidden parts were recorded
+                fixHiddenPart(car, part)
+            elseif part:getItemType() and not part:getItemType():isEmpty() then
+                -- Part was not on the vehicle
+                CWTitleVehicle.removePartItem(car, part)
             end
-        --
-        -- End of visible parts
-        --
+        elseif hidden then
+            fixHiddenPart(car, part)
         else
-        --
-        -- These parts are hidden from the mechanic overlay.
-        --
-            if CWTitleVehicle.getSandbox().FixNodisplay then
-                part:setCondition(100)
-                car:transmitPartCondition(part)
-            end
-            noise("Skipping "..partId..", since its set to nodisplay ")
+            premadePart(car, part, args)
         end
     end
     --
     --End main part loop
     --
+
+    -- Radios need the battery, so they come after the parts.
+    if args.parts then
+        CWTitleVehicle.restoreDevices(car, args.parts)
+    end
+
+    if args.enginequality or args.engineloudness or args.enginepower then
+        CWTitleVehicle.setEngine(car, args.enginequality or car:getEngineQuality(), args.engineloudness, args.enginepower)
+    end
 
     if args.rust then
         car:setRust(args.rust)
@@ -397,18 +288,10 @@ function Commands.spawnVehicle(player, args)
     end
 
     if args.blood then
-        if args.blood.f > 0 then
-            car:setBloodIntensity("Front",args.blood.f)
-        end
-        if args.blood.b > 0 then
-            car:setBloodIntensity("Rear",args.blood.b)
-        end
-        if args.blood.l > 0 then
-            car:setBloodIntensity("Left",args.blood.l)
-        end
-        if args.blood.r > 0 then
-            car:setBloodIntensity("Right",args.blood.r)
-        end
+        car:setBloodIntensity("Front", args.blood.f or 0)
+        car:setBloodIntensity("Rear", args.blood.b or 0)
+        car:setBloodIntensity("Left", args.blood.l or 0)
+        car:setBloodIntensity("Right", args.blood.r or 0)
         car:transmitBlood()
     end
 
@@ -417,6 +300,12 @@ function Commands.spawnVehicle(player, args)
     elseif car:isHotwired() then
         car:setHotwired(false)
     end
+
+    -- Lights, alarm, mechanics id and other vehicle wide state
+    CWTitleVehicle.restoreVehicleState(car, args.state)
+    -- Other mods' data on the vehicle
+    CWTitleVehicle.restoreVehicleModData(car, args.moddata)
+
     --Create a key and give it to the player..
     if args.makekey then
         giveKey(player, car, sq)
@@ -447,7 +336,7 @@ function Commands.spawnVehicleLegacy(player, args)
     if not car then return nil end
 
     if args.enginequality then
-        setEngineQuality(car,args.enginequality)
+        CWTitleVehicle.setEngine(car, args.enginequality)
     end
 
     --This repairs all parts on vehicles and also adds all upgrades since "missing" upgrades are parts with 0 health...

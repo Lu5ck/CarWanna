@@ -11,6 +11,7 @@
 --]]
 require "TimedActions/ISBaseTimedAction"
 require "CWShared"
+require "CWVehicleData"
 
 CWCreateVehicleTitle = ISBaseTimedAction:derive("CWCreateVehicleTitle")
 
@@ -67,76 +68,6 @@ local function removeItem(item)
     end
 end
 
--- Record everything needed to rebuild the vehicle on the pinkslip.
-local function recordVehicle(pinkSlipModData, vehicle)
-    pinkSlipModData["VehicleID"] = vehicle:getScript():getFullName()
-    pinkSlipModData["VehicleName"] = CWTitleVehicle.getVehicleName(vehicle)
-    pinkSlipModData["Skin"] = vehicle:getSkinIndex()
-    pinkSlipModData["Rust"] = vehicle:getRust()
-    pinkSlipModData["BloodF"] = vehicle:getBloodIntensity("Front")
-    pinkSlipModData["BloodB"] = vehicle:getBloodIntensity("Rear")
-    pinkSlipModData["BloodL"] = vehicle:getBloodIntensity("Left")
-    pinkSlipModData["BloodR"] = vehicle:getBloodIntensity("Right")
-
-    pinkSlipModData["ColorH"] = vehicle:getColorHue()
-    pinkSlipModData["ColorS"] = vehicle:getColorSaturation()
-    pinkSlipModData["ColorV"] = vehicle:getColorValue()
-
-    pinkSlipModData["HotWired"] = vehicle:isHotwired()
-    pinkSlipModData["EngineQuality"] = vehicle:getEngineQuality()
-
-    pinkSlipModData["Parts"] = pinkSlipModData["Parts"] or {}
-    local pinkSlipPartData = pinkSlipModData["Parts"]
-
-    local missingParts = 0
-    local brokenParts = 0
-
-    for i = 0, vehicle:getPartCount() - 1 do
-        local part = vehicle:getPartByIndex(i)
-        local partItem = part:getInventoryItem()
-        local partId = part:getId()
-        local partCondition = part:getCondition()
-
-        --Visible Parts we can repair
-        if part:getCategory() ~= "nodisplay" then
-            --Vehicle parts with inventory items we can remove
-            if part:getItemType() and not part:getItemType():isEmpty() then
-                if partItem then
-                    pinkSlipPartData[partId] = {}
-                    pinkSlipPartData[partId]["Condition"] = partItem:getCondition()
-                    pinkSlipPartData[partId]["Item"] = partItem:getFullType()
-
-                    --This part holds fluids
-                    if part:isContainer() and not part:getItemContainer() then
-                        pinkSlipPartData[partId]["Content"] = part:getContainerContentAmount()
-                    end
-                    --This is a battery
-                    if partItem:IsDrainable() then
-                        pinkSlipPartData[partId]["Delta"] = partItem:getCurrentUsesFloat()
-                    end
-                    --Count Broken parts
-                    if partCondition < 100 or partItem:getCondition() < 100 then
-                        brokenParts = brokenParts + 1
-                    end
-                else
-                    --Part not installed, mark it on the pinkSlip
-                    missingParts = missingParts + 1
-                end
-            --Vehicle parts with out items.
-            else
-                pinkSlipPartData[partId] = {}
-                pinkSlipPartData[partId]["Condition"] = partCondition
-                if partCondition < 100 then
-                    brokenParts = brokenParts + 1
-                end
-            end
-        end
-    end
-
-    pinkSlipModData["Missing"] = missingParts
-    pinkSlipModData["Broken"] = brokenParts
-end
-
 function CWCreateVehicleTitle:complete()
     local character = self.character
     local vehicle = self.vehicle
@@ -157,7 +88,7 @@ function CWCreateVehicleTitle:complete()
     end
 
     local pinkSlipModData = pinkSlip:getModData()
-    recordVehicle(pinkSlipModData, vehicle)
+    CWTitleVehicle.recordVehicle(pinkSlipModData, vehicle)
     pinkSlip:setName("PinkSlip: " .. pinkSlipModData["VehicleName"] .. " (used)")
     pinkSlip:setCustomName(true)
 
