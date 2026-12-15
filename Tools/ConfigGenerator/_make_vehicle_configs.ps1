@@ -39,7 +39,7 @@ function Get-AutoTitle
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: $friendlyName,
         VehicleID = $module.$vehicleID,$skinId
@@ -51,7 +51,7 @@ function Get-AutoTitle
         TirePSI = 100,
         Battery = 1,
         HasKey = true,
-        Tags = PinkSlip,$isBlacklisted
+        Tags = carwanna:pinkslip,$isBlacklisted
     }
 
 "@

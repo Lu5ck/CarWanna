@@ -1,0 +1,8 @@
+name=CarWanna
+id=CW
+description=Multiplayer Vehicle Spawning Library
+poster=poster.png
+icon=icon.png
+category=vehicle
+author=Xyberviri
+versionMin=42.0

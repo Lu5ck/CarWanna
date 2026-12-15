@@ -8,7 +8,7 @@ module PinkSlip {
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Chevalier Nyala,
         VehicleID = Base.CarLights,
@@ -23,7 +23,7 @@ module PinkSlip {
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Chevalier Nyala (Police),
         VehicleID = Base.CarLightsPolice,
@@ -32,14 +32,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item CarLuxury
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Mercia Lang 4000,
         VehicleID = Base.CarLuxury,
@@ -48,14 +48,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item CarNormal
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Chevalier Nyala,
         VehicleID = Base.CarNormal,
@@ -64,14 +64,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item CarStationWagon
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Chevalier Cerise Wagon,
         VehicleID = Base.CarStationWagon,
@@ -80,14 +80,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item CarStationWagon2
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Chevalier Cerise Wagon 2,
         VehicleID = Base.CarStationWagon2,
@@ -96,14 +96,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item CarTaxi
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Taxi,
         VehicleID = Base.CarTaxi,
@@ -112,14 +112,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item CarTaxi2
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Taxi 2,
         VehicleID = Base.CarTaxi2,
@@ -128,14 +128,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item ModernCar
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Dash Elite,
         VehicleID = Base.ModernCar,
@@ -144,14 +144,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item ModernCar02
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Chevalier Primani,
         VehicleID = Base.ModernCar02,
@@ -160,14 +160,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item ModernCar_ez
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: ModernCar_ez,
         VehicleID = Base.ModernCar_ez,
@@ -176,14 +176,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item ModernCar_Martin
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: ModernCar_Martin,
         VehicleID = Base.ModernCar_Martin,
@@ -192,14 +192,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item OffRoad
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Dash Rancher,
         VehicleID = Base.OffRoad,
@@ -208,14 +208,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item PickUpTruck
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Chevalier D6,
         VehicleID = Base.PickUpTruck,
@@ -224,14 +224,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item PickUpTruckLights
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Chevalier D6 Police,
         VehicleID = Base.PickUpTruckLights,
@@ -240,14 +240,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item PickUpTruckLightsFire
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Chevalier D6 Fire,
         VehicleID = Base.PickUpTruckLightsFire,
@@ -256,14 +256,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item PickUpTruckMccoy
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Chevalier D6,
         VehicleID = Base.PickUpTruckMccoy,
@@ -272,14 +272,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item PickUpVan
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Dash Bulldriver,
         VehicleID = Base.PickUpVan,
@@ -288,14 +288,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item PickUpVanLights
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Dash Bulldriver Lights,
         VehicleID = Base.PickUpVanLights,
@@ -304,14 +304,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item PickUpVanLightsFire
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Dash Bulldriver Fire,
         VehicleID = Base.PickUpVanLightsFire,
@@ -320,14 +320,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item PickUpVanLightsPolice
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Dash Bulldriver Police,
         VehicleID = Base.PickUpVanLightsPolice,
@@ -336,14 +336,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item PickUpVanMccoy
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Dash Bulldriver,
         VehicleID = Base.PickUpVanMccoy,
@@ -352,14 +352,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item SUV
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Franklin All-Terrain,
         VehicleID = Base.SUV,
@@ -368,14 +368,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item SmallCar
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Chevalier Dart,
         VehicleID = Base.SmallCar,
@@ -384,14 +384,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item SmallCar02
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Masterson Horizon,
         VehicleID = Base.SmallCar02,
@@ -400,14 +400,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item SportsCar
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Chevalier Cossette,
         VehicleID = Base.SportsCar,
@@ -416,14 +416,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item SportsCar_ez
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: SportsCar_ez,
         VehicleID = Base.SportsCar_ez,
@@ -432,14 +432,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item StepVan
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Chevalier Step Van,
         VehicleID = Base.StepVan,
@@ -448,14 +448,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item StepVan_Heralds
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: KY Heralds Chevalier Step Van,
         VehicleID = Base.StepVan_Heralds,
@@ -464,14 +464,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item StepVan_Scarlet
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Scarlet Chevalier Step Van,
         VehicleID = Base.StepVan_Scarlet,
@@ -480,14 +480,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item StepVanMail
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Mail Chevalier Step Van,
         VehicleID = Base.StepVanMail,
@@ -496,14 +496,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item StepVanRadio
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Radio Chevalier Step Van,
         VehicleID = Base.StepVanRadio,
@@ -512,14 +512,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item Trailer
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Trailer,
         VehicleID = Base.Trailer,
@@ -528,14 +528,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item TrailerAdvert
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Trailer (Advert),
         VehicleID = Base.TrailerAdvert,
@@ -544,14 +544,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item TrailerCover
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Trailer (Covered),
         VehicleID = Base.TrailerCover,
@@ -560,14 +560,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item Van
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Franklin Valuline,
         VehicleID = Base.Van,
@@ -576,14 +576,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item Van_KnoxDisti
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Knox Distillery Valuline,
         VehicleID = Base.Van_KnoxDisti,
@@ -592,14 +592,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item Van_LectroMax
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Lectro Max Valuline,
         VehicleID = Base.Van_LectroMax,
@@ -608,14 +608,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item Van_MassGenFac
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Mass GenFac Valuline,
         VehicleID = Base.Van_MassGenFac,
@@ -624,14 +624,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item Van_Transit
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Transit Valuline,
         VehicleID = Base.Van_Transit,
@@ -640,14 +640,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item VanAmbulance
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Ambulance,
         VehicleID = Base.VanAmbulance,
@@ -656,14 +656,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item VanRadio
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Radio Van,
         VehicleID = Base.VanRadio,
@@ -672,14 +672,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item VanRadio_3N
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: 3N Radio Van,
         VehicleID = Base.VanRadio_3N,
@@ -688,14 +688,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item VanSeats
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Franklin Valuline,
         VehicleID = Base.VanSeats,
@@ -704,14 +704,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item VanSpecial
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Franklin Valuline,
         VehicleID = Base.VanSpecial,
@@ -720,14 +720,14 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
     item VanSpiffo
     {
         DisplayCategory = CarWanna,
         Weight  = 0.1,
-        Type    = Normal,
+        ItemType = base:normal,
         Icon    = AutoTitle,
         DisplayName = PinkSlip: Spiffo Van,
         VehicleID = Base.VanSpiffo,
@@ -736,7 +736,7 @@ module PinkSlip {
         Condition = 100,
         GasTank = 100,
         HasKey = true,
-        Tags = PinkSlip,
+        Tags = carwanna:pinkslip,
     }
 
 

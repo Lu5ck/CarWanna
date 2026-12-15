@@ -1,0 +1,19 @@
+module Base {
+    item AutoForm
+    {
+        DisplayCategory = CarWanna,
+        ItemType = base:normal,
+        Weight = 0.1,
+        Icon = AutoForm,
+        WorldStaticModel = CW.AutoForm,
+    }
+    item AutoTitle
+    {
+        DisplayCategory = CarWanna,
+        ItemType = base:normal,
+        Weight = 0.1,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tags = carwanna:pinkslip,
+    }
+}
