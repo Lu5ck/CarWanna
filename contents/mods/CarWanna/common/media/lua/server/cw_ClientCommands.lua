@@ -104,8 +104,7 @@ function CWTitleVehicle.applyPremadePart(car, part, args)
     if not CWTitleVehicle.partHasItemType(part) then
         -- A part that can not be removed
         if args.condition then
-            part:setCondition(args.condition)
-            car:transmitPartCondition(part)
+            CWTitleVehicle.setPartCondition(car, part, args.condition)
         end
         return
     end
@@ -120,9 +119,7 @@ function CWTitleVehicle.applyPremadePart(car, part, args)
     end
 
     if args.condition then
-        part:setCondition(args.condition)
-        item:setCondition(args.condition)
-        car:transmitPartCondition(part)
+        CWTitleVehicle.setPartCondition(car, part, args.condition)
     end
 
     CWTitleVehicle.fixDoorLock(car, part)
@@ -295,8 +292,7 @@ function CWTitleVehicle.spawnVehicleLegacy(player, args)
         end
         --Repair parts that actually exist on the vehicle
         if type(args.condition) == "number" and part:getCondition() > 0 then
-            part:setCondition(args.condition)
-            car:transmitPartCondition(part)
+            CWTitleVehicle.setPartCondition(car, part, args.condition)
         end
     end
 

@@ -392,33 +392,49 @@ function CWTitleVehicle.fixDoorLock(car, part)
     end
 end
 
+--[[
+    Take the item off a part the way vanilla's uninstall action does
+    (ISUninstallVehiclePart:complete), without the skill roll: the part's
+    uninstall function gets the removed item, which is then discarded.
+    Returns the removed item.
+--]]
 function CWTitleVehicle.removePartItem(car, part)
-    if not part:getInventoryItem() then
-        return
+    local item = part:getInventoryItem()
+    if not item then
+        return nil
     end
-    CWTitleVehicle.noise("removing " .. part:getId() .. ", part is not on the pinkslip.")
+    CWTitleVehicle.noise("removing " .. item:getFullType() .. " from " .. part:getId())
+    if instanceof(item, "Radio") and item:getDeviceData() ~= nil then
+        if part:getDeviceData() == nil then
+            part:createSignalDevice()
+        end
+        item:getDeviceData():cloneDevicePresets(part:getDeviceData():getDevicePresets())
+    end
+    item:setItemCapacity(part:getContainerContentAmount())
     part:setInventoryItem(nil)
-    -- Make advanced vehicles like KI5 work
     local tbl = part:getTable("uninstall")
     if tbl and tbl.complete then
-        VehicleUtils.callLua(tbl.complete, car, part)
+        VehicleUtils.callLua(tbl.complete, car, part, item)
     end
     car:transmitPartItem(part)
+    return item
 end
 
-function CWTitleVehicle.installPartItem(car, part, fullType)
+--[[
+    Put a new item of fullType on a part the way vanilla's install action
+    does (ISInstallVehiclePart:complete), without the skill roll. A different
+    item already on the part is removed first, an item of the same type is
+    kept. mechanicSkill is the installer's skill, it limits how often the
+    part gives mechanics experience. Returns the item on the part.
+--]]
+function CWTitleVehicle.installPartItem(car, part, fullType, mechanicSkill)
     local current = part:getInventoryItem()
     if current and current:getFullType() == fullType then
         CWTitleVehicle.noise(fullType .. " already installed.")
         return current
     end
-
     if current then
-        CWTitleVehicle.noise("swapping " .. current:getFullType() .. " for " .. fullType)
-        part:setInventoryItem(nil)
-        car:transmitPartItem(part)
-    else
-        CWTitleVehicle.noise("Installing " .. fullType)
+        CWTitleVehicle.removePartItem(car, part)
     end
 
     local item = instanceItem(fullType)
@@ -426,13 +442,36 @@ function CWTitleVehicle.installPartItem(car, part, fullType)
         print("[CarWanna]: Part item " .. tostring(fullType) .. " does not exist, " .. part:getId() .. " left empty.")
         return nil
     end
-    part:setInventoryItem(item)
+    CWTitleVehicle.noise("Installing " .. fullType .. " on " .. part:getId())
+    if instanceof(item, "Radio") and item:getDeviceData() ~= nil then
+        if part:getDeviceData() == nil then
+            part:createSignalDevice()
+        end
+        part:getDeviceData():cloneDevicePresets(item:getDeviceData():getDevicePresets())
+    end
+    part:setInventoryItem(item, mechanicSkill or 0)
     local tbl = part:getTable("install")
     if tbl and tbl.complete then
         VehicleUtils.callLua(tbl.complete, car, part)
     end
     car:transmitPartItem(part)
     return item
+end
+
+--[[
+    Set a part's condition the way vanilla does (VehiclePart.repair and the
+    setPartCondition cheat): the part item's stats are worked out again, so
+    container capacity, suspension and muffler loudness follow the new
+    condition. The fluid amount is kept, cut down to a smaller capacity.
+--]]
+function CWTitleVehicle.setPartCondition(car, part, condition)
+    part:setCondition(condition)
+    local item = part:getInventoryItem()
+    if item then
+        part:doInventoryItemStats(item, part:getMechanicSkillInstaller())
+        car:transmitPartItem(part)
+    end
+    car:transmitPartCondition(part)
 end
 
 --[[
@@ -445,7 +484,7 @@ function CWTitleVehicle.restorePart(car, part, data, clear)
         if data.Missing or not data.Item then
             CWTitleVehicle.removePartItem(car, part)
         else
-            item = CWTitleVehicle.installPartItem(car, part, data.Item)
+            item = CWTitleVehicle.installPartItem(car, part, data.Item, data.MechanicSkill)
         end
     end
 
@@ -461,8 +500,7 @@ function CWTitleVehicle.restorePart(car, part, data, clear)
     end
 
     if data.Condition then
-        part:setCondition(data.Condition)
-        car:transmitPartCondition(part)
+        CWTitleVehicle.setPartCondition(car, part, data.Condition)
     end
 
     if item then
