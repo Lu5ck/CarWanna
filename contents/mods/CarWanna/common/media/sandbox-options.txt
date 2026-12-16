@@ -103,14 +103,6 @@ option CarWanna.AdminOverride
 	page = CarWanna, translation = CarWanna_AdminOverride,
 }
 
-
-
-option CarWanna.UdderlyRespawn
-{
-	type = boolean, default = false,
-	page = CarWanna, translation = CarWanna_UdderlyRespawn,
-}
-
 option CarWanna.ExperimentalColor
 {
 	type = boolean, default = false,

@@ -113,8 +113,6 @@ function CWCreateVehicleTitle:complete()
     -- Remove the vehicle
     vehicle:permanentlyRemove()
 
-    CWTitleVehicle.respawnReplacementVehicle()
-
     return true
 end
 

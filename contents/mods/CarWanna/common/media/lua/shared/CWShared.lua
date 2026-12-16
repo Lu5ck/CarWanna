@@ -218,13 +218,6 @@ function CWTitleVehicle.getVehicleOwner(player, vehicle)
     return nil
 end
 
--- UdderlyVehicleRespawn: spawn a random vehicle somewhere else to replace the registered one.
-function CWTitleVehicle.respawnReplacementVehicle()
-    if UdderlyVehicleRespawn and UdderlyVehicleRespawn.SpawnRandomVehicleAtRandomZoneInRandomCell and CWTitleVehicle.getSandbox().UdderlyRespawn then
-        UdderlyVehicleRespawn.SpawnRandomVehicleAtRandomZoneInRandomCell()
-    end
-end
-
 -- A part that holds an item (door, tire, seat...), as opposed to a fixed part.
 function CWTitleVehicle.partHasItemType(part)
     return part:getItemType() ~= nil and not part:getItemType():isEmpty()
