@@ -81,7 +81,7 @@ function CWTitleVehicle.Loot.addPinkSlip(itemname, sandbox, blacklist)
     end
 
     local scriptItem = instanceItem(itemname)
-    local modData = scriptItem and scriptItem:getModData() or {}
+    local modData = scriptItem and CWTitleVehicle.getPinkSlipData(scriptItem) or {}
     if not CWTitleVehicle.getVehicleScript(modData.VehicleID) then
         print("CarWanna "..itemname..", item Not Added, the vehicle it spawns, "..tostring(modData.VehicleID)..", was not found.")
         return

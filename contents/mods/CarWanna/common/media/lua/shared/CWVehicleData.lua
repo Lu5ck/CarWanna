@@ -23,7 +23,7 @@ require "CWShared"
 
 CWTitleVehicle = CWTitleVehicle or {}
 
--- Format of the data recorded on a player made pinkslip (CWDataVersion).
+-- Format of the data recorded on a player made pinkslip (DataVersion).
 -- Raise it when the format changes so older pinkslips can be told apart.
 CWTitleVehicle.DATA_VERSION = 1
 
@@ -216,30 +216,31 @@ function CWTitleVehicle.recordPart(part)
 end
 
 --[[
-    Write everything needed to rebuild the vehicle into the pinkslip's mod data.
+    Write everything needed to rebuild the vehicle into data, the pinkslip's
+    CarWanna table (CWTitleVehicle.newPinkSlipData, modData.CarWanna).
     Missing and Broken only count the parts players can see and repair.
 --]]
-function CWTitleVehicle.recordVehicle(modData, vehicle)
-    modData.CWDataVersion = CWTitleVehicle.DATA_VERSION
-    modData.VehicleID = vehicle:getScript():getFullName()
-    modData.VehicleName = CWTitleVehicle.getVehicleName(vehicle)
-    modData.Skin = vehicle:getSkinIndex()
-    modData.Rust = vehicle:getRust()
-    modData.BloodF = vehicle:getBloodIntensity("Front")
-    modData.BloodB = vehicle:getBloodIntensity("Rear")
-    modData.BloodL = vehicle:getBloodIntensity("Left")
-    modData.BloodR = vehicle:getBloodIntensity("Right")
+function CWTitleVehicle.recordVehicle(data, vehicle)
+    data.DataVersion = CWTitleVehicle.DATA_VERSION
+    data.VehicleID = vehicle:getScript():getFullName()
+    data.VehicleName = CWTitleVehicle.getVehicleName(vehicle)
+    data.Skin = vehicle:getSkinIndex()
+    data.Rust = vehicle:getRust()
+    data.BloodF = vehicle:getBloodIntensity("Front")
+    data.BloodB = vehicle:getBloodIntensity("Rear")
+    data.BloodL = vehicle:getBloodIntensity("Left")
+    data.BloodR = vehicle:getBloodIntensity("Right")
 
-    modData.ColorH = vehicle:getColorHue()
-    modData.ColorS = vehicle:getColorSaturation()
-    modData.ColorV = vehicle:getColorValue()
+    data.ColorH = vehicle:getColorHue()
+    data.ColorS = vehicle:getColorSaturation()
+    data.ColorV = vehicle:getColorValue()
 
-    modData.HotWired = vehicle:isHotwired()
-    modData.EngineQuality = vehicle:getEngineQuality()
-    modData.EngineLoudness = vehicle:getEngineLoudness()
-    modData.EnginePower = vehicle:getEnginePower()
+    data.HotWired = vehicle:isHotwired()
+    data.EngineQuality = vehicle:getEngineQuality()
+    data.EngineLoudness = vehicle:getEngineLoudness()
+    data.EnginePower = vehicle:getEnginePower()
 
-    modData.State = {
+    data.State = {
         HotwiredBroken = vehicle:isHotwiredBroken(),
         Alarmed = vehicle:isAlarmed(),
         HeadlightsOn = vehicle:getHeadlightsOn(),
@@ -251,7 +252,7 @@ function CWTitleVehicle.recordVehicle(modData, vehicle)
     }
 
     if vehicle:hasModData() then
-        modData.VehicleModData = CWTitleVehicle.copyTable(vehicle:getModData())
+        data.VehicleModData = CWTitleVehicle.copyTable(vehicle:getModData())
     end
 
     local parts = {}
@@ -270,9 +271,9 @@ function CWTitleVehicle.recordVehicle(modData, vehicle)
             end
         end
     end
-    modData.Parts = parts
-    modData.Missing = missingParts
-    modData.Broken = brokenParts
+    data.Parts = parts
+    data.Missing = missingParts
+    data.Broken = brokenParts
 end
 
 --
@@ -586,7 +587,7 @@ function CWTitleVehicle.setEngine(car, quality, loudness, power)
     car:transmitEngine()
 end
 
--- Vehicle wide state recorded in modData.State.
+-- Vehicle wide state, recorded in the pinkslip data's State table.
 function CWTitleVehicle.restoreVehicleState(car, state)
     if type(state) ~= "table" then
         return

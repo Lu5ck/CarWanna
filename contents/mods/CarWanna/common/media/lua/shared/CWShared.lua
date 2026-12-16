@@ -30,7 +30,8 @@
       Events.OnCWVehicleRegistered.Add(function(player, vehicle, pinkslip) end)
           a vehicle became a pinkslip; the vehicle still exists and the
           pinkslip is not in the inventory yet, so data written to
-          pinkslip:getModData() is kept on the pinkslip.
+          pinkslip:getModData() is kept on the pinkslip. Use a key of your
+          own: CarWanna keeps its data under pinkslip:getModData().CarWanna.
       Events.OnCWVehicleClaimed.Add(function(player, vehicle, pinkslip) end)
           a pinkslip became a vehicle; the vehicle is fully restored and the
           pinkslip is still in the inventory.
@@ -45,6 +46,8 @@ CWTitleVehicle.VehicleBlacklist = CWTitleVehicle.VehicleBlacklist or {}
 CWTitleVehicle.PINKSLIP_TAG = "carwanna:pinkslip"
 CWTitleVehicle.PLAYER_PINKSLIP = "Base.AutoTitle"
 CWTitleVehicle.REGISTRATION_FORM = "Base.AutoForm"
+-- Everything CarWanna writes on a pinkslip goes in modData[DATA_KEY].
+CWTitleVehicle.DATA_KEY = "CarWanna"
 
 CWTitleVehicle.EVENT_REGISTERED = "OnCWVehicleRegistered"
 CWTitleVehicle.EVENT_CLAIMED = "OnCWVehicleClaimed"
@@ -153,10 +156,32 @@ function CWTitleVehicle.getVehicleScript(vehicleID)
     return getScriptManager():getVehicle(vehicleID)
 end
 
+--[[
+    The CarWanna data of a pinkslip. A player made pinkslip keeps it in
+    modData.CarWanna. A premade pinkslip has none there: the game copies its
+    item script values (VehicleID = Base.Van, ...) straight into the item's
+    mod data, so that is read instead. Both use the same field names.
+--]]
+function CWTitleVehicle.getPinkSlipData(pinkslip)
+    local modData = pinkslip:getModData()
+    local data = modData[CWTitleVehicle.DATA_KEY]
+    if type(data) == "table" then
+        return data
+    end
+    return modData
+end
+
+-- Start a new, empty CarWanna data table on a pinkslip and return it.
+function CWTitleVehicle.newPinkSlipData(pinkslip)
+    local data = {}
+    pinkslip:getModData()[CWTitleVehicle.DATA_KEY] = data
+    return data
+end
+
 -- A pinkslip is usable when it points at a vehicle script that exists.
 function CWTitleVehicle.isPinkSlipValid(item)
     if not CWTitleVehicle.isPinkSlip(item) then return false end
-    return CWTitleVehicle.getVehicleScript(item:getModData().VehicleID) ~= nil
+    return CWTitleVehicle.getVehicleScript(CWTitleVehicle.getPinkSlipData(item).VehicleID) ~= nil
 end
 
 -- Server side inventory changes (B42: the server owns inventories).
@@ -377,67 +402,67 @@ end
     See README.md for the meaning of each pinkslip parameter.
 --]]
 function CWTitleVehicle.buildSpawnRequest(player, pinkslip)
-    local modData = pinkslip:getModData()
-    local request = { type = modData.VehicleID }
+    local data = CWTitleVehicle.getPinkSlipData(pinkslip)
+    local request = { type = data.VehicleID }
 
-    if modData.Parts then
+    if data.Parts then
         -- Player created pinkslip (see CWVehicleData.lua)
-        request.parts = modData.Parts
-        request.state = modData.State
-        request.moddata = modData.VehicleModData
+        request.parts = data.Parts
+        request.state = data.State
+        request.moddata = data.VehicleModData
     else
         -- Premade pinkslip
-        if type(modData.Condition) == "number" then
-            request.condition = modData.Condition
+        if type(data.Condition) == "number" then
+            request.condition = data.Condition
         end
-        if type(modData.GasTank) == "number" then
-            request.gastank = modData.GasTank
+        if type(data.GasTank) == "number" then
+            request.gastank = data.GasTank
         end
-        if type(modData.TirePSI) == "number" then
-            request.tirepsi = modData.TirePSI
+        if type(data.TirePSI) == "number" then
+            request.tirepsi = data.TirePSI
         end
-        if type(modData.OtherTank) == "number" or type(modData.FuelTank) == "number" then
-            request.othertank = modData.OtherTank or modData.FuelTank
+        if type(data.OtherTank) == "number" or type(data.FuelTank) == "number" then
+            request.othertank = data.OtherTank or data.FuelTank
         end
-        if type(modData.Battery) == "number" then
-            request.battery = modData.Battery
+        if type(data.Battery) == "number" then
+            request.battery = data.Battery
         end
-        if CWTitleVehicle.toBool(modData.Upgraded) then
+        if CWTitleVehicle.toBool(data.Upgraded) then
             request.upgrade = true
         end
     end
 
     -- Both kinds of pinkslip from here down
-    if modData.ColorH and modData.ColorS and modData.ColorV then
-        request.color = { h = modData.ColorH, s = modData.ColorS, v = modData.ColorV }
+    if data.ColorH and data.ColorS and data.ColorV then
+        request.color = { h = data.ColorH, s = data.ColorS, v = data.ColorV }
     end
-    if modData.BloodF or modData.BloodB or modData.BloodL or modData.BloodR then
+    if data.BloodF or data.BloodB or data.BloodL or data.BloodR then
         request.blood = {
-            f = modData.BloodF or 0,
-            b = modData.BloodB or 0,
-            l = modData.BloodL or 0,
-            r = modData.BloodR or 0,
+            f = data.BloodF or 0,
+            b = data.BloodB or 0,
+            l = data.BloodL or 0,
+            r = data.BloodR or 0,
         }
     end
-    if type(modData.EngineQuality) == "number" then
-        request.enginequality = modData.EngineQuality
+    if type(data.EngineQuality) == "number" then
+        request.enginequality = data.EngineQuality
     end
-    if type(modData.EngineLoudness) == "number" then
-        request.engineloudness = modData.EngineLoudness
+    if type(data.EngineLoudness) == "number" then
+        request.engineloudness = data.EngineLoudness
     end
-    if type(modData.EnginePower) == "number" then
-        request.enginepower = modData.EnginePower
+    if type(data.EnginePower) == "number" then
+        request.enginepower = data.EnginePower
     end
-    if type(modData.Rust) == "number" then
-        request.rust = modData.Rust
+    if type(data.Rust) == "number" then
+        request.rust = data.Rust
     end
-    if type(modData.Skin) == "number" then
-        request.skin = modData.Skin
+    if type(data.Skin) == "number" then
+        request.skin = data.Skin
     end
-    if CWTitleVehicle.toBool(modData.HasKey) then
+    if CWTitleVehicle.toBool(data.HasKey) then
         request.makekey = true
     end
-    if CWTitleVehicle.toBool(modData.HotWired) then
+    if CWTitleVehicle.toBool(data.HotWired) then
         request.hotwire = true
     end
 

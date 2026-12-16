@@ -67,26 +67,26 @@ CWTitleVehicle.Tooltip = CWTitleVehicle.Tooltip or {}
 
 ---@param pinkslip InventoryItem
 function CWTitleVehicle.generateTooltip(pinkslip)
-    local pinkSlipModData = pinkslip:getModData()
-    if not pinkSlipModData["VehicleID"] then
+    local pinkSlipData = CWTitleVehicle.getPinkSlipData(pinkslip)
+    if not pinkSlipData["VehicleID"] then
         return getText("IGUI_CW_Tooltip_Invalid"), nil
     end
 
-    local pinkslipRecords = getText("IGUI_CW_Tooltip_EngineQuality") .. tostring(pinkSlipModData["EngineQuality"]) .. "\n"
-    pinkslipRecords = pinkslipRecords .. getText("IGUI_CW_Tooltip_Missing") .. tostring(pinkSlipModData["Missing"]) .. "\n"
-    pinkslipRecords = pinkslipRecords .. getText("IGUI_CW_Tooltip_Broken") .. tostring(pinkSlipModData["Broken"]) .. "\n"
-    pinkslipRecords = pinkslipRecords .. getText("IGUI_CW_Tooltip_Skin") .. tostring(pinkSlipModData["Skin"]) .. "\n"
+    local pinkslipRecords = getText("IGUI_CW_Tooltip_EngineQuality") .. tostring(pinkSlipData["EngineQuality"]) .. "\n"
+    pinkslipRecords = pinkslipRecords .. getText("IGUI_CW_Tooltip_Missing") .. tostring(pinkSlipData["Missing"]) .. "\n"
+    pinkslipRecords = pinkslipRecords .. getText("IGUI_CW_Tooltip_Broken") .. tostring(pinkSlipData["Broken"]) .. "\n"
+    pinkslipRecords = pinkslipRecords .. getText("IGUI_CW_Tooltip_Skin") .. tostring(pinkSlipData["Skin"]) .. "\n"
 
-    if pinkSlipModData.HasKey then
+    if CWTitleVehicle.toBool(pinkSlipData.HasKey) then
         pinkslipRecords = pinkslipRecords .. getText("IGUI_CW_Tooltip_Key") .. "\n"
     end
 
-    if pinkSlipModData.HotWired then
+    if CWTitleVehicle.toBool(pinkSlipData.HotWired) then
         pinkslipRecords = pinkslipRecords .. getText("IGUI_CW_Tooltip_HotWired") .. "\n"
     end
 
-    if CWTitleVehicle.getSandbox().ShowAllParts and pinkSlipModData["Parts"] then
-        for part, partData in pairs(pinkSlipModData["Parts"]) do
+    if CWTitleVehicle.getSandbox().ShowAllParts and pinkSlipData["Parts"] then
+        for part, partData in pairs(pinkSlipData["Parts"]) do
             -- Hidden parts are not shown to players, missing ones are counted above.
             if not partData.Hidden and not partData.Missing and partData.Condition then
                 pinkslipRecords = pinkslipRecords .. getText("IGUI_VehiclePart" .. part) .. " " .. tostring(partData.Condition) .. "%\n"
@@ -95,8 +95,8 @@ function CWTitleVehicle.generateTooltip(pinkslip)
     end
 
     -- Show the vehicle name in the reader's language when the vehicle still exists.
-    local tooltipStart = pinkSlipModData["VehicleName"]
-    local script = CWTitleVehicle.getVehicleScript(pinkSlipModData["VehicleID"])
+    local tooltipStart = pinkSlipData["VehicleName"]
+    local script = CWTitleVehicle.getVehicleScript(pinkSlipData["VehicleID"])
     if script then
         tooltipStart = getText("IGUI_VehicleName" .. script:getName())
     else

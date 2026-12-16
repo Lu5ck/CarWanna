@@ -110,6 +110,8 @@ A player made pinkslip records the whole vehicle and **Claim Vehicle** puts it b
 
 Keys are not recorded: the player's key is taken and a new key is made for the new vehicle. The new vehicle gets a new vehicle id.
 
+Everything CarWanna records is kept in one table on the pinkslip, `pinkslip:getModData().CarWanna`, using the same field names as the premade pinkslip parameters above (`VehicleID`, `Skin`, `EngineQuality`...) plus the recorded parts and state. Premade pinkslips have no such table: the game copies their item script parameters straight into the item's mod data. `CWTitleVehicle.getPinkSlipData(pinkslip)` returns the right table for both.
+
 ## Using CarWanna from other mods
 Every CarWanna function lives on the global `CWTitleVehicle` table (`CWTitleVehicle.UI`, `CWTitleVehicle.Tooltip`, `CWTitleVehicle.Loot`, `CWTitleVehicle.Commands`) and CarWanna always calls them through it. Event handlers look the function up on each call too, so a mod can wrap or replace any function at load time and CarWanna uses the new one:
 ```
@@ -122,7 +124,8 @@ end
 Useful entry points:
 - `CWTitleVehicle.inspectVehicle(player, vehicle)`: the registration checks, returns a report table
 - `CWTitleVehicle.getVehicleOwner(player, vehicle)`: claim mod hook, an owner blocks registration
-- `CWTitleVehicle.recordVehicle(modData, vehicle)` and `CWTitleVehicle.buildSpawnRequest(player, pinkslip)`: vehicle to pinkslip data and back
+- `CWTitleVehicle.getPinkSlipData(pinkslip)`: the CarWanna data of a player made or premade pinkslip
+- `CWTitleVehicle.recordVehicle(data, vehicle)` and `CWTitleVehicle.buildSpawnRequest(player, pinkslip)`: vehicle to pinkslip data and back
 - `CWTitleVehicle.spawnVehicle(player, args)`: server side spawn, the `spawnVehicle` client command calls it
 - `CWTitleVehicle.PartWhitelist`, `CWTitleVehicle.VehicleBlacklist`: add part ids or vehicle types
 - `CWTitleVehicle.Loot.PinkSlipContainers`, `CWTitleVehicle.Loot.FormContainers`: add rooms and lists for loot
@@ -131,7 +134,8 @@ Useful entry points:
 Events, fired on the server in multiplayer (locally in single player):
 ```
 -- A vehicle became a pinkslip. The vehicle still exists and the pinkslip is not in the
--- inventory yet: data written to pinkslip:getModData() stays on the pinkslip.
+-- inventory yet: data written to pinkslip:getModData() stays on the pinkslip. Use a key of
+-- your own, CarWanna keeps its data under pinkslip:getModData().CarWanna.
 Events.OnCWVehicleRegistered.Add(function(player, vehicle, pinkslip) end)
 
 -- A pinkslip became a vehicle. The vehicle is fully restored, the pinkslip is still in the inventory.

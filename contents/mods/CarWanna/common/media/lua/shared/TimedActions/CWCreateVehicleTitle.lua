@@ -84,14 +84,14 @@ function CWCreateVehicleTitle:complete()
         return false
     end
 
-    local pinkSlipModData = pinkSlip:getModData()
-    CWTitleVehicle.recordVehicle(pinkSlipModData, vehicle)
-    pinkSlip:setName("PinkSlip: " .. pinkSlipModData["VehicleName"] .. " (used)")
+    local pinkSlipData = CWTitleVehicle.newPinkSlipData(pinkSlip)
+    CWTitleVehicle.recordVehicle(pinkSlipData, vehicle)
+    pinkSlip:setName("PinkSlip: " .. pinkSlipData["VehicleName"] .. " (used)")
     pinkSlip:setCustomName(true)
 
     local key = inventory:haveThisKeyId(vehicle:getKeyId())
     if key then
-        pinkSlipModData["HasKey"] = true
+        pinkSlipData["HasKey"] = true
         CWTitleVehicle.removeItem(key)
     end
 
@@ -109,7 +109,7 @@ function CWCreateVehicleTitle:complete()
     --Give the player the pinkSlip
     CWTitleVehicle.giveItem(inventory, pinkSlip)
 
-    print("[CarWanna]: " .. tostring(character:getUsername()) .. " registered " .. pinkSlipModData["VehicleID"] .. " into a pinkslip.")
+    print("[CarWanna]: " .. tostring(character:getUsername()) .. " registered " .. pinkSlipData["VehicleID"] .. " into a pinkslip.")
     -- Remove the vehicle
     vehicle:permanentlyRemove()
 
