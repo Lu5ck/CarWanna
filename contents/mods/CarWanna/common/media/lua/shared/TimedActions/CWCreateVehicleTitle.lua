@@ -60,12 +60,9 @@ function CWCreateVehicleTitle:perform()
     ISBaseTimedAction.perform(self)
 end
 
-local function removeItem(item)
-    local container = item:getContainer()
-    if container then
-        container:Remove(item)
-        sendRemoveItemFromContainer(container, item)
-    end
+-- B41 name kept for other mods.
+function CWCreateVehicleTitle:IsPartMissing(part)
+    return CWTitleVehicle.isPartMissing(part)
 end
 
 function CWCreateVehicleTitle:complete()
@@ -95,28 +92,28 @@ function CWCreateVehicleTitle:complete()
     local key = inventory:haveThisKeyId(vehicle:getKeyId())
     if key then
         pinkSlipModData["HasKey"] = true
-        removeItem(key)
+        CWTitleVehicle.removeItem(key)
     end
 
     --Get rid of the form if required.
     if CWTitleVehicle.getSandbox().NeedForm then
         local form = inventory:getFirstTypeRecurse("AutoForm")
         if form then
-            removeItem(form)
+            CWTitleVehicle.removeItem(form)
         end
     end
 
+    -- Other mods can add their own data to the pinkslip here, it is sent to the client with the item.
+    CWTitleVehicle.triggerEvent(CWTitleVehicle.EVENT_REGISTERED, character, vehicle, pinkSlip)
+
     --Give the player the pinkSlip
-    inventory:AddItem(pinkSlip)
-    sendAddItemToContainer(inventory, pinkSlip)
+    CWTitleVehicle.giveItem(inventory, pinkSlip)
 
     print("[CarWanna]: " .. tostring(character:getUsername()) .. " registered " .. pinkSlipModData["VehicleID"] .. " into a pinkslip.")
     -- Remove the vehicle
     vehicle:permanentlyRemove()
 
-    if UdderlyVehicleRespawn and UdderlyVehicleRespawn.SpawnRandomVehicleAtRandomZoneInRandomCell and CWTitleVehicle.getSandbox().UdderlyRespawn then
-        UdderlyVehicleRespawn.SpawnRandomVehicleAtRandomZoneInRandomCell()
-    end
+    CWTitleVehicle.respawnReplacementVehicle()
 
     return true
 end

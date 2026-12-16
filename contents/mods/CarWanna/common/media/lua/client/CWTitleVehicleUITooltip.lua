@@ -63,6 +63,7 @@ require "ISUI/ISToolTipInv"
 require "CWShared"
 
 CWTitleVehicle  = CWTitleVehicle or {}
+CWTitleVehicle.Tooltip = CWTitleVehicle.Tooltip or {}
 
 ---@param pinkslip InventoryItem
 function CWTitleVehicle.generateTooltip(pinkslip)
@@ -106,7 +107,7 @@ function CWTitleVehicle.generateTooltip(pinkslip)
 end
 
 
-local function drawDetailsTooltip(tooltip, tooltipStart, skillsRecord, x, y, fontType)
+function CWTitleVehicle.Tooltip.drawDetails(tooltip, tooltipStart, skillsRecord, x, y, fontType)
     local fontHeight = getTextManager():getFontHeight(fontType)
     local fnt = {r=0.9, g=0.9, b=0.9, a=1}
     tooltip:drawText(tooltipStart, x, y, fnt.r, fnt.g, fnt.b, fnt.a, fontType)
@@ -116,11 +117,11 @@ local function drawDetailsTooltip(tooltip, tooltipStart, skillsRecord, x, y, fon
     end
 end
 
-local fontDict = { ["Small"] = UIFont.NewSmall, ["Medium"] = UIFont.NewMedium, ["Large"] = UIFont.NewLarge, }
-local fontBounds = { ["Small"] = 28, ["Medium"] = 32, ["Large"] = 42, }
+CWTitleVehicle.Tooltip.FONTS = { ["Small"] = UIFont.NewSmall, ["Medium"] = UIFont.NewMedium, ["Large"] = UIFont.NewLarge, }
+CWTitleVehicle.Tooltip.FONT_PADDING = { ["Small"] = 28, ["Medium"] = 32, ["Large"] = 42, }
 
-
-local function ISToolTipInv_render_Override(self,hardSetWidth)
+-- The vanilla Build 42 item tooltip, with a forced width.
+function CWTitleVehicle.Tooltip.renderItemTooltip(self, hardSetWidth)
     if not ISContextMenu.instance or not ISContextMenu.instance.visibleCheck then
         local mx = getMouseX() + 24
         local my = getMouseY() + 24
@@ -179,44 +180,55 @@ local function ISToolTipInv_render_Override(self,hardSetWidth)
     end
 end
 
-local ISToolTipInv_render = ISToolTipInv.render
-function ISToolTipInv:render()
-    if not ISContextMenu.instance or not ISContextMenu.instance.visibleCheck then
-        local itemObj = self.item
-        if itemObj and instanceof(itemObj, "InventoryItem") and CWTitleVehicle.isPlayerPinkSlip(itemObj) then
+-- The item tooltip plus the pinkslip details below it.
+function CWTitleVehicle.Tooltip.renderPinkSlip(self)
+    local itemObj = self.item
+    local tooltipStart, skillsRecord = CWTitleVehicle.generateTooltip(itemObj)
 
-            local tooltipStart, skillsRecord = CWTitleVehicle.generateTooltip(itemObj)
-
-            local font = getCore():getOptionTooltipFont()
-            local fontType = fontDict[font] or UIFont.Medium
-            local fontHeight = getTextManager():getFontHeight(fontType)
-            local textWidth = math.max(getTextManager():MeasureStringX(fontType, itemObj:getName()), getTextManager():MeasureStringX(fontType, tooltipStart))
-            if skillsRecord then
-                textWidth = math.max(textWidth, getTextManager():MeasureStringX(fontType, skillsRecord))
-            end
-            local textHeight = fontHeight
-
-            if skillsRecord then
-                textHeight = (textHeight*0.5) + getTextManager():MeasureStringY(fontType, skillsRecord)
-            end
-            textHeight = textHeight + (fontHeight*1.5)
-
-            local pinkslipTooltipWidth = textWidth + (fontBounds[font] or fontBounds["Medium"])
-            ISToolTipInv_render_Override(self, pinkslipTooltipWidth)
-
-            local tooltipY = self.tooltip:getHeight()-1
-
-            if self.x > 1 and self.y > 1 then
-                local yoff = tooltipY + 8
-                local bgColor = self.backgroundColor
-                local bdrColor = self.borderColor
-
-                self:drawRect(0, tooltipY, pinkslipTooltipWidth, textHeight, math.min(1,bgColor.a+0.4), bgColor.r, bgColor.g, bgColor.b)
-                self:drawRectBorder(0, tooltipY, pinkslipTooltipWidth, textHeight, bdrColor.a, bdrColor.r, bdrColor.g, bdrColor.b)
-                drawDetailsTooltip(self, tooltipStart, skillsRecord, 15, yoff, fontType)
-            end
-        else
-            ISToolTipInv_render(self)
-        end
+    local font = getCore():getOptionTooltipFont()
+    local fontType = CWTitleVehicle.Tooltip.FONTS[font] or UIFont.Medium
+    local fontHeight = getTextManager():getFontHeight(fontType)
+    local textWidth = math.max(getTextManager():MeasureStringX(fontType, itemObj:getName()), getTextManager():MeasureStringX(fontType, tooltipStart))
+    if skillsRecord then
+        textWidth = math.max(textWidth, getTextManager():MeasureStringX(fontType, skillsRecord))
     end
+    local textHeight = fontHeight
+
+    if skillsRecord then
+        textHeight = (textHeight*0.5) + getTextManager():MeasureStringY(fontType, skillsRecord)
+    end
+    textHeight = textHeight + (fontHeight*1.5)
+
+    local padding = CWTitleVehicle.Tooltip.FONT_PADDING
+    local pinkslipTooltipWidth = textWidth + (padding[font] or padding["Medium"])
+    CWTitleVehicle.Tooltip.renderItemTooltip(self, pinkslipTooltipWidth)
+
+    local tooltipY = self.tooltip:getHeight()-1
+
+    if self.x > 1 and self.y > 1 then
+        local yoff = tooltipY + 8
+        local bgColor = self.backgroundColor
+        local bdrColor = self.borderColor
+
+        self:drawRect(0, tooltipY, pinkslipTooltipWidth, textHeight, math.min(1,bgColor.a+0.4), bgColor.r, bgColor.g, bgColor.b)
+        self:drawRectBorder(0, tooltipY, pinkslipTooltipWidth, textHeight, bdrColor.a, bdrColor.r, bdrColor.g, bdrColor.b)
+        CWTitleVehicle.Tooltip.drawDetails(self, tooltipStart, skillsRecord, 15, yoff, fontType)
+    end
+end
+
+-- Chain onto whatever ISToolTipInv.render is when this loads (vanilla or
+-- another mod's version): every item that is not a player pinkslip goes to it.
+if not CWTitleVehicle.Tooltip.defaultRender then
+    CWTitleVehicle.Tooltip.defaultRender = ISToolTipInv.render
+end
+
+function ISToolTipInv:render(...)
+    local itemObj = self.item
+    if itemObj and instanceof(itemObj, "InventoryItem") and CWTitleVehicle.isPlayerPinkSlip(itemObj) then
+        if not ISContextMenu.instance or not ISContextMenu.instance.visibleCheck then
+            CWTitleVehicle.Tooltip.renderPinkSlip(self)
+        end
+        return
+    end
+    return CWTitleVehicle.Tooltip.defaultRender(self, ...)
 end

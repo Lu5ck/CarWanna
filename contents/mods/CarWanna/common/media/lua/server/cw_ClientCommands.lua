@@ -64,26 +64,22 @@ require "CWShared"
 require "CWVehicleData"
 
 CWTitleVehicle = CWTitleVehicle or {}
-CW_fueltankPartNames = {"1000FuelTank","500FuelTank"}
-local CWCommands = {}
-local Commands = {}
 
-CWCommands.wantNoise = getDebug() or false
+-- Client commands of the "CW" module. Other mods can add their own commands
+-- to this table, or wrap the ones here.
+CWTitleVehicle.Commands = CWTitleVehicle.Commands or {}
 
-local noise = function(msg)
-    if CWCommands.wantNoise then
-        print('[CarWanna]: '..msg)
-    end
-end
+-- Fuel storage parts filled by the legacy spawn (B41 name kept).
+CW_fueltankPartNames = CW_fueltankPartNames or {"1000FuelTank","500FuelTank"}
+CWTitleVehicle.FuelTankPartNames = CW_fueltankPartNames
+
 -- Give the vehicle key to the player (B42: the server owns the inventory).
-local function giveKey(player, car, sq)
+function CWTitleVehicle.giveKey(player, car, sq)
     local newCarKey = car:createVehicleKey()
     if not newCarKey then return end
 
     if player then
-        local inventory = player:getInventory()
-        inventory:AddItem(newCarKey)
-        sendAddItemToContainer(inventory, newCarKey)
+        CWTitleVehicle.giveItem(player:getInventory(), newCarKey)
     elseif sq then
         sq:AddWorldInventoryItem(newCarKey, ZombRand(1, 5), ZombRand(1, 5), 0)
     end
@@ -91,7 +87,7 @@ end
 
 -- Spawn the vehicle with the requested colour. "Experimental color mode" sets
 -- the script's forced colour for the spawn, then puts the old value back.
-local function addVehicle(args, sq)
+function CWTitleVehicle.addVehicle(args, sq)
     local script = getScriptManager():getVehicle(args.type)
     if not script then
         print("[CarWanna]: Vehicle script "..tostring(args.type).." does not exist.")
@@ -120,18 +116,18 @@ local function addVehicle(args, sq)
 end
 
 -- Hidden ("nodisplay") parts on vehicles that have no recorded data for them.
-local function fixHiddenPart(car, part)
+function CWTitleVehicle.fixHiddenPart(car, part)
     if CWTitleVehicle.getSandbox().FixNodisplay then
         part:setCondition(100)
         car:transmitPartCondition(part)
     end
-    noise("Skipping " .. part:getId() .. ", since its set to nodisplay")
+    CWTitleVehicle.noise("Skipping " .. part:getId() .. ", since its set to nodisplay")
 end
 
 -- Visible parts of a vehicle spawned from a premade pinkslip or the spawnVehicle command.
-local function premadePart(car, part, args)
+function CWTitleVehicle.applyPremadePart(car, part, args)
     local partId = part:getId()
-    if not (part:getItemType() and not part:getItemType():isEmpty()) then
+    if not CWTitleVehicle.partHasItemType(part) then
         -- A part that can not be removed
         if args.condition then
             part:setCondition(args.condition)
@@ -145,9 +141,8 @@ local function premadePart(car, part, args)
         return
     end
 
-    local container = part:getItemContainer()
-    if container and not container:getItems():isEmpty() and args.clear then
-        container:removeAllItems()
+    if args.clear then
+        CWTitleVehicle.clearPartContainer(part)
     end
 
     if args.condition then
@@ -156,44 +151,60 @@ local function premadePart(car, part, args)
         car:transmitPartCondition(part)
     end
 
-    if part:getDoor() and part:getDoor():isLockBroken() then
-        noise("Fixing door at " .. partId)
-        part:getDoor():setLockBroken(false)
-        car:transmitPartDoor(part)
-    end
+    CWTitleVehicle.fixDoorLock(car, part)
 
     --This should set the charge on all "battery" items like the 3 on the KI5 Generator
-    if item:IsDrainable() and args.battery and string.find(partId, "Battery") then
-        item:setCurrentUsesFloat(args.battery)
-        car:transmitPartUsedDelta(part)
+    if args.battery and string.find(partId, "Battery") then
+        CWTitleVehicle.setPartCharge(car, part, args.battery)
     end
 
     --This part holds fluids of some type and isn't a real container
-    if part:isContainer() and not container then
-        local wheelIndex = part:getWheelIndex()
+    if part:isContainer() and not part:getItemContainer() then
         if partId == "GasTank" then
             if args.gastank then
-                part:setContainerContentAmount(math.min(args.gastank, part:getContainerCapacity()))
+                CWTitleVehicle.setPartContent(car, part, args.gastank)
             end
-        elseif wheelIndex ~= -1 then
+        elseif part:getWheelIndex() ~= -1 then
             if args.tirepsi then
-                part:setContainerContentAmount(math.min(args.tirepsi, part:getContainerCapacity()))
-                car:setTireInflation(wheelIndex, part:getContainerContentAmount() / part:getContainerCapacity())
+                CWTitleVehicle.setPartContent(car, part, args.tirepsi)
             end
         elseif args.othertank then
-            part:setContainerContentAmount(math.min(args.othertank, part:getContainerCapacity()))
+            CWTitleVehicle.setPartContent(car, part, args.othertank)
         end
     end
 
     car:transmitPartModData(part)
 end
 
+-- Set up one part of a freshly spawned vehicle from the spawn arguments.
+function CWTitleVehicle.applyPart(car, part, args)
+    local hidden = part:getCategory() == "nodisplay"
+    if args.parts then
+        -- Player made pinkslip (Base.AutoTitle), see CWVehicleData.lua
+        local partdata = args.parts[part:getId()]
+        if partdata then
+            CWTitleVehicle.restorePart(car, part, partdata, args.clear, args.fullstate)
+        elseif hidden then
+            -- Pinkslip made before hidden parts were recorded
+            CWTitleVehicle.fixHiddenPart(car, part)
+        elseif CWTitleVehicle.partHasItemType(part) then
+            -- Part was not on the vehicle
+            CWTitleVehicle.removePartItem(car, part)
+        end
+    elseif hidden then
+        CWTitleVehicle.fixHiddenPart(car, part)
+    else
+        CWTitleVehicle.applyPremadePart(car, part, args)
+    end
+end
+
 --[[
     Spawn a vehicle next to the player.
     Returns the vehicle, or nil if it could not be spawned.
-    Runs on the server (or in single player).
+    Runs on the server (or in single player). Used by the "CW" spawnVehicle
+    client command and the CWClaimVehicle timed action.
 --]]
-function Commands.spawnVehicle(player, args)
+function CWTitleVehicle.spawnVehicle(player, args)
     if not args or not args.type then
         print("[CarWanna]: spawnVehicle called without a vehicle type.")
         return nil
@@ -216,9 +227,9 @@ function Commands.spawnVehicle(player, args)
 
     if args.dir == nil then
         if player then
-            args.dir = player:getDir();
+            args.dir = player:getDir()
         else
-            args.dir = IsoDirections.S;
+            args.dir = IsoDirections.S
         end
     end
 
@@ -226,7 +237,7 @@ function Commands.spawnVehicle(player, args)
         args.skin = -1
     end
 
-    local car = addVehicle(args, sq)
+    local car = CWTitleVehicle.addVehicle(args, sq)
     if not car then
         print("[CarWanna]: Vehicle "..args.type.." could not be spawned here.")
         return nil
@@ -234,7 +245,7 @@ function Commands.spawnVehicle(player, args)
     print("[CarWanna]: Vehicle Created ID: "..car:getId())
 
     if args.color and not CWTitleVehicle.getSandbox().ExperimentalColor then
-        noise("Coloring Vehicle "..tostring(args.color.h).." "..tostring(args.color.s).." "..tostring(args.color.v))
+        CWTitleVehicle.noise("Coloring Vehicle "..tostring(args.color.h).." "..tostring(args.color.s).." "..tostring(args.color.v))
         car:setColorHSV(args.color.h, args.color.s, args.color.v)
         car:transmitColorHSV()
     end
@@ -244,34 +255,9 @@ function Commands.spawnVehicle(player, args)
         car:repair()
     end
 
-    --
-    --Main part loop
-    --
     for i = 0, car:getPartCount() - 1 do
-        local part = car:getPartByIndex(i)
-        local partId = part:getId()
-        local hidden = part:getCategory() == "nodisplay"
-        if args.parts then
-            -- Player made pinkslip (Base.AutoTitle), see CWVehicleData.lua
-            local partdata = args.parts[partId]
-            if partdata then
-                CWTitleVehicle.restorePart(car, part, partdata, args.clear, args.fullstate)
-            elseif hidden then
-                -- Pinkslip made before hidden parts were recorded
-                fixHiddenPart(car, part)
-            elseif part:getItemType() and not part:getItemType():isEmpty() then
-                -- Part was not on the vehicle
-                CWTitleVehicle.removePartItem(car, part)
-            end
-        elseif hidden then
-            fixHiddenPart(car, part)
-        else
-            premadePart(car, part, args)
-        end
+        CWTitleVehicle.applyPart(car, car:getPartByIndex(i), args)
     end
-    --
-    --End main part loop
-    --
 
     -- Radios need the battery, so they come after the parts.
     if args.parts then
@@ -308,31 +294,18 @@ function Commands.spawnVehicle(player, args)
 
     --Create a key and give it to the player..
     if args.makekey then
-        giveKey(player, car, sq)
+        CWTitleVehicle.giveKey(player, car, sq)
     end
-    --Done
     return car
 end
 
-function Commands.spawnVehicleLegacy(player, args)
+function CWTitleVehicle.spawnVehicleLegacy(player, args)
     print("[CarWanna]: spawnVehicleLegacy called, WARNING THIS METHOD IS OBSOLETE AND WILL BE REMOVED IN A FUTURE UPDATE!!!")
     print('[CarWanna]: Spawning Vehicle : '..args.type..' at '..player:getX()..' x '..player:getY()..' for '..player:getUsername())
     local sq = getCell():getGridSquare(player:getX(), player:getY(), 0)
     if not sq then return nil end
 
-    if args.dir == nil then
-        if player then
-            args.dir = player:getDir();
-        else
-            args.dir = IsoDirections.S;
-        end
-    end
-
-    if args.skin == nil then
-        args.skin = -1
-    end
-
-    local car = addVehicle({ type = args.type, dir = args.dir, skin = args.skin }, sq)
+    local car = CWTitleVehicle.addVehicle({ type = args.type, dir = args.dir or player:getDir(), skin = args.skin or -1 }, sq)
     if not car then return nil end
 
     if args.enginequality then
@@ -344,84 +317,74 @@ function Commands.spawnVehicleLegacy(player, args)
         car:repair()
     end
 
-    --Clear out part inventories of random items that spawn in when we spawn vehicles in.
-    if args.clear then
-        for i = 0, car:getPartCount() -1
-        do
-            local part = car:getPartByIndex(i)
-            local container = part:getItemContainer()
-            if container then
-                if container:getItems():size() ~= 0 then
-                    container:removeAllItems()
-                end
-            end
+    for i = 0, car:getPartCount() - 1 do
+        local part = car:getPartByIndex(i)
+        --Clear out part inventories of random items that spawn in when we spawn vehicles in.
+        if args.clear then
+            CWTitleVehicle.clearPartContainer(part)
+        end
+        --Repair parts that actually exist on the vehicle
+        if type(args.condition) == "number" and part:getCondition() > 0 then
+            part:setCondition(args.condition)
+            car:transmitPartCondition(part)
         end
     end
 
-    --Repair parts that actually exist on the vehicle
-    --NOTE: this may or may not actually work properly see above method for proper method.
-    if (type(args.condition) == "number") then
-        for i = 0, car:getPartCount() -1
-        do
-            local part = car:getPartByIndex(i)
-            if part:getCondition() > 0 then
-                part:setCondition(args.condition)
-                car:transmitPartCondition(part)
-            end
-        end
-    end
-
-    --Set battery charge
     if args.battery then
         local battery = car:getPartById("Battery")
-        if battery and battery:getInventoryItem() then
-            battery:getInventoryItem():setCurrentUsesFloat(args.battery);
-            car:transmitPartUsedDelta(battery)
+        if battery then
+            CWTitleVehicle.setPartCharge(car, battery, args.battery)
         end
     end
 
-    --Create a key and give it to the player..
     if args.makekey then
-        giveKey(player, car, sq)
+        CWTitleVehicle.giveKey(player, car, sq)
     end
 
-    --Change "GasTank" fill level if value exist.
     --IF this isnt set vehicle spawns in with random amount of gas
     if args.gastank then
         local gastank = car:getPartById("GasTank")
         if gastank then
-            gastank:setContainerContentAmount(args.gastank)
+            CWTitleVehicle.setPartContent(car, gastank, args.gastank)
             car:transmitPartModData(gastank)
         end
     end
 
     --Change fuel storage container amount, this is normally used by trailers.
     if args.fueltank then
-        for i=1, #CW_fueltankPartNames
-        do
-          local fueltank = car:getPartById(CW_fueltankPartNames[i])
-          if fueltank then
-             fueltank:setContainerContentAmount(args.fueltank)
-             car:transmitPartModData(fueltank)
-          end
+        for _, partName in ipairs(CWTitleVehicle.FuelTankPartNames) do
+            local fueltank = car:getPartById(partName)
+            if fueltank then
+                CWTitleVehicle.setPartContent(car, fueltank, args.fueltank)
+                car:transmitPartModData(fueltank)
+            end
         end
     end
     return car
 end
 
--- Server side API, also used by the CWClaimVehicle timed action.
-CWTitleVehicle.spawnVehicle = Commands.spawnVehicle
-
-CWCommands.OnClientCommand = function(module, command, player, args)
-    if module == 'CW' and Commands[command] then
-        local argStr = ''
-        args = args or {}
-        for k,v in pairs(args) do
-            argStr = argStr..' '..k..'='..tostring(v)
-        end
-        noise('received '..module..' '..command..' '..tostring(player)..argStr)
-        Commands[command](player, args)
-    end
+-- The "CW" client commands call the functions above through the table.
+function CWTitleVehicle.Commands.spawnVehicle(player, args)
+    return CWTitleVehicle.spawnVehicle(player, args)
 end
 
-Events.OnClientCommand.Add(CWCommands.OnClientCommand)
+function CWTitleVehicle.Commands.spawnVehicleLegacy(player, args)
+    return CWTitleVehicle.spawnVehicleLegacy(player, args)
+end
+
+function CWTitleVehicle.OnClientCommand(module, command, player, args)
+    if module ~= 'CW' or not CWTitleVehicle.Commands[command] then
+        return
+    end
+    args = args or {}
+    if CWTitleVehicle.wantNoise then
+        local argStr = ''
+        for k, v in pairs(args) do
+            argStr = argStr..' '..tostring(k)..'='..tostring(v)
+        end
+        CWTitleVehicle.noise('received '..module..' '..command..' '..tostring(player)..argStr)
+    end
+    CWTitleVehicle.Commands[command](player, args)
+end
+
+CWTitleVehicle.addEventHandler("OnClientCommand", CWTitleVehicle, "OnClientCommand")

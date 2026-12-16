@@ -79,9 +79,9 @@ function CWClaimVehicle:complete()
         return self:fail("spawn")
     end
 
-    local container = item:getContainer()
-    container:Remove(item)
-    sendRemoveItemFromContainer(container, item)
+    CWTitleVehicle.triggerEvent(CWTitleVehicle.EVENT_CLAIMED, character, vehicle, item)
+
+    CWTitleVehicle.removeItem(item)
     return true
 end
 

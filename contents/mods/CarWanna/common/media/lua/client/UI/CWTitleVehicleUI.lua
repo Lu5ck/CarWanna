@@ -60,27 +60,26 @@ require "CWShared"
 CWTitleVehicle = CWTitleVehicle or {}
 CWTitleVehicle.UI = CWTitleVehicle.UI or {}
 
-local noise = CWTitleVehicle.noise
-
-local function createVehicleTitle(player, button, vehicle)
+-- Confirmation dialog callback: walk to the vehicle and turn it into a pinkslip.
+function CWTitleVehicle.UI.onConfirmCreateTitle(player, button, vehicle)
     if button.internal == "NO" then return end
     if luautils.walkAdj(player, vehicle:getSquare()) then
         ISTimedActionQueue.add(CWCreateVehicleTitle:new(player, vehicle))
     end
 end
 
-local function confirmationDialog(player, vehicle)
+function CWTitleVehicle.UI.confirmCreateTitle(player, vehicle)
     local message = string.format(getText("IGUI_CW_Confirm"), CWTitleVehicle.getVehicleName(vehicle))
     local playerNum = player:getPlayerNum()
     local width, height = 300, 150
     local x = (getCore():getScreenWidth() / 2) - (width / 2)
     local y = (getCore():getScreenHeight() / 2) - (height / 2)
-    local modal = ISModalDialog:new(x, y, width, height, message, true, player, createVehicleTitle, playerNum, vehicle)
+    local modal = ISModalDialog:new(x, y, width, height, message, true, player, CWTitleVehicle.UI.onConfirmCreateTitle, playerNum, vehicle)
     modal:initialise();
     modal:addToUIManager();
 end
 
-local function addPartLines(text, header, parts, color)
+function CWTitleVehicle.UI.addPartLines(text, header, parts, color)
     text = text .. " <LINE> <LINE> <RGB:1,1,1> " .. header
     for _, part in ipairs(parts) do
         text = text .. " <LINE> " .. color .. getText("IGUI_VehiclePart" .. part)
@@ -89,7 +88,7 @@ local function addPartLines(text, header, parts, color)
 end
 
 -- Build the tooltip from the shared vehicle inspection report.
-local function buildTooltipText(vehicle, report)
+function CWTitleVehicle.UI.buildTooltipText(vehicle, report)
     local sandbox = CWTitleVehicle.getSandbox()
     local text = CWTitleVehicle.getVehicleName(vehicle)
 
@@ -111,13 +110,13 @@ local function buildTooltipText(vehicle, report)
     end
 
     if #report.missingParts > 0 then
-        text = addPartLines(text, getText("Tooltip_CW_Install"), report.missingParts, "<RGB:1,0,0> ")
+        text = CWTitleVehicle.UI.addPartLines(text, getText("Tooltip_CW_Install"), report.missingParts, "<RGB:1,0,0> ")
     end
     if #report.brokenParts > 0 then
-        text = addPartLines(text, getText("Tooltip_CW_Repair") .. (sandbox.MinmumCondition or 100) .. "%", report.brokenParts, "<RGB:1,0,0> ")
+        text = CWTitleVehicle.UI.addPartLines(text, getText("Tooltip_CW_Repair") .. (sandbox.MinmumCondition or 100) .. "%", report.brokenParts, "<RGB:1,0,0> ")
     end
     if #report.containerHasItems > 0 then
-        text = addPartLines(text, getText("Tooltip_CW_HasItems"), report.containerHasItems, "<RGB:1,0,0> ")
+        text = CWTitleVehicle.UI.addPartLines(text, getText("Tooltip_CW_HasItems"), report.containerHasItems, "<RGB:1,0,0> ")
     end
     if report.hasAnimals then
         text = text .. " <LINE> <LINE> <RGB:1,0,0> " .. getText("Tooltip_CW_HasAnimals")
@@ -142,26 +141,30 @@ function CWTitleVehicle.UI.addOptionToMenuOutsideVehicle(player, context, vehicl
     local report = CWTitleVehicle.inspectVehicle(player, vehicle)
     if report.hidden then return end
 
-    noise("Vehicle: " .. CWTitleVehicle.getVehicleName(vehicle))
-    noise("Vehicle ID: " .. vehicle:getScript():getName())
+    CWTitleVehicle.noise("Vehicle: " .. CWTitleVehicle.getVehicleName(vehicle))
+    CWTitleVehicle.noise("Vehicle ID: " .. vehicle:getScript():getName())
 
     local optionText = getText('ContextMenu_CW_CreateTitle')
-    local option = context:addOption(optionText, player, confirmationDialog, vehicle)
+    local option = context:addOption(optionText, player, CWTitleVehicle.UI.confirmCreateTitle, vehicle)
 
     local toolTip = ISToolTip:new()
     toolTip:initialise()
     toolTip:setVisible(false)
     toolTip:setName(optionText)
-    toolTip.description = buildTooltipText(vehicle, report)
+    toolTip.description = CWTitleVehicle.UI.buildTooltipText(vehicle, report)
     option.toolTip = toolTip
     option.notAvailable = report.notAvailable
 end
 
+-- Chain onto whatever ISVehicleMenu.FillMenuOutsideVehicle is when this loads
+-- (vanilla or another mod's version), and keep its result.
+-- The original is only taken once, so reloading this file does not wrap it twice.
 if not CWTitleVehicle.UI.defaultMenuOutsideVehicle then
     CWTitleVehicle.UI.defaultMenuOutsideVehicle = ISVehicleMenu.FillMenuOutsideVehicle
 end
 
 function ISVehicleMenu.FillMenuOutsideVehicle(player, context, vehicle, test)
-    CWTitleVehicle.UI.defaultMenuOutsideVehicle(player, context, vehicle, test)
+    local result = CWTitleVehicle.UI.defaultMenuOutsideVehicle(player, context, vehicle, test)
     CWTitleVehicle.UI.addOptionToMenuOutsideVehicle(getSpecificPlayer(player), context, vehicle)
+    return result
 end

@@ -22,16 +22,11 @@
 require "CWShared"
 
 CWTitleVehicle = CWTitleVehicle or {}
-local CW = CWTitleVehicle
 
 -- 1: B41 style pinkslip (visible parts only), 2: full vehicle state.
-CW.DATA_VERSION = 2
+CWTitleVehicle.DATA_VERSION = 2
 
-local MAX_DEPTH = 20
-
-local function noise(msg)
-    CW.noise(msg)
-end
+CWTitleVehicle.COPY_MAX_DEPTH = 20
 
 --
 -- Mod data copies
@@ -39,12 +34,12 @@ end
 
 -- Copy a mod data value into a plain table that can be saved on an item.
 -- Functions and Java objects can not be saved, they are left out.
-local function copyValue(value, depth, seen)
+function CWTitleVehicle.copyValue(value, depth, seen)
     local valueType = type(value)
     if valueType == "string" or valueType == "number" or valueType == "boolean" then
         return value
     end
-    if valueType ~= "table" or depth > MAX_DEPTH or seen[value] then
+    if valueType ~= "table" or depth > CWTitleVehicle.COPY_MAX_DEPTH or seen[value] then
         return nil
     end
     seen[value] = true
@@ -52,7 +47,7 @@ local function copyValue(value, depth, seen)
     for k, v in pairs(value) do
         local keyType = type(k)
         if keyType == "string" or keyType == "number" then
-            local c = copyValue(v, depth + 1, seen)
+            local c = CWTitleVehicle.copyValue(v, depth + 1, seen)
             if c ~= nil then
                 copy[k] = c
             end
@@ -62,7 +57,7 @@ local function copyValue(value, depth, seen)
     return copy
 end
 
-local function isEmpty(tbl)
+function CWTitleVehicle.isTableEmpty(tbl)
     for _ in pairs(tbl) do
         return false
     end
@@ -70,19 +65,19 @@ local function isEmpty(tbl)
 end
 
 -- Copy of a mod data table, nil when there is nothing to keep.
-function CW.copyTable(tbl)
+function CWTitleVehicle.copyTable(tbl)
     if type(tbl) ~= "table" then
         return nil
     end
-    local copy = copyValue(tbl, 1, {})
-    if not copy or isEmpty(copy) then
+    local copy = CWTitleVehicle.copyValue(tbl, 1, {})
+    if not copy or CWTitleVehicle.isTableEmpty(copy) then
         return nil
     end
     return copy
 end
 
 -- Make target hold exactly what source holds (source nil empties target).
-function CW.replaceTable(target, source)
+function CWTitleVehicle.replaceTable(target, source)
     if type(target) ~= "table" then
         return
     end
@@ -95,7 +90,7 @@ function CW.replaceTable(target, source)
     end
     if type(source) == "table" then
         for k, v in pairs(source) do
-            local c = copyValue(v, 1, {})
+            local c = CWTitleVehicle.copyValue(v, 1, {})
             if c ~= nil then
                 target[k] = c
             end
@@ -108,7 +103,7 @@ end
 --
 
 -- Details of an installed part item beyond its type and condition.
-local function recordItem(item)
+function CWTitleVehicle.recordItem(item)
     local data = {}
     if item:getHaveBeenRepaired() ~= 0 then
         data.Repaired = item:getHaveBeenRepaired()
@@ -134,12 +129,12 @@ local function recordItem(item)
         data.Activated = true
     end
     if item:hasModData() then
-        data.ModData = CW.copyTable(item:getModData())
+        data.ModData = CWTitleVehicle.copyTable(item:getModData())
     end
     return data
 end
 
-local function recordDevice(deviceData)
+function CWTitleVehicle.recordDevice(deviceData)
     local data = {
         On = deviceData:getIsTurnedOn(),
         Channel = deviceData:getChannel(),
@@ -161,11 +156,7 @@ local function recordDevice(deviceData)
     return data
 end
 
-local function partHasItemType(part)
-    return part:getItemType() ~= nil and not part:getItemType():isEmpty()
-end
-
-local function recordPart(part)
+function CWTitleVehicle.recordPart(part)
     local data = {}
     local partItem = part:getInventoryItem()
 
@@ -173,7 +164,7 @@ local function recordPart(part)
         data.Hidden = true
     end
 
-    if partHasItemType(part) then
+    if CWTitleVehicle.partHasItemType(part) then
         if not partItem then
             data.Missing = true
         else
@@ -182,7 +173,7 @@ local function recordPart(part)
             if partItem:IsDrainable() then
                 data.Delta = partItem:getCurrentUsesFloat()
             end
-            data.ItemData = recordItem(partItem)
+            data.ItemData = CWTitleVehicle.recordItem(partItem)
         end
     else
         data.Condition = part:getCondition()
@@ -190,7 +181,7 @@ local function recordPart(part)
 
     data.MechanicSkill = part:getMechanicSkillInstaller()
     if part:hasModData() then
-        data.ModData = CW.copyTable(part:getModData())
+        data.ModData = CWTitleVehicle.copyTable(part:getModData())
     end
 
     if not data.Missing then
@@ -216,7 +207,7 @@ local function recordPart(part)
 
         local deviceData = part:getDeviceData()
         if deviceData then
-            data.Device = recordDevice(deviceData)
+            data.Device = CWTitleVehicle.recordDevice(deviceData)
         end
     end
 
@@ -227,10 +218,10 @@ end
     Write everything needed to rebuild the vehicle into the pinkslip's mod data.
     Missing and Broken only count the parts players can see and repair.
 --]]
-function CW.recordVehicle(modData, vehicle)
-    modData.CWDataVersion = CW.DATA_VERSION
+function CWTitleVehicle.recordVehicle(modData, vehicle)
+    modData.CWDataVersion = CWTitleVehicle.DATA_VERSION
     modData.VehicleID = vehicle:getScript():getFullName()
-    modData.VehicleName = CW.getVehicleName(vehicle)
+    modData.VehicleName = CWTitleVehicle.getVehicleName(vehicle)
     modData.Skin = vehicle:getSkinIndex()
     modData.Rust = vehicle:getRust()
     modData.BloodF = vehicle:getBloodIntensity("Front")
@@ -259,7 +250,7 @@ function CW.recordVehicle(modData, vehicle)
     }
 
     if vehicle:hasModData() then
-        modData.VehicleModData = CW.copyTable(vehicle:getModData())
+        modData.VehicleModData = CWTitleVehicle.copyTable(vehicle:getModData())
     end
 
     local parts = {}
@@ -267,7 +258,7 @@ function CW.recordVehicle(modData, vehicle)
     local brokenParts = 0
     for i = 0, vehicle:getPartCount() - 1 do
         local part = vehicle:getPartByIndex(i)
-        local data = recordPart(part)
+        local data = CWTitleVehicle.recordPart(part)
         parts[part:getId()] = data
 
         if not data.Hidden then
@@ -287,7 +278,7 @@ end
 -- Restoring
 --
 
-local function restoreItem(item, data)
+function CWTitleVehicle.restoreItem(item, data)
     if data.Repaired then
         item:setHaveBeenRepaired(data.Repaired)
     end
@@ -311,10 +302,10 @@ local function restoreItem(item, data)
         item:setCustomWeight(true)
     end
     item:setActivated(data.Activated == true)
-    CW.replaceTable(item:getModData(), data.ModData)
+    CWTitleVehicle.replaceTable(item:getModData(), data.ModData)
 end
 
-local function restoreDevice(deviceData, data)
+function CWTitleVehicle.restoreDevice(deviceData, data)
     local presets = deviceData:getDevicePresets()
     if presets and data.Presets then
         if data.MaxPresets then
@@ -338,10 +329,10 @@ end
 
 -- Headlight focus can only be stepped: 1, 4, 10, 30, 100, 0. Any other value
 -- is the vehicle script's default, which the new vehicle already has.
-local FOCUS_STEPS = { [1] = true, [4] = true, [10] = true, [30] = true, [100] = true, [0] = true }
+CWTitleVehicle.FOCUS_STEPS = { [1] = true, [4] = true, [10] = true, [30] = true, [100] = true, [0] = true }
 
-local function restoreLightFocus(light, focusing)
-    if light:getFocusing() == focusing or not FOCUS_STEPS[focusing] then
+function CWTitleVehicle.restoreLightFocus(light, focusing)
+    if light:getFocusing() == focusing or not CWTitleVehicle.FOCUS_STEPS[focusing] then
         return
     end
     -- Down to 1, then up until it matches.
@@ -359,11 +350,52 @@ local function restoreLightFocus(light, focusing)
     end
 end
 
-function CW.removePartItem(car, part)
+--
+-- Part helpers, also used for premade pinkslips and the spawnVehicle command
+--
+
+-- Fresh vehicles spawn with random loot in their containers.
+function CWTitleVehicle.clearPartContainer(part)
+    local container = part:getItemContainer()
+    if container and not container:getItems():isEmpty() then
+        container:removeAllItems()
+    end
+end
+
+-- Gas, air and other fluids held by the part itself (not an item container).
+function CWTitleVehicle.setPartContent(car, part, amount)
+    part:setContainerContentAmount(math.min(amount, part:getContainerCapacity()))
+    local wheelIndex = part:getWheelIndex()
+    if wheelIndex ~= -1 then
+        CWTitleVehicle.noise("Setting tire pressure at index " .. wheelIndex)
+        car:setTireInflation(wheelIndex, part:getContainerContentAmount() / part:getContainerCapacity())
+    end
+end
+
+-- Charge of a drainable part item, the battery.
+function CWTitleVehicle.setPartCharge(car, part, charge)
+    local item = part:getInventoryItem()
+    if item and item:IsDrainable() then
+        item:setCurrentUsesFloat(charge)
+        car:transmitPartUsedDelta(part)
+    end
+end
+
+-- A fresh spawn can roll a broken door lock.
+function CWTitleVehicle.fixDoorLock(car, part)
+    local door = part:getDoor()
+    if door and door:isLockBroken() then
+        CWTitleVehicle.noise("Fixing door at " .. part:getId())
+        door:setLockBroken(false)
+        car:transmitPartDoor(part)
+    end
+end
+
+function CWTitleVehicle.removePartItem(car, part)
     if not part:getInventoryItem() then
         return
     end
-    noise("removing " .. part:getId() .. ", part is not on the pinkslip.")
+    CWTitleVehicle.noise("removing " .. part:getId() .. ", part is not on the pinkslip.")
     part:setInventoryItem(nil)
     -- Make advanced vehicles like KI5 work
     local tbl = part:getTable("uninstall")
@@ -373,19 +405,19 @@ function CW.removePartItem(car, part)
     car:transmitPartItem(part)
 end
 
-function CW.installPartItem(car, part, fullType)
+function CWTitleVehicle.installPartItem(car, part, fullType)
     local current = part:getInventoryItem()
     if current and current:getFullType() == fullType then
-        noise(fullType .. " already installed.")
+        CWTitleVehicle.noise(fullType .. " already installed.")
         return current
     end
 
     if current then
-        noise("swapping " .. current:getFullType() .. " for " .. fullType)
+        CWTitleVehicle.noise("swapping " .. current:getFullType() .. " for " .. fullType)
         part:setInventoryItem(nil)
         car:transmitPartItem(part)
     else
-        noise("Installing " .. fullType)
+        CWTitleVehicle.noise("Installing " .. fullType)
     end
 
     local item = instanceItem(fullType)
@@ -408,13 +440,13 @@ end
     (CWDataVersion 2), older pinkslips only restore what they recorded.
     Radios are done later by restoreDevices, they need the battery.
 --]]
-function CW.restorePart(car, part, data, clear, full)
+function CWTitleVehicle.restorePart(car, part, data, clear, full)
     local item = nil
-    if partHasItemType(part) then
+    if CWTitleVehicle.partHasItemType(part) then
         if data.Missing or not data.Item then
-            CW.removePartItem(car, part)
+            CWTitleVehicle.removePartItem(car, part)
         else
-            item = CW.installPartItem(car, part, data.Item)
+            item = CWTitleVehicle.installPartItem(car, part, data.Item)
         end
     end
 
@@ -422,11 +454,11 @@ function CW.restorePart(car, part, data, clear, full)
         part:setMechanicSkillInstaller(data.MechanicSkill)
     end
     if full then
-        CW.replaceTable(part:getModData(), data.ModData)
+        CWTitleVehicle.replaceTable(part:getModData(), data.ModData)
     end
 
     -- Nothing else to restore on an empty part slot.
-    if partHasItemType(part) and not item then
+    if CWTitleVehicle.partHasItemType(part) and not item then
         car:transmitPartModData(part)
         return
     end
@@ -438,42 +470,30 @@ function CW.restorePart(car, part, data, clear, full)
 
     if item then
         if data.ItemData then
-            restoreItem(item, data.ItemData)
+            CWTitleVehicle.restoreItem(item, data.ItemData)
         end
-        if data.Delta and item:IsDrainable() then
-            item:setCurrentUsesFloat(data.Delta)
-            car:transmitPartUsedDelta(part)
+        if data.Delta then
+            CWTitleVehicle.setPartCharge(car, part, data.Delta)
         end
     end
 
-    -- Parts that hold things typically spawn with stuff, clear it.
-    local container = part:getItemContainer()
-    if clear and container and not container:getItems():isEmpty() then
-        container:removeAllItems()
+    if clear then
+        CWTitleVehicle.clearPartContainer(part)
     end
 
-    -- Gas, air and other fluids
     if data.Content then
-        part:setContainerContentAmount(data.Content)
-        local wheelIndex = part:getWheelIndex()
-        if wheelIndex ~= -1 then
-            noise("Setting tire pressure at index " .. wheelIndex)
-            car:setTireInflation(wheelIndex, part:getContainerContentAmount() / part:getContainerCapacity())
-        end
+        CWTitleVehicle.setPartContent(car, part, data.Content)
     end
 
     local door = part:getDoor()
-    if door then
-        if data.Door then
-            door:setOpen(data.Door.Open == true)
-            door:setLocked(data.Door.Locked == true)
-            door:setLockBroken(data.Door.LockBroken == true)
-        elseif door:isLockBroken() then
-            -- Older pinkslips: a fresh spawn can roll a broken lock.
-            noise("Fixing door at " .. part:getId())
-            door:setLockBroken(false)
-        end
+    if door and data.Door then
+        door:setOpen(data.Door.Open == true)
+        door:setLocked(data.Door.Locked == true)
+        door:setLockBroken(data.Door.LockBroken == true)
         car:transmitPartDoor(part)
+    elseif door then
+        -- Older pinkslips did not record doors.
+        CWTitleVehicle.fixDoorLock(car, part)
     end
 
     local window = part:getWindow()
@@ -486,14 +506,14 @@ function CW.restorePart(car, part, data, clear, full)
 
     local light = part:getLight()
     if light and data.Light and data.Light.Focusing then
-        restoreLightFocus(light, data.Light.Focusing)
+        CWTitleVehicle.restoreLightFocus(light, data.Light.Focusing)
     end
 
     car:transmitPartModData(part)
 end
 
 -- Radio settings, after every part is back so the battery can power them.
-function CW.restoreDevices(car, parts)
+function CWTitleVehicle.restoreDevices(car, parts)
     if not parts then
         return
     end
@@ -502,7 +522,7 @@ function CW.restoreDevices(car, parts)
         local data = parts[part:getId()]
         local deviceData = part:getDeviceData()
         if data and data.Device and deviceData and part:getInventoryItem() then
-            restoreDevice(deviceData, data.Device)
+            CWTitleVehicle.restoreDevice(deviceData, data.Device)
         end
     end
 end
@@ -512,7 +532,7 @@ end
     1/2.7, rounded down), so step the value until the engine reports the
     loudness we want.
 --]]
-function CW.setEngine(car, quality, loudness, power)
+function CWTitleVehicle.setEngine(car, quality, loudness, power)
     quality = math.max(0, math.min(100, quality))
     power = power or car:getScript():getEngineForce()
     if not loudness then
@@ -535,7 +555,7 @@ function CW.setEngine(car, quality, loudness, power)
 end
 
 -- Vehicle wide state recorded in modData.State.
-function CW.restoreVehicleState(car, state)
+function CWTitleVehicle.restoreVehicleState(car, state)
     if type(state) ~= "table" then
         return
     end
@@ -550,9 +570,9 @@ function CW.restoreVehicleState(car, state)
 end
 
 -- Other mods' data on the vehicle.
-function CW.restoreVehicleModData(car, modData)
+function CWTitleVehicle.restoreVehicleModData(car, modData)
     if type(modData) ~= "table" then
         return
     end
-    CW.replaceTable(car:getModData(), modData)
+    CWTitleVehicle.replaceTable(car:getModData(), modData)
 end

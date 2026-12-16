@@ -19,6 +19,23 @@
     complete() on the server in multiplayer) and the server code.
 --]]
 
+--[[
+    Cross mod use: every function lives on the global CWTitleVehicle table and
+    CarWanna always calls them through it, so another mod can wrap or replace
+    any of them (keep the original and call it) and CarWanna will use the new
+    version. Data tables (PartWhitelist, VehicleBlacklist, Loot containers...)
+    can be extended the same way.
+
+    Events, fired on the server in multiplayer (locally in single player):
+      Events.OnCWVehicleRegistered.Add(function(player, vehicle, pinkslip) end)
+          a vehicle became a pinkslip; the vehicle still exists and the
+          pinkslip is not in the inventory yet, so data written to
+          pinkslip:getModData() is kept on the pinkslip.
+      Events.OnCWVehicleClaimed.Add(function(player, vehicle, pinkslip) end)
+          a pinkslip became a vehicle; the vehicle is fully restored and the
+          pinkslip is still in the inventory.
+--]]
+
 CWTitleVehicle = CWTitleVehicle or {}
 CWTitleVehicle.UI = CWTitleVehicle.UI or {}
 CWTitleVehicle.PartWhitelist = CWTitleVehicle.PartWhitelist or {}
@@ -29,6 +46,16 @@ CWTitleVehicle.PINKSLIP_TAG = "carwanna:pinkslip"
 CWTitleVehicle.PLAYER_PINKSLIP = "Base.AutoTitle"
 CWTitleVehicle.REGISTRATION_FORM = "Base.AutoForm"
 
+CWTitleVehicle.EVENT_REGISTERED = "OnCWVehicleRegistered"
+CWTitleVehicle.EVENT_CLAIMED = "OnCWVehicleClaimed"
+
+-- Messages for CWTitleVehicle.sayClaimFailed, by reason.
+CWTitleVehicle.ClaimFailedText = CWTitleVehicle.ClaimFailedText or {
+    outside = "IGUI_CW_Claim_Outside",
+    invalid = "IGUI_CW_Tooltip_Invalid",
+    spawn = "IGUI_CW_Claim_NoRoom",
+}
+
 CWTitleVehicle.wantNoise = getDebug() or false
 
 function CWTitleVehicle.noise(msg)
@@ -36,7 +63,25 @@ function CWTitleVehicle.noise(msg)
         print('[CarWanna]: ' .. tostring(msg))
     end
 end
-local noise = CWTitleVehicle.noise
+
+--[[
+    Add a handler to a game event that looks the function up on every call:
+    CWTitleVehicle.addEventHandler("OnTick", CWTitleVehicle.UI, "onTick")
+    Wrapping or replacing owner[name] later still takes effect.
+--]]
+function CWTitleVehicle.addEventHandler(eventName, owner, name)
+    local event = Events[eventName]
+    if not event then
+        print("[CarWanna]: Event " .. tostring(eventName) .. " does not exist.")
+        return
+    end
+    event.Add(function(...)
+        local handler = owner[name]
+        if handler then
+            return handler(...)
+        end
+    end)
+end
 
 function CWTitleVehicle.getSandbox()
     return (SandboxVars and SandboxVars.CarWanna) or {}
@@ -79,11 +124,15 @@ function CWTitleVehicle.refreshLists()
     CWTitleVehicle.listsBuilt = SandboxVars ~= nil
 end
 
-local function ensureLists()
+function CWTitleVehicle.ensureLists()
     if not CWTitleVehicle.listsBuilt then
         CWTitleVehicle.refreshLists()
     end
 end
+
+--
+-- Items
+--
 
 function CWTitleVehicle.getPinkSlipTag()
     return ItemTag.get(ResourceLocation.of(CWTitleVehicle.PINKSLIP_TAG))
@@ -110,6 +159,26 @@ function CWTitleVehicle.isPinkSlipValid(item)
     return CWTitleVehicle.getVehicleScript(item:getModData().VehicleID) ~= nil
 end
 
+-- Server side inventory changes (B42: the server owns inventories).
+function CWTitleVehicle.removeItem(item)
+    local container = item and item:getContainer()
+    if container then
+        container:Remove(item)
+        sendRemoveItemFromContainer(container, item)
+    end
+end
+
+function CWTitleVehicle.giveItem(inventory, item)
+    if inventory and item then
+        inventory:AddItem(item)
+        sendAddItemToContainer(inventory, item)
+    end
+end
+
+--
+-- Players and vehicles
+--
+
 function CWTitleVehicle.isAdmin(player)
     if not player then return false end
     local role = player:getRole()
@@ -127,7 +196,7 @@ function CWTitleVehicle.getVehicleName(vehicle)
     return getText("IGUI_VehicleName" .. vehicle:getScript():getName())
 end
 
-local function hasPassengers(vehicle)
+function CWTitleVehicle.hasPassengers(vehicle)
     for i = 0, vehicle:getMaxPassengers() - 1 do
         if vehicle:getCharacter(i) then
             return true
@@ -136,9 +205,39 @@ local function hasPassengers(vehicle)
     return false
 end
 
-local function printPartNoise(part, partItem, partId)
+--[[
+    Who owns the vehicle according to a claim mod, nil when nobody does.
+    An owned vehicle can not be registered (unless the admin override is on).
+    Claim mods can wrap this to report their owners, or to return nil when
+    player is allowed to register the vehicle.
+--]]
+function CWTitleVehicle.getVehicleOwner(player, vehicle)
+    if Valhalla and Valhalla.VehicleClaims then
+        return Valhalla.VehicleClaims:getOwner(vehicle)
+    end
+    return nil
+end
+
+-- UdderlyVehicleRespawn: spawn a random vehicle somewhere else to replace the registered one.
+function CWTitleVehicle.respawnReplacementVehicle()
+    if UdderlyVehicleRespawn and UdderlyVehicleRespawn.SpawnRandomVehicleAtRandomZoneInRandomCell and CWTitleVehicle.getSandbox().UdderlyRespawn then
+        UdderlyVehicleRespawn.SpawnRandomVehicleAtRandomZoneInRandomCell()
+    end
+end
+
+-- A part that holds an item (door, tire, seat...), as opposed to a fixed part.
+function CWTitleVehicle.partHasItemType(part)
+    return part:getItemType() ~= nil and not part:getItemType():isEmpty()
+end
+
+function CWTitleVehicle.isPartMissing(part)
+    return CWTitleVehicle.partHasItemType(part) and part:getInventoryItem() == nil
+end
+
+function CWTitleVehicle.printPartNoise(part)
+    local partItem = part:getInventoryItem()
+    print("Part ID: " .. part:getId())
     if partItem then
-        print("Part ID: " .. partId)
         print("Item Type: " .. partItem:getFullType())
         print("Item Name: " .. partItem:getName())
         if partItem:IsDrainable() then
@@ -151,13 +250,10 @@ local function printPartNoise(part, partItem, partId)
         if not container and part:isContainer() then
             print("Content: " .. part:getContainerContentAmount())
         end
+    elseif CWTitleVehicle.partHasItemType(part) then
+        print("Item Type: MISSING")
     else
-        print("Part ID: " .. partId)
-        if part:getItemType() and not part:getItemType():isEmpty() then
-            print("Item Type: MISSING")
-        else
-            print("Item Type: nopart")
-        end
+        print("Item Type: nopart")
     end
 end
 
@@ -172,7 +268,7 @@ end
     quiet skips the debug part dump, used by the per tick validation.
 --]]
 function CWTitleVehicle.inspectVehicle(player, vehicle, quiet)
-    ensureLists()
+    CWTitleVehicle.ensureLists()
     local sandbox = CWTitleVehicle.getSandbox()
     local report = {
         missingParts = {},
@@ -198,17 +294,15 @@ function CWTitleVehicle.inspectVehicle(player, vehicle, quiet)
         return report
     end
 
-    if hasPassengers(vehicle) then
+    if CWTitleVehicle.hasPassengers(vehicle) then
         report.hidden = true
         return report
     end
 
-    if Valhalla and Valhalla.VehicleClaims then
-        local ownerData = Valhalla.VehicleClaims:getOwner(vehicle)
-        if ownerData then
-            report.owner = ownerData
-            report.notAvailable = true
-        end
+    local owner = CWTitleVehicle.getVehicleOwner(player, vehicle)
+    if owner then
+        report.owner = owner
+        report.notAvailable = true
     end
 
     report.hasKey = player:getInventory():haveThisKeyId(vehicle:getKeyId()) ~= nil
@@ -226,22 +320,17 @@ function CWTitleVehicle.inspectVehicle(player, vehicle, quiet)
     local minCondition = sandbox.MinmumCondition or 100
     for i = 0, vehicle:getPartCount() - 1 do
         local part = vehicle:getPartByIndex(i)
-        local partItem = part:getInventoryItem()
         local partId = part:getId()
 
         if CWTitleVehicle.wantNoise and not quiet then
-            printPartNoise(part, partItem, partId)
+            CWTitleVehicle.printPartNoise(part)
         end
 
         -- nodisplay parts can not be repaired
-        if part:getCategory() ~= "nodisplay" then
-            if part:getItemType() and not part:getItemType():isEmpty() and not partItem then
-                -- "Real" part, not installed
-                if not CWTitleVehicle.PartWhitelist[partId] then
-                    table.insert(report.missingParts, partId)
-                end
-            elseif part:getCondition() < minCondition and not CWTitleVehicle.PartWhitelist[partId] then
-                -- Part with damage
+        if part:getCategory() ~= "nodisplay" and not CWTitleVehicle.PartWhitelist[partId] then
+            if CWTitleVehicle.isPartMissing(part) then
+                table.insert(report.missingParts, partId)
+            elseif part:getCondition() < minCondition then
                 table.insert(report.brokenParts, partId)
             end
         end
@@ -295,7 +384,6 @@ end
     See README.md for the meaning of each pinkslip parameter.
 --]]
 function CWTitleVehicle.buildSpawnRequest(player, pinkslip)
-    local toBool = CWTitleVehicle.toBool
     local modData = pinkslip:getModData()
     local request = { type = modData.VehicleID }
 
@@ -322,7 +410,7 @@ function CWTitleVehicle.buildSpawnRequest(player, pinkslip)
         if type(modData.Battery) == "number" then
             request.battery = modData.Battery
         end
-        if toBool(modData.Upgraded) then
+        if CWTitleVehicle.toBool(modData.Upgraded) then
             request.upgrade = true
         end
     end
@@ -354,10 +442,10 @@ function CWTitleVehicle.buildSpawnRequest(player, pinkslip)
     if type(modData.Skin) == "number" then
         request.skin = modData.Skin
     end
-    if toBool(modData.HasKey) then
+    if CWTitleVehicle.toBool(modData.HasKey) then
         request.makekey = true
     end
-    if toBool(modData.HotWired) then
+    if CWTitleVehicle.toBool(modData.HotWired) then
         request.hotwire = true
     end
 
@@ -368,18 +456,20 @@ function CWTitleVehicle.buildSpawnRequest(player, pinkslip)
     return request
 end
 
-local claimFailedText = {
-    outside = "IGUI_CW_Claim_Outside",
-    invalid = "IGUI_CW_Tooltip_Invalid",
-    spawn = "IGUI_CW_Claim_NoRoom",
-}
-
 -- Feedback when a pinkslip could not be claimed.
 function CWTitleVehicle.sayClaimFailed(player, reason)
     if not player then return end
-    player:Say(getText(claimFailedText[reason] or "IGUI_CW_Claim_Failed"))
+    player:Say(getText(CWTitleVehicle.ClaimFailedText[reason] or "IGUI_CW_Claim_Failed"))
 end
 
-Events.OnInitGlobalModData.Add(CWTitleVehicle.refreshLists)
+-- Fire a CarWanna event (see the top of this file).
+function CWTitleVehicle.triggerEvent(eventName, player, vehicle, pinkslip)
+    triggerEvent(eventName, player, vehicle, pinkslip)
+end
 
-noise("shared loaded")
+LuaEventManager.AddEvent(CWTitleVehicle.EVENT_REGISTERED)
+LuaEventManager.AddEvent(CWTitleVehicle.EVENT_CLAIMED)
+
+CWTitleVehicle.addEventHandler("OnInitGlobalModData", CWTitleVehicle, "refreshLists")
+
+CWTitleVehicle.noise("shared loaded")

@@ -1,3 +1,11 @@
+--[[
+    CarWanna, Multiplayer car spawning library for Project Zomboid.
+    Copyright (C) 2022  Xyberviri
+
+    Pinkslip and registration form loot. Runs on OnInitGlobalModData, so
+    other mods can add rooms to CWTitleVehicle.Loot.PinkSlipContainers or
+    lists to CWTitleVehicle.Loot.FormContainers before that.
+--]]
 require 'Items/SuburbsDistributions'
 require 'Items/Distributions'
 require 'Items/ProceduralDistributions'
@@ -5,37 +13,39 @@ require "Items/ItemPicker"
 require "CWShared"
 
 CWTitleVehicle = CWTitleVehicle or {}
-
-local toBool = CWTitleVehicle.toBool
+CWTitleVehicle.Loot = CWTitleVehicle.Loot or {}
 
 -- Rooms and containers that can hold the PinkSlips procedural list.
 -- Build 42 has no "crate" in mechanic or policestorage any more, crates and
 -- other unlisted containers use "other". Missing entries are skipped.
-local PinkSlipContainers = {
+CWTitleVehicle.Loot.PinkSlipContainers = CWTitleVehicle.Loot.PinkSlipContainers or {
     { room = "mechanic", containers = { "crate", "metal_shelves", "other" } },
     { room = "pawnshop", containers = { "counter", "displaycase" } },
     { room = "policestorage", containers = { "crate", "counter", "locker", "metal_shelves", "other" } },
 }
 
-local FormContainers = { "OfficeDesk", "PoliceDesk" }
+-- Procedural lists that can hold the registration form.
+CWTitleVehicle.Loot.FormContainers = CWTitleVehicle.Loot.FormContainers or { "OfficeDesk", "PoliceDesk" }
 
-local function insertItem(list, item, weight)
+function CWTitleVehicle.Loot.insertItem(list, item, weight)
     table.insert(list.items, item)
     table.insert(list.items, weight)
 end
 
-local function CarWanna_InsertTo_ProceduralDistributions(item, weight)
+-- Container loot (the PinkSlips procedural list).
+function CWTitleVehicle.Loot.addToContainerLoot(item, weight)
     print("CarWanna "..item..", item added to container loot, weight is "..string.format("%f",weight))
-    insertItem(ProceduralDistributions.list["PinkSlips"], item, weight)
+    CWTitleVehicle.Loot.insertItem(ProceduralDistributions.list["PinkSlips"], item, weight)
 end
 
-local function CarWanna_InsertTo_SuburbsDistributions(item, weight)
+-- Zombie loot (mechanic outfit).
+function CWTitleVehicle.Loot.addToZombieLoot(item, weight)
     print("CarWanna "..item..", item added to zed loot, weight is "..string.format("%f",weight))
-    insertItem(SuburbsDistributions["all"]["Outfit_Mechanic"], item, weight)
+    CWTitleVehicle.Loot.insertItem(SuburbsDistributions["all"]["Outfit_Mechanic"], item, weight)
 end
 
-local function addPinkSlipContainers(weightChance)
-    for _, entry in ipairs(PinkSlipContainers) do
+function CWTitleVehicle.Loot.addPinkSlipContainers(weightChance)
+    for _, entry in ipairs(CWTitleVehicle.Loot.PinkSlipContainers) do
         local room = SuburbsDistributions[entry.room]
         if room then
             for _, containerName in ipairs(entry.containers) do
@@ -51,7 +61,71 @@ local function addPinkSlipContainers(weightChance)
     end
 end
 
-local OnInitGlobalModData = function(newGame)
+function CWTitleVehicle.Loot.addForms(sandbox)
+    local formitem = CWTitleVehicle.REGISTRATION_FORM
+    local formchance = sandbox.FormChance or 1
+    print("Adding "..formitem.." to loot tables at "..formchance)
+    for _, listName in ipairs(CWTitleVehicle.Loot.FormContainers) do
+        local list = ProceduralDistributions.list[listName]
+        if list and list.items then
+            CWTitleVehicle.Loot.insertItem(list, formitem, formchance)
+        end
+    end
+end
+
+-- Add one pinkslip item script to the loot it is allowed in.
+function CWTitleVehicle.Loot.addPinkSlip(itemname, sandbox, blacklist)
+    if blacklist[itemname] then
+        print("CarWanna "..itemname..", item is blacklisted by config.")
+        return
+    end
+
+    local scriptItem = instanceItem(itemname)
+    local modData = scriptItem and scriptItem:getModData() or {}
+    if not CWTitleVehicle.getVehicleScript(modData.VehicleID) then
+        print("CarWanna "..itemname..", item Not Added, the vehicle it spawns, "..tostring(modData.VehicleID)..", was not found.")
+        return
+    end
+    if CWTitleVehicle.toBool(modData.isBlacklisted) then
+        print("CarWanna "..itemname..", item is blacklisted by pinkslip.")
+        return
+    end
+
+    if sandbox.EnableFoundLoot then
+        CWTitleVehicle.Loot.addToContainerLoot(itemname, tonumber(modData.LootChance) or 1)
+    end
+    if sandbox.EnableZedLoot then
+        CWTitleVehicle.Loot.addToZombieLoot(itemname, sandbox.ZedLootChance)
+    end
+end
+
+-- Every item in the PinkSlip module.
+function CWTitleVehicle.Loot.addPinkSlips(sandbox)
+    --Make sure mechanic outfit exists in loot table.
+    if sandbox.EnableZedLoot then
+        SuburbsDistributions.all.Outfit_Mechanic = SuburbsDistributions.all.Outfit_Mechanic or {rolls = 1,items = {},junk= {rolls =1, items={}}}
+    end
+    --Add Pinkslip loot distribution list
+    if sandbox.EnableFoundLoot then
+        ProceduralDistributions.list.PinkSlips = ProceduralDistributions.list.PinkSlips or {rolls = 1,items = {},junk = {rolls = 1, items={}}}
+        CWTitleVehicle.Loot.addPinkSlipContainers(sandbox.FoundLootChance)
+    end
+
+    local blacklist = {}
+    for _, v in ipairs(CWTitleVehicle.splitList(sandbox.LootBlackList)) do
+        blacklist[v] = true
+    end
+
+    local items = getAllItems()
+    for i = 0, items:size() - 1 do
+        local item = items:get(i)
+        if item:getModuleName() == "PinkSlip" then
+            CWTitleVehicle.Loot.addPinkSlip(item:getFullName(), sandbox, blacklist)
+        end
+    end
+end
+
+function CWTitleVehicle.Loot.OnInitGlobalModData(newGame)
     local sandbox = CWTitleVehicle.getSandbox()
     print( "CarWanna Options" )
     print( "enablefoundloot = ", sandbox.EnableFoundLoot )
@@ -63,64 +137,11 @@ local OnInitGlobalModData = function(newGame)
     CWTitleVehicle.refreshLists()
 
     if sandbox.NeedForm and sandbox.FormLoot then
-        local formitem = CWTitleVehicle.REGISTRATION_FORM
-        local formchance = sandbox.FormChance or 1
-        print("Adding "..formitem.." to loot tables at "..formchance)
-        for _, listName in ipairs(FormContainers) do
-            local list = ProceduralDistributions.list[listName]
-            if list and list.items then
-                insertItem(list, formitem, formchance)
-            end
-        end
+        CWTitleVehicle.Loot.addForms(sandbox)
     end
 
-    if ( sandbox.EnableFoundLoot or sandbox.EnableZedLoot  ) then
-        --Make sure mechanic outfit exists in loot table.
-        if sandbox.EnableZedLoot then
-            SuburbsDistributions.all.Outfit_Mechanic = SuburbsDistributions.all.Outfit_Mechanic or {rolls = 1,items = {},junk= {rolls =1, items={}}}
-        end
-        --Add Pinkslip loot distribution list
-        if sandbox.EnableFoundLoot then
-            ProceduralDistributions.list.PinkSlips = ProceduralDistributions.list.PinkSlips or {rolls = 1,items = {},junk = {rolls = 1, items={}}}
-            addPinkSlipContainers(sandbox.FoundLootChance)
-        end
-
-        --Build blacklist
-        local blacklist = {}
-        for _, v in ipairs(CWTitleVehicle.splitList(sandbox.LootBlackList)) do
-            blacklist[v] = true
-        end
-
-        local items = getAllItems()
-        for i=0,items:size()-1 do
-            local item = items:get(i);
-            if (item:getModuleName() == "PinkSlip") then
-                local itemname = item:getFullName()
-                if blacklist[itemname] then
-                    print("CarWanna "..itemname..", item is blacklisted by config.")
-                else
-                    local scriptItem = instanceItem(itemname)
-                    local modData = scriptItem and scriptItem:getModData() or {}
-                    local vehicle = CWTitleVehicle.getVehicleScript(modData.VehicleID)
-                    if vehicle then
-                    --Spawned Vehicle Exists
-                        if not toBool(modData.isBlacklisted) then
-                        --Not on any blacklist
-                            if sandbox.EnableFoundLoot then
-                                CarWanna_InsertTo_ProceduralDistributions(itemname, tonumber(modData.LootChance) or 1)
-                            end
-                            if sandbox.EnableZedLoot then
-                                CarWanna_InsertTo_SuburbsDistributions(itemname, sandbox.ZedLootChance)
-                            end
-                        else
-                            print("CarWanna "..itemname..", item is blacklisted by pinkslip.")
-                        end
-                    else
-                        print("CarWanna "..itemname..", item Not Added, the vehicle it spawns, "..tostring(modData.VehicleID)..", was not found.")
-                    end
-                end
-            end
-        end
+    if sandbox.EnableFoundLoot or sandbox.EnableZedLoot then
+        CWTitleVehicle.Loot.addPinkSlips(sandbox)
     else
         print("CarWanna pinkslip loot options are disable.")
     end
@@ -130,9 +151,10 @@ local OnInitGlobalModData = function(newGame)
     end
 end
 
-CWTitleVehicle.ReloadDistributionSettings = function()
+-- B41 name kept for other mods.
+function CWTitleVehicle.ReloadDistributionSettings()
     print("CarWanna added loot, reloading loot tables")
     ItemPickerJava.Parse()
 end
 
-Events.OnInitGlobalModData.Add(OnInitGlobalModData)
+CWTitleVehicle.addEventHandler("OnInitGlobalModData", CWTitleVehicle.Loot, "OnInitGlobalModData")
