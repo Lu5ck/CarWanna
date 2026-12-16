@@ -383,7 +383,6 @@ function CWTitleVehicle.buildSpawnRequest(player, pinkslip)
     if modData.Parts then
         -- Player created pinkslip (see CWVehicleData.lua)
         request.parts = modData.Parts
-        request.fullstate = (tonumber(modData.CWDataVersion) or 1) >= 2
         request.state = modData.State
         request.moddata = modData.VehicleModData
     else

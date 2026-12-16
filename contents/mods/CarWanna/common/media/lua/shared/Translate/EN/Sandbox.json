@@ -15,11 +15,9 @@
     "Sandbox_CarWanna_MustHaveAllParts": "Require all Parts.",
     "Sandbox_CarWanna_PartWhiteList": "Part Whitelist",
     "Sandbox_CarWanna_MinmumCondition": "Minimum part condition",
-    "Sandbox_CarWanna_FixNodisplay": "Fix Nodisplay Parts",
     "Sandbox_CarWanna_ShowAllParts": "Show pinkslip part conditions",
     "Sandbox_CarWanna_VehicleBlacklist": "Registration Blacklist",
     "Sandbox_CarWanna_AdminOverride": "Registration Admin Override",
-    "Sandbox_CarWanna_ExperimentalColor": "Experimental Color Mode",
     "Sandbox_CarWanna_EnableFoundLoot_tooltip": "Enabling this feature will add pinkslips to container loot tables.",
     "Sandbox_CarWanna_FoundLootChance_tooltip": "Chance that a pinkslip might be found in a container.",
     "Sandbox_CarWanna_AlwaysFindLoot_tooltip": "PinkSlips have a 50% chance of not appearing in containers. \\n Enable this if you want signficantly more pinkslip loot.",
@@ -35,9 +33,7 @@
     "Sandbox_CarWanna_MustHaveAllParts_tooltip": "Vehicle can not be missing any parts, this might prevent some modded vehicles from being converted. \\n Whitelisted parts are excluded.",
     "Sandbox_CarWanna_PartWhiteList_tooltip": "These parts do not have to be repaired or installed. \\n Example: GasTank;Heater;GloveBox",
     "Sandbox_CarWanna_MinmumCondition_tooltip": "Minimum condition that all existing parts must be in order to be accepted.",
-    "Sandbox_CarWanna_FixNodisplay_tooltip": "Set hidden (nodisplay) parts to 100% condition on vehicles spawned from premade pinkslips. \\n Player made pinkslips restore hidden parts as they were. \\n This will fix issues with vehicles spawning in at less than 100% overall condition. \\n But has potential to cause some unintended side effects.",
     "Sandbox_CarWanna_ShowAllParts_tooltip": "Show condition of parts that exist on vehicle. \\n NOTE: This show a lot of information for modded vehicles.",
     "Sandbox_CarWanna_VehicleBlacklist_tooltip": "list of vehicle id's that can not be register and turned into pinkslips. \\n Example: Base.Van;Base.CarLights",
-    "Sandbox_CarWanna_AdminOverride_tooltip": "Allows players with admin to register a vehicle when normally blocked for players.",
-    "Sandbox_CarWanna_ExperimentalColor_tooltip": "This feature forces vanilla cars to spawn with the correct colors in multiplayer. \\n Only enable if your vanilla cars aren't the correct color when they spawn in multiplayer."
+    "Sandbox_CarWanna_AdminOverride_tooltip": "Allows players with admin to register a vehicle when normally blocked for players."
 }

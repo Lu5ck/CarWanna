@@ -23,8 +23,9 @@ require "CWShared"
 
 CWTitleVehicle = CWTitleVehicle or {}
 
--- 1: B41 style pinkslip (visible parts only), 2: full vehicle state.
-CWTitleVehicle.DATA_VERSION = 2
+-- Format of the data recorded on a player made pinkslip (CWDataVersion).
+-- Raise it when the format changes so older pinkslips can be told apart.
+CWTitleVehicle.DATA_VERSION = 1
 
 CWTitleVehicle.COPY_MAX_DEPTH = 20
 
@@ -436,11 +437,9 @@ end
 
 --[[
     Put one recorded part back. clear empties the random loot a fresh vehicle
-    spawns with. full is true for pinkslips that recorded everything
-    (CWDataVersion 2), older pinkslips only restore what they recorded.
-    Radios are done later by restoreDevices, they need the battery.
+    spawns with. Radios are done later by restoreDevices, they need the battery.
 --]]
-function CWTitleVehicle.restorePart(car, part, data, clear, full)
+function CWTitleVehicle.restorePart(car, part, data, clear)
     local item = nil
     if CWTitleVehicle.partHasItemType(part) then
         if data.Missing or not data.Item then
@@ -453,9 +452,7 @@ function CWTitleVehicle.restorePart(car, part, data, clear, full)
     if data.MechanicSkill then
         part:setMechanicSkillInstaller(data.MechanicSkill)
     end
-    if full then
-        CWTitleVehicle.replaceTable(part:getModData(), data.ModData)
-    end
+    CWTitleVehicle.replaceTable(part:getModData(), data.ModData)
 
     -- Nothing else to restore on an empty part slot.
     if CWTitleVehicle.partHasItemType(part) and not item then
@@ -491,9 +488,6 @@ function CWTitleVehicle.restorePart(car, part, data, clear, full)
         door:setLocked(data.Door.Locked == true)
         door:setLockBroken(data.Door.LockBroken == true)
         car:transmitPartDoor(part)
-    elseif door then
-        -- Older pinkslips did not record doors.
-        CWTitleVehicle.fixDoorLock(car, part)
     end
 
     local window = part:getWindow()

@@ -85,43 +85,17 @@ function CWTitleVehicle.giveKey(player, car, sq)
     end
 end
 
--- Spawn the vehicle with the requested colour. "Experimental color mode" sets
--- the script's forced colour for the spawn, then puts the old value back.
+-- Spawn the vehicle on the square, nil when it could not be spawned.
 function CWTitleVehicle.addVehicle(args, sq)
-    local script = getScriptManager():getVehicle(args.type)
-    if not script then
+    if not getScriptManager():getVehicle(args.type) then
         print("[CarWanna]: Vehicle script "..tostring(args.type).." does not exist.")
         return nil
     end
 
-    local forced = nil
-    if args.color and CWTitleVehicle.getSandbox().ExperimentalColor then
-        forced = { h = script:getForcedHue(), s = script:getForcedSat(), v = script:getForcedVal() }
-        script:setForcedHue(args.color.h)
-        script:setForcedSat(args.color.s)
-        script:setForcedVal(args.color.v)
-    end
-
     local car = addVehicleDebug(args.type, args.dir, args.skin, sq)
-
-    if forced then
-        script:setForcedHue(forced.h)
-        script:setForcedSat(forced.s)
-        script:setForcedVal(forced.v)
-    end
-
     if not car then return nil end
     -- addVehicleDebug does not add the vehicle to the world when the spot is invalid.
     return getVehicleById(car:getId())
-end
-
--- Hidden ("nodisplay") parts on vehicles that have no recorded data for them.
-function CWTitleVehicle.fixHiddenPart(car, part)
-    if CWTitleVehicle.getSandbox().FixNodisplay then
-        part:setCondition(100)
-        car:transmitPartCondition(part)
-    end
-    CWTitleVehicle.noise("Skipping " .. part:getId() .. ", since its set to nodisplay")
 end
 
 -- Visible parts of a vehicle spawned from a premade pinkslip or the spawnVehicle command.
@@ -177,23 +151,19 @@ function CWTitleVehicle.applyPremadePart(car, part, args)
 end
 
 -- Set up one part of a freshly spawned vehicle from the spawn arguments.
+-- Hidden ("nodisplay") parts with nothing recorded keep what the game spawned them with.
 function CWTitleVehicle.applyPart(car, part, args)
     local hidden = part:getCategory() == "nodisplay"
     if args.parts then
         -- Player made pinkslip (Base.AutoTitle), see CWVehicleData.lua
         local partdata = args.parts[part:getId()]
         if partdata then
-            CWTitleVehicle.restorePart(car, part, partdata, args.clear, args.fullstate)
-        elseif hidden then
-            -- Pinkslip made before hidden parts were recorded
-            CWTitleVehicle.fixHiddenPart(car, part)
-        elseif CWTitleVehicle.partHasItemType(part) then
-            -- Part was not on the vehicle
+            CWTitleVehicle.restorePart(car, part, partdata, args.clear)
+        elseif not hidden and CWTitleVehicle.partHasItemType(part) then
+            -- The vehicle type gained this part after the pinkslip was made (a mod update).
             CWTitleVehicle.removePartItem(car, part)
         end
-    elseif hidden then
-        CWTitleVehicle.fixHiddenPart(car, part)
-    else
+    elseif not hidden then
         CWTitleVehicle.applyPremadePart(car, part, args)
     end
 end
@@ -244,7 +214,7 @@ function CWTitleVehicle.spawnVehicle(player, args)
     end
     print("[CarWanna]: Vehicle Created ID: "..car:getId())
 
-    if args.color and not CWTitleVehicle.getSandbox().ExperimentalColor then
+    if args.color then
         CWTitleVehicle.noise("Coloring Vehicle "..tostring(args.color.h).." "..tostring(args.color.s).." "..tostring(args.color.v))
         car:setColorHSV(args.color.h, args.color.s, args.color.v)
         car:transmitColorHSV()

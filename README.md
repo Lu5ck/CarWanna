@@ -110,8 +110,6 @@ A player made pinkslip records the whole vehicle and **Claim Vehicle** puts it b
 
 Keys are not recorded: the player's key is taken and a new key is made for the new vehicle. The new vehicle gets a new vehicle id.
 
-`Fix Nodisplay Parts` only applies to premade pinkslips, the `spawnVehicle` command and pinkslips made by older versions that did not record hidden parts.
-
 ## Using CarWanna from other mods
 Every CarWanna function lives on the global `CWTitleVehicle` table (`CWTitleVehicle.UI`, `CWTitleVehicle.Tooltip`, `CWTitleVehicle.Loot`, `CWTitleVehicle.Commands`) and CarWanna always calls them through it. Event handlers look the function up on each call too, so a mod can wrap or replace any function at load time and CarWanna uses the new one:
 ```

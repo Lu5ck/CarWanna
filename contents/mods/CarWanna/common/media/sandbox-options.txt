@@ -85,12 +85,6 @@ option CarWanna.MinmumCondition
 	page = CarWanna, translation = CarWanna_MinmumCondition,
 }
 
-option CarWanna.FixNodisplay
-{
-	type = boolean, default = false,
-	page = CarWanna, translation = CarWanna_FixNodisplay,
-}
-
 option CarWanna.ShowAllParts
 {
 	type = boolean, default = false,
@@ -101,10 +95,4 @@ option CarWanna.AdminOverride
 {
 	type = boolean, default = false,
 	page = CarWanna, translation = CarWanna_AdminOverride,
-}
-
-option CarWanna.ExperimentalColor
-{
-	type = boolean, default = false,
-	page = CarWanna, translation = CarWanna_ExperimentalColor,
 }
