@@ -1,7 +1,4 @@
---[[
-    CarWanna, Multiplayer car spawning library for Project Zomboid.
-    Copyright (C) 2022  Xyberviri
-    
+--[[  
     Generate premade pinkslips for every vehicle in the game, vanilla and
     modded, as a template mod in CarWanna's mod storage:
         <Zomboid folder>/mod_storage/cw/CWPinkSlipTemplate/

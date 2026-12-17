@@ -1,7 +1,4 @@
 --[[
-    CarWanna, Multiplayer car spawning library for Project Zomboid.
-    Copyright (C) 2022  Xyberviri
-
     Admin tools in the world context menu, under the "Admin [Mods]" submenu
     that other mods share:
         Admin [Mods] > Generate PinkSlips

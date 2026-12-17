@@ -1,7 +1,4 @@
 --[[
-    CarWanna, Multiplayer car spawning library for Project Zomboid.
-    Copyright (C) 2022  Xyberviri
-
     Turn a vehicle into a player made pinkslip (Base.AutoTitle).
 
     Build 42: the action lives in shared so complete() runs on the server in
