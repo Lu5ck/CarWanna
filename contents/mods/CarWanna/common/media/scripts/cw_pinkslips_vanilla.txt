@@ -1,0 +1,2518 @@
+module PinkSlip {
+    imports
+    {
+        Base
+    }
+
+    item CarLightsBulletinSheriff
+    {
+        DisplayName = PinkSlip: Bulletin Sheriff Chevalier Nyala,
+        VehicleID = Base.CarLightsBulletinSheriff,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item CarLightsKST
+    {
+        DisplayName = PinkSlip: State Trooper Chevalier Nyala,
+        VehicleID = Base.CarLightsKST,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item CarLightsLouisvilleCounty
+    {
+        DisplayName = PinkSlip: LCPD Chevalier Nyala,
+        VehicleID = Base.CarLightsLouisvilleCounty,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item CarLightsMuldraughPolice
+    {
+        DisplayName = PinkSlip: Muldraugh Police Chevalier Nyala,
+        VehicleID = Base.CarLightsMuldraughPolice,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item CarLightsPolice
+    {
+        DisplayName = PinkSlip: Police Chevalier Nyala,
+        VehicleID = Base.CarLightsPolice,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item CarLightsRanger
+    {
+        DisplayName = PinkSlip: Ranger Chevalier Nyala,
+        VehicleID = Base.CarLightsRanger,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item CarLuxury
+    {
+        DisplayName = PinkSlip: Mercia Lang 4000,
+        VehicleID = Base.CarLuxury,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item CarNormal
+    {
+        DisplayName = PinkSlip: Chevalier Nyala,
+        VehicleID = Base.CarNormal,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item CarStationWagon
+    {
+        DisplayName = PinkSlip: Chevalier Cerise Wagon,
+        VehicleID = Base.CarStationWagon,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item CarStationWagon2
+    {
+        DisplayName = PinkSlip: Chevalier Cerise Wagon,
+        VehicleID = Base.CarStationWagon2,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item CarTaxi
+    {
+        DisplayName = PinkSlip: Taxi,
+        VehicleID = Base.CarTaxi,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item CarTaxi2
+    {
+        DisplayName = PinkSlip: Taxi,
+        VehicleID = Base.CarTaxi2,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item ModernCar
+    {
+        DisplayName = PinkSlip: Dash Elite,
+        VehicleID = Base.ModernCar,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item ModernCar02
+    {
+        DisplayName = PinkSlip: Chevalier Primani,
+        VehicleID = Base.ModernCar02,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item ModernCarLightsCityLouisvillePD
+    {
+        DisplayName = PinkSlip: Louisville Police Dash Elite,
+        VehicleID = Base.ModernCarLightsCityLouisvillePD,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item ModernCarLightsMeadeSheriff
+    {
+        DisplayName = PinkSlip: Meade Sheriff Dash Elite,
+        VehicleID = Base.ModernCarLightsMeadeSheriff,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item ModernCarLightsWestPoint
+    {
+        DisplayName = PinkSlip: West Point Police Dash Elite,
+        VehicleID = Base.ModernCarLightsWestPoint,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item ModernCar_Martin
+    {
+        DisplayName = PinkSlip: ModernCar_Martin,
+        VehicleID = Base.ModernCar_Martin,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item OffRoad
+    {
+        DisplayName = PinkSlip: Dash Rancher,
+        VehicleID = Base.OffRoad,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpTruck
+    {
+        DisplayName = PinkSlip: Chevalier D6,
+        VehicleID = Base.PickUpTruck,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpTruckJPLandscaping
+    {
+        DisplayName = PinkSlip: JP Landscaping Chevalier D6,
+        VehicleID = Base.PickUpTruckJPLandscaping,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpTruckLightsAirport
+    {
+        DisplayName = PinkSlip: Airport Chevalier D6,
+        VehicleID = Base.PickUpTruckLightsAirport,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpTruckLightsAirportSecurity
+    {
+        DisplayName = PinkSlip: Airport Security Chevalier D6,
+        VehicleID = Base.PickUpTruckLightsAirportSecurity,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpTruckLightsFire
+    {
+        DisplayName = PinkSlip: Fire Department Chevalier D6,
+        VehicleID = Base.PickUpTruckLightsFire,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpTruckLightsFossoil
+    {
+        DisplayName = PinkSlip: Fossoil Chevalier D6,
+        VehicleID = Base.PickUpTruckLightsFossoil,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpTruckLightsRanger
+    {
+        DisplayName = PinkSlip: Ranger Chevalier D6,
+        VehicleID = Base.PickUpTruckLightsRanger,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpTruckMccoy
+    {
+        DisplayName = PinkSlip: McCoy Chevalier D6,
+        VehicleID = Base.PickUpTruckMccoy,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpTruck_Camo
+    {
+        DisplayName = PinkSlip: Chevalier D6,
+        VehicleID = Base.PickUpTruck_Camo,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVan
+    {
+        DisplayName = PinkSlip: Dash Bulldriver,
+        VehicleID = Base.PickUpVan,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanBrickingIt
+    {
+        DisplayName = PinkSlip: Bricking It Dash Bulldriver,
+        VehicleID = Base.PickUpVanBrickingIt,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanBuilder
+    {
+        DisplayName = PinkSlip: Builder's Dash Bulldriver,
+        VehicleID = Base.PickUpVanBuilder,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanCallowayLandscaping
+    {
+        DisplayName = PinkSlip: Calloway Landscaping Dash Bulldriver,
+        VehicleID = Base.PickUpVanCallowayLandscaping,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanHeltonMetalWorking
+    {
+        DisplayName = PinkSlip: Helton Metalworking Dash Bulldriver,
+        VehicleID = Base.PickUpVanHeltonMetalWorking,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanKimbleKonstruction
+    {
+        DisplayName = PinkSlip: Kimbler Konstruction Dash Bulldriver,
+        VehicleID = Base.PickUpVanKimbleKonstruction,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanLightsCarpenter
+    {
+        DisplayName = PinkSlip: Carpenter's Dash Bulldriver,
+        VehicleID = Base.PickUpVanLightsCarpenter,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanLightsFire
+    {
+        DisplayName = PinkSlip: Fire Department Dash Bulldriver,
+        VehicleID = Base.PickUpVanLightsFire,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanLightsFossoil
+    {
+        DisplayName = PinkSlip: Fossoil Dash Bulldriver,
+        VehicleID = Base.PickUpVanLightsFossoil,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanLightsKentuckyLumber
+    {
+        DisplayName = PinkSlip: Kentucky Lumber Dash Bulldriver,
+        VehicleID = Base.PickUpVanLightsKentuckyLumber,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanLightsLouisvilleCounty
+    {
+        DisplayName = PinkSlip: LCPD Dash Bulldriver,
+        VehicleID = Base.PickUpVanLightsLouisvilleCounty,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanLightsPolice
+    {
+        DisplayName = PinkSlip: Police Dash Bulldriver,
+        VehicleID = Base.PickUpVanLightsPolice,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanLightsRanger
+    {
+        DisplayName = PinkSlip: Ranger Dash Bulldriver,
+        VehicleID = Base.PickUpVanLightsRanger,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanLightsStatePolice
+    {
+        DisplayName = PinkSlip: State Trooper Dash Bulldriver,
+        VehicleID = Base.PickUpVanLightsStatePolice,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanMarchRidgeConstruction
+    {
+        DisplayName = PinkSlip: March Ridge Construction Dash Bulldriver,
+        VehicleID = Base.PickUpVanMarchRidgeConstruction,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanMccoy
+    {
+        DisplayName = PinkSlip: McCoy Dash Bulldriver,
+        VehicleID = Base.PickUpVanMccoy,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanMetalworker
+    {
+        DisplayName = PinkSlip: Metalworker's Dash Bulldriver,
+        VehicleID = Base.PickUpVanMetalworker,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanWeldingbyCamille
+    {
+        DisplayName = PinkSlip: Welding by Camille Dash Bulldriver,
+        VehicleID = Base.PickUpVanWeldingbyCamille,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVanYingsWood
+    {
+        DisplayName = PinkSlip: Van Yings Wood Dash Bulldriver,
+        VehicleID = Base.PickUpVanYingsWood,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item PickUpVan_Camo
+    {
+        DisplayName = PinkSlip: Dash Bulldriver,
+        VehicleID = Base.PickUpVan_Camo,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item RaceCar12
+    {
+        DisplayName = PinkSlip: Race Car,
+        VehicleID = Base.RaceCar12,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item RaceCar34
+    {
+        DisplayName = PinkSlip: Race Car,
+        VehicleID = Base.RaceCar34,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item RaceCar58
+    {
+        DisplayName = PinkSlip: Race Car,
+        VehicleID = Base.RaceCar58,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item SUV
+    {
+        DisplayName = PinkSlip: Franklin All-Terrain,
+        VehicleID = Base.SUV,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item SmallCar
+    {
+        DisplayName = PinkSlip: Chevalier Dart,
+        VehicleID = Base.SmallCar,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item SmallCar02
+    {
+        DisplayName = PinkSlip: Masterson Horizon,
+        VehicleID = Base.SmallCar02,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item SportsCar
+    {
+        DisplayName = PinkSlip: Chevalier Cossette,
+        VehicleID = Base.SportsCar,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item SportsCar_ez
+    {
+        DisplayName = PinkSlip: SportsCar_ez,
+        VehicleID = Base.SportsCar_ez,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan
+    {
+        DisplayName = PinkSlip: Chevalier Step Van,
+        VehicleID = Base.StepVan,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVanAirportCatering
+    {
+        DisplayName = PinkSlip: Airport Catering Chevalier Step Van,
+        VehicleID = Base.StepVanAirportCatering,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVanMail
+    {
+        DisplayName = PinkSlip: Mail Chevalier Step Van,
+        VehicleID = Base.StepVanMail,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Blacksmith
+    {
+        DisplayName = PinkSlip: StepVan_Blacksmith,
+        VehicleID = Base.StepVan_Blacksmith,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Butchers
+    {
+        DisplayName = PinkSlip: StepVan_Butchers,
+        VehicleID = Base.StepVan_Butchers,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Cereal
+    {
+        DisplayName = PinkSlip: Cereal Delivery Chevalier Step Van,
+        VehicleID = Base.StepVan_Cereal,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Citr8
+    {
+        DisplayName = PinkSlip: Citr8 Chevalier Step Van,
+        VehicleID = Base.StepVan_Citr8,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_CompleteRepairShop
+    {
+        DisplayName = PinkSlip: Complete Repair Shop Chevalier Step Van,
+        VehicleID = Base.StepVan_CompleteRepairShop,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Florist
+    {
+        DisplayName = PinkSlip: StepVan_Florist,
+        VehicleID = Base.StepVan_Florist,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Genuine_Beer
+    {
+        DisplayName = PinkSlip: Genuine Beer Chevalier Step Van,
+        VehicleID = Base.StepVan_Genuine_Beer,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Glass
+    {
+        DisplayName = PinkSlip: StepVan_Glass,
+        VehicleID = Base.StepVan_Glass,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Heralds
+    {
+        DisplayName = PinkSlip: KY Herald Chevalier Step Van,
+        VehicleID = Base.StepVan_Heralds,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_HuangsLaundry
+    {
+        DisplayName = PinkSlip: Huang's Laundry Chevalier Step Van,
+        VehicleID = Base.StepVan_HuangsLaundry,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Jorgensen
+    {
+        DisplayName = PinkSlip: Jorgensen Chevalier Step Van,
+        VehicleID = Base.StepVan_Jorgensen,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_LouisvilleMotorShop
+    {
+        DisplayName = PinkSlip: Louisville Motorshop Chevalier Step Van,
+        VehicleID = Base.StepVan_LouisvilleMotorShop,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_LouisvilleSWAT
+    {
+        DisplayName = PinkSlip: Louisville SWAT Chevalier Step Van,
+        VehicleID = Base.StepVan_LouisvilleSWAT,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_MarineBites
+    {
+        DisplayName = PinkSlip: Marine Bites Chevalier Step Van,
+        VehicleID = Base.StepVan_MarineBites,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Masonry
+    {
+        DisplayName = PinkSlip: StepVan_Masonry,
+        VehicleID = Base.StepVan_Masonry,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Mechanic
+    {
+        DisplayName = PinkSlip: Mechanic's Chevalier Step Van,
+        VehicleID = Base.StepVan_Mechanic,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_MobileLibrary
+    {
+        DisplayName = PinkSlip: StepVan_MobileLibrary,
+        VehicleID = Base.StepVan_MobileLibrary,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Plonkies
+    {
+        DisplayName = PinkSlip: Plonkies Chevalier Step Van,
+        VehicleID = Base.StepVan_Plonkies,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Propane
+    {
+        DisplayName = PinkSlip: StepVan_Propane,
+        VehicleID = Base.StepVan_Propane,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_RandisPlants
+    {
+        DisplayName = PinkSlip: Randi's Plants Chevalier Step Van,
+        VehicleID = Base.StepVan_RandisPlants,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Scarlet
+    {
+        DisplayName = PinkSlip: Scarlet Oak Chevalier Step Van,
+        VehicleID = Base.StepVan_Scarlet,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_SmartKut
+    {
+        DisplayName = PinkSlip: StepVan_SmartKut,
+        VehicleID = Base.StepVan_SmartKut,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_SouthEasternHosp
+    {
+        DisplayName = PinkSlip: South Eastern Hospitality Chevalier Step Van,
+        VehicleID = Base.StepVan_SouthEasternHosp,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_SouthEasternPaint
+    {
+        DisplayName = PinkSlip: South Eastern Paint Chevalier Step Van,
+        VehicleID = Base.StepVan_SouthEasternPaint,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_USL
+    {
+        DisplayName = PinkSlip: USL Chevalier Step Van,
+        VehicleID = Base.StepVan_USL,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item StepVan_Zippee
+    {
+        DisplayName = PinkSlip: Zippee Chevalier Step Van,
+        VehicleID = Base.StepVan_Zippee,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Trailer
+    {
+        DisplayName = PinkSlip: Trailer,
+        VehicleID = Base.Trailer,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item TrailerAdvert
+    {
+        DisplayName = PinkSlip: Trailer,
+        VehicleID = Base.TrailerAdvert,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item TrailerCover
+    {
+        DisplayName = PinkSlip: Trailer,
+        VehicleID = Base.TrailerCover,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Trailer_Horsebox
+    {
+        DisplayName = PinkSlip: Horse trailer,
+        VehicleID = Base.Trailer_Horsebox,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Trailer_Livestock
+    {
+        DisplayName = PinkSlip: Livestock Trailer,
+        VehicleID = Base.Trailer_Livestock,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van
+    {
+        DisplayName = PinkSlip: Franklin Valuline,
+        VehicleID = Base.Van,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanAmbulance
+    {
+        DisplayName = PinkSlip: Ambulance,
+        VehicleID = Base.VanAmbulance,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanBeckmans
+    {
+        DisplayName = PinkSlip: Beckman's Building Franklin Valuline,
+        VehicleID = Base.VanBeckmans,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanBrewsterHarbin
+    {
+        DisplayName = PinkSlip: Brewster & Harbin Franklin Valuline,
+        VehicleID = Base.VanBrewsterHarbin,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanBuilder
+    {
+        DisplayName = PinkSlip: Builder's Franklin Valuline,
+        VehicleID = Base.VanBuilder,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanCarpenter
+    {
+        DisplayName = PinkSlip: Carpenter's Franklin Valuline,
+        VehicleID = Base.VanCarpenter,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanCoastToCoast
+    {
+        DisplayName = PinkSlip: Coast 2 Coast Franklin Valuline,
+        VehicleID = Base.VanCoastToCoast,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanDeerValley
+    {
+        DisplayName = PinkSlip: Deer Valley Power Franklin Valuline,
+        VehicleID = Base.VanDeerValley,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanFossoil
+    {
+        DisplayName = PinkSlip: Fossoil Franklin Valuline,
+        VehicleID = Base.VanFossoil,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanGardenGods
+    {
+        DisplayName = PinkSlip: Garden Gods Franklin Valuline,
+        VehicleID = Base.VanGardenGods,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanGardener
+    {
+        DisplayName = PinkSlip: Gardener's Franklin Valuline,
+        VehicleID = Base.VanGardener,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanGreenes
+    {
+        DisplayName = PinkSlip: VanGreenes,
+        VehicleID = Base.VanGreenes,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanJohnMcCoy
+    {
+        DisplayName = PinkSlip: John McCoy Woodworking Franklin Valuline,
+        VehicleID = Base.VanJohnMcCoy,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanJonesFabrication
+    {
+        DisplayName = PinkSlip: Jones Fabrication Franklin Valuline,
+        VehicleID = Base.VanJonesFabrication,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanKerrHomes
+    {
+        DisplayName = PinkSlip: Kerr Homes Franklin Valuline,
+        VehicleID = Base.VanKerrHomes,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanKnobCreekGas
+    {
+        DisplayName = PinkSlip: Knob Creek Gas Franklin Valuline,
+        VehicleID = Base.VanKnobCreekGas,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanKnoxCom
+    {
+        DisplayName = PinkSlip: Knox Telecommunications Franklin Valuline,
+        VehicleID = Base.VanKnoxCom,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanKorshunovs
+    {
+        DisplayName = PinkSlip: Korshunov's Car Center Franklin Valuline,
+        VehicleID = Base.VanKorshunovs,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanLouisvilleLandscaping
+    {
+        DisplayName = PinkSlip: Louisville Landscaping Franklin Valuline,
+        VehicleID = Base.VanLouisvilleLandscaping,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanMail
+    {
+        DisplayName = PinkSlip: Mail Franklin Valuline,
+        VehicleID = Base.VanMail,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanMccoy
+    {
+        DisplayName = PinkSlip: McCoy Franklin Valuline,
+        VehicleID = Base.VanMccoy,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanMechanic
+    {
+        DisplayName = PinkSlip: Mechanic's Franklin Valuline,
+        VehicleID = Base.VanMechanic,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanMeltingPointMetal
+    {
+        DisplayName = PinkSlip: Melting Point Metal Franklin Valuline,
+        VehicleID = Base.VanMeltingPointMetal,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanMetalheads
+    {
+        DisplayName = PinkSlip: Metalheads Franklin Valuline,
+        VehicleID = Base.VanMetalheads,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanMetalworker
+    {
+        DisplayName = PinkSlip: Metalworker's Franklin Valuline,
+        VehicleID = Base.VanMetalworker,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanMicheles
+    {
+        DisplayName = PinkSlip: Michele's Woodshop Franklin Valuline,
+        VehicleID = Base.VanMicheles,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanMobileMechanics
+    {
+        DisplayName = PinkSlip: Mobile Mechanics Franklin Valuline,
+        VehicleID = Base.VanMobileMechanics,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanMooreMechanics
+    {
+        DisplayName = PinkSlip: Moore Mechanics Franklin Valuline,
+        VehicleID = Base.VanMooreMechanics,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanOldMill
+    {
+        DisplayName = PinkSlip: Old Mill Water Company Franklin Valuline,
+        VehicleID = Base.VanOldMill,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanOvoFarm
+    {
+        DisplayName = PinkSlip: Franklin Valuline,
+        VehicleID = Base.VanOvoFarm,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanPennSHam
+    {
+        DisplayName = PinkSlip: Penn S. Ham Construction Franklin Valuline,
+        VehicleID = Base.VanPennSHam,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanPlattAuto
+    {
+        DisplayName = PinkSlip: Platt Auto Repair Franklin Valuline,
+        VehicleID = Base.VanPlattAuto,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanPluggedInElectrics
+    {
+        DisplayName = PinkSlip: Plugged In Electrics Franklin Valuline,
+        VehicleID = Base.VanPluggedInElectrics,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanRadio
+    {
+        DisplayName = PinkSlip: LBMW Radio Van,
+        VehicleID = Base.VanRadio,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanRadio_3N
+    {
+        DisplayName = PinkSlip: Triple-N Van,
+        VehicleID = Base.VanRadio_3N,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanRiversideFabrication
+    {
+        DisplayName = PinkSlip: Riverside Fabrication Franklin Valuline,
+        VehicleID = Base.VanRiversideFabrication,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanRosewoodworking
+    {
+        DisplayName = PinkSlip: Rosewoodworking Franklin Valuline,
+        VehicleID = Base.VanRosewoodworking,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanSchwabSheetMetal
+    {
+        DisplayName = PinkSlip: Schwab Sheet Metal Franklin Valuline,
+        VehicleID = Base.VanSchwabSheetMetal,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanSeats
+    {
+        DisplayName = PinkSlip: Franklin Valuline,
+        VehicleID = Base.VanSeats,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanSeatsAirportShuttle
+    {
+        DisplayName = PinkSlip: Airport Franklin Valuline,
+        VehicleID = Base.VanSeatsAirportShuttle,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanSeats_Creature
+    {
+        DisplayName = PinkSlip: Creature Cruiser,
+        VehicleID = Base.VanSeats_Creature,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanSeats_LadyDelighter
+    {
+        DisplayName = PinkSlip: The Lady Delighter,
+        VehicleID = Base.VanSeats_LadyDelighter,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanSeats_Mural
+    {
+        DisplayName = PinkSlip: VanSeats_Mural,
+        VehicleID = Base.VanSeats_Mural,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanSeats_Prison
+    {
+        DisplayName = PinkSlip: Prisoner Transport Franklin Valuline,
+        VehicleID = Base.VanSeats_Prison,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanSeats_Space
+    {
+        DisplayName = PinkSlip: Quantum Vessel,
+        VehicleID = Base.VanSeats_Space,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanSeats_Trippy
+    {
+        DisplayName = PinkSlip: Mesmer Wagon,
+        VehicleID = Base.VanSeats_Trippy,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanSeats_Valkyrie
+    {
+        DisplayName = PinkSlip: Valkyrie's Spear,
+        VehicleID = Base.VanSeats_Valkyrie,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanSpiffo
+    {
+        DisplayName = PinkSlip: Spiffo Van,
+        VehicleID = Base.VanSpiffo,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanTreyBaines
+    {
+        DisplayName = PinkSlip: Trey Baines Franklin Valuline,
+        VehicleID = Base.VanTreyBaines,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanUncloggers
+    {
+        DisplayName = PinkSlip: Uncloggers Franklin Valuline,
+        VehicleID = Base.VanUncloggers,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanUtility
+    {
+        DisplayName = PinkSlip: Utility Franklin Valuline,
+        VehicleID = Base.VanUtility,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item VanWPCarpentry
+    {
+        DisplayName = PinkSlip: WP Carpentry Franklin Valuline,
+        VehicleID = Base.VanWPCarpentry,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_Blacksmith
+    {
+        DisplayName = PinkSlip: Van_Blacksmith,
+        VehicleID = Base.Van_Blacksmith,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_BugWipers
+    {
+        DisplayName = PinkSlip: Bug Wipers Franklin Valuline,
+        VehicleID = Base.Van_BugWipers,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_Charlemange_Beer
+    {
+        DisplayName = PinkSlip: Van_Charlemange_Beer,
+        VehicleID = Base.Van_Charlemange_Beer,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_CraftSupplies
+    {
+        DisplayName = PinkSlip: Van_CraftSupplies,
+        VehicleID = Base.Van_CraftSupplies,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_Glass
+    {
+        DisplayName = PinkSlip: Van_Glass,
+        VehicleID = Base.Van_Glass,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_HeritageTailors
+    {
+        DisplayName = PinkSlip: Van_HeritageTailors,
+        VehicleID = Base.Van_HeritageTailors,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_KnoxDisti
+    {
+        DisplayName = PinkSlip: Knox Distillery Franklin Valuline,
+        VehicleID = Base.Van_KnoxDisti,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_Leather
+    {
+        DisplayName = PinkSlip: Van_Leather,
+        VehicleID = Base.Van_Leather,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_LectroMax
+    {
+        DisplayName = PinkSlip: Lectromax Franklin Valuline,
+        VehicleID = Base.Van_LectroMax,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_Locksmith
+    {
+        DisplayName = PinkSlip: Van_Locksmith,
+        VehicleID = Base.Van_Locksmith,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_Masonry
+    {
+        DisplayName = PinkSlip: Van_Masonry,
+        VehicleID = Base.Van_Masonry,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_MassGenFac
+    {
+        DisplayName = PinkSlip: Mass GenFac Franklin Valuline,
+        VehicleID = Base.Van_MassGenFac,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_Perfick_Potato
+    {
+        DisplayName = PinkSlip: Van_Perfick_Potato,
+        VehicleID = Base.Van_Perfick_Potato,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_Transit
+    {
+        DisplayName = PinkSlip: Transit Franklin Valuline,
+        VehicleID = Base.Van_Transit,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+
+    item Van_VoltMojo
+    {
+        DisplayName = PinkSlip: Volt Mojo Franklin Valuline,
+        VehicleID = Base.Van_VoltMojo,
+        DisplayCategory = CarWanna,
+        Weight = 0.1,
+        ItemType = base:normal,
+        Icon = AutoTitle,
+        WorldStaticModel = CW.AutoTitle,
+        Tooltip = Tooltip_ClaimOutSide,
+        Condition = 100,
+        GasTank = 100,
+        HasKey = true,
+        Tags = carwanna:pinkslip,
+    }
+}
