@@ -2,7 +2,7 @@ VERSION = 1,
 
 option CarWanna.EnableFoundLoot
 {
-	type = boolean, default = true,
+	type = boolean, default = false,
 	page = CarWanna, translation = CarWanna_EnableFoundLoot,
 }
 
@@ -13,7 +13,7 @@ option CarWanna.FoundLootChance = {
 
 option CarWanna.EnableZedLoot
 {
-	type = boolean, default = true,
+	type = boolean, default = false,
 	page = CarWanna, translation = CarWanna_EnableZedLoot,
 }
 
@@ -70,7 +70,7 @@ option CarWanna.AllowHotwire
 
 option CarWanna.MustHaveAllParts
 {
-	type = boolean, default = true,
+	type = boolean, default = false,
 	page = CarWanna, translation = CarWanna_MustHaveAllParts,
 }
 
@@ -93,6 +93,6 @@ option CarWanna.ShowAllParts
 
 option CarWanna.AdminOverride
 {
-	type = boolean, default = false,
+	type = boolean, default = true,
 	page = CarWanna, translation = CarWanna_AdminOverride,
 }
