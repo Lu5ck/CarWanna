@@ -3,13 +3,16 @@
     Copyright (C) 2022  Xyberviri
 
     Generate premade pinkslips for every vehicle in the game, vanilla and
-    modded, as an item script written to CarWanna's mod storage:
-        <Zomboid folder>/mod_storage/cw/cw_pinkslips.txt
+    modded, as a mod's media folder in CarWanna's mod storage:
+        <Zomboid folder>/mod_storage/cw/media/
+            scripts/cw_pinkslips.txt                     the pinkslip items
+            lua/shared/Translate/<language>/ItemName.json  their names
 
-    The file uses the premade pinkslip format (see README.md). Put it in a
-    mod's media/scripts folder to add the pinkslips to the game; with the
-    loot sandbox options on they also spawn as loot. Burnt and smashed wrecks
-    are left out.
+    The items use the premade pinkslip format (see README.md). Copy the media
+    folder into a mod to add the pinkslips to the game; with the loot sandbox
+    options on they also spawn as loot. Burnt and smashed wrecks are left out.
+    The names are in the language the game runs in, the game only has vehicle
+    names in that language.
 
     Admins run it from the world context menu: Admin [Mods] > Generate PinkSlips.
 --]]
@@ -18,11 +21,15 @@ require "CWShared"
 CWTitleVehicle = CWTitleVehicle or {}
 CWTitleVehicle.Generator = CWTitleVehicle.Generator or {}
 
-CWTitleVehicle.Generator.FILE_NAME = "cw_pinkslips.txt"
+-- Files are written under this folder of the mod storage, laid out like a mod's media folder.
+CWTitleVehicle.Generator.FOLDER = "media"
+CWTitleVehicle.Generator.SCRIPT_FILE = "scripts/cw_pinkslips.txt"
+CWTitleVehicle.Generator.TRANSLATE_FOLDER = "lua/shared/Translate"
 -- Only items in this module are added to the loot tables.
 CWTitleVehicle.Generator.MODULE = "PinkSlip"
 
 -- Parameters every generated pinkslip gets, after DisplayName and VehicleID.
+-- DisplayName is only used where ItemName.json has no name for the item.
 -- Other mods can change or add entries before generating.
 CWTitleVehicle.Generator.ItemParameters = CWTitleVehicle.Generator.ItemParameters or {
     { "DisplayCategory", "CarWanna" },
@@ -86,9 +93,12 @@ function CWTitleVehicle.Generator.getItemNames(scripts)
     return names
 end
 
--- A script value ends at a comma and a block at a brace, so those can not be in text values.
+-- A script value ends at a comma and a block at a brace, and /* */ is a comment,
+-- so those can not be in text values.
 function CWTitleVehicle.Generator.cleanText(text)
     text = (string.gsub(tostring(text or ""), "[,{}=\r\n]", " "))
+    text = (string.gsub(text, "%*/", "* /"))
+    text = (string.gsub(text, "/%*", "/ *"))
     text = (string.gsub(text, "%s+", " "))
     return (string.gsub(text, "^%s*(.-)%s*$", "%1"))
 end
@@ -97,13 +107,18 @@ function CWTitleVehicle.Generator.scriptLine(key, value)
     return "        " .. key .. " = " .. value .. ","
 end
 
+-- The name a pinkslip shows, in the language the game runs in.
+function CWTitleVehicle.Generator.getPinkSlipName(script)
+    return "PinkSlip: " .. CWTitleVehicle.getVehicleScriptName(script)
+end
+
 -- The item block of one pinkslip.
 function CWTitleVehicle.Generator.buildItem(script, itemName)
-    local vehicleName = CWTitleVehicle.Generator.cleanText(CWTitleVehicle.getVehicleScriptName(script))
+    local displayName = CWTitleVehicle.Generator.cleanText(CWTitleVehicle.Generator.getPinkSlipName(script))
     local lines = {
         "    item " .. itemName,
         "    {",
-        CWTitleVehicle.Generator.scriptLine("DisplayName", "PinkSlip: " .. vehicleName),
+        CWTitleVehicle.Generator.scriptLine("DisplayName", displayName),
         CWTitleVehicle.Generator.scriptLine("VehicleID", script:getFullName()),
     }
     for _, parameter in ipairs(CWTitleVehicle.Generator.ItemParameters) do
@@ -113,10 +128,8 @@ function CWTitleVehicle.Generator.buildItem(script, itemName)
     return table.concat(lines, "\n")
 end
 
--- The whole file, and how many pinkslips it holds.
-function CWTitleVehicle.Generator.buildScript()
-    local scripts = CWTitleVehicle.Generator.getVehicleScripts()
-    local names = CWTitleVehicle.Generator.getItemNames(scripts)
+-- The item script file for the scripts, with their item names.
+function CWTitleVehicle.Generator.buildScript(scripts, names)
     local lines = {
         "/*",
         "    CarWanna pinkslips for " .. #scripts .. " vehicles, generated in game.",
@@ -134,17 +147,58 @@ function CWTitleVehicle.Generator.buildScript()
     end
     table.insert(lines, "}")
     table.insert(lines, "")
-    return table.concat(lines, "\n"), #scripts
+    return table.concat(lines, "\n")
 end
 
--- Where a file in CarWanna's mod storage is, for showing to players.
+-- A JSON string: quotes and backslashes escaped, control characters dropped.
+function CWTitleVehicle.Generator.jsonString(text)
+    text = (string.gsub(tostring(text or ""), "%c", " "))
+    text = (string.gsub(text, "\\", "\\\\"))
+    text = (string.gsub(text, '"', '\\"'))
+    return '"' .. text .. '"'
+end
+
+-- ItemName.json for the pinkslips: "PinkSlip.Van": "PinkSlip: <vehicle name>".
+function CWTitleVehicle.Generator.buildTranslation(scripts, names)
+    local lines = {}
+    for i, script in ipairs(scripts) do
+        local key = CWTitleVehicle.Generator.MODULE .. "." .. names[i]
+        table.insert(lines, "    " .. CWTitleVehicle.Generator.jsonString(key) .. ": "
+            .. CWTitleVehicle.Generator.jsonString(CWTitleVehicle.Generator.getPinkSlipName(script)))
+    end
+    return "{\n" .. table.concat(lines, ",\n") .. "\n}\n"
+end
+
+-- The game's language folder name, like EN or KO.
+function CWTitleVehicle.Generator.getLanguage()
+    local language = Translator and Translator.getLanguage and Translator.getLanguage()
+    if language then
+        return tostring(language:name())
+    end
+    return "EN"
+end
+
+-- The files to write, file name in the generated folder = text, and how many pinkslips they hold.
+function CWTitleVehicle.Generator.buildFiles()
+    local scripts = CWTitleVehicle.Generator.getVehicleScripts()
+    local names = CWTitleVehicle.Generator.getItemNames(scripts)
+    local translation = CWTitleVehicle.Generator.TRANSLATE_FOLDER .. "/" .. CWTitleVehicle.Generator.getLanguage() .. "/ItemName.json"
+    local files = {
+        [CWTitleVehicle.Generator.SCRIPT_FILE] = CWTitleVehicle.Generator.buildScript(scripts, names),
+        [translation] = CWTitleVehicle.Generator.buildTranslation(scripts, names),
+    }
+    return files, #scripts
+end
+
+-- Where a file or folder in CarWanna's mod storage is, for showing to players.
 function CWTitleVehicle.Generator.getStoragePath(fileName)
     -- Forward slashes: the dialog would turn a "\n" in a Windows path into a new line.
     local folder = (string.gsub(getMyDocumentFolder(), "\\", "/"))
     return folder .. "/mod_storage/" .. string.lower(CWTitleVehicle.MOD_ID) .. "/" .. fileName
 end
 
--- Write text to a file in CarWanna's mod storage. Raises an error when it fails.
+-- Write text to a file in CarWanna's mod storage, folders in fileName are
+-- created as needed. Raises an error when it fails.
 function CWTitleVehicle.Generator.writeStorageFile(fileName, text)
     local writer = getModStorage(CWTitleVehicle.MOD_ID):writer(fileName)
     if not writer then
@@ -155,18 +209,20 @@ function CWTitleVehicle.Generator.writeStorageFile(fileName, text)
 end
 
 --[[
-    Build the pinkslip file and write it to the mod storage.
-    Returns the number of pinkslips and the file's path, or nil and the error.
+    Build the pinkslip files and write them to the mod storage.
+    Returns the number of pinkslips and the generated folder's path, or nil and the error.
 --]]
 function CWTitleVehicle.Generator.generate()
-    local fileName = CWTitleVehicle.Generator.FILE_NAME
-    local text, count = CWTitleVehicle.Generator.buildScript()
-    local ok, err = pcall(CWTitleVehicle.Generator.writeStorageFile, fileName, text)
-    if not ok then
-        print("[CarWanna]: Could not write " .. fileName .. ": " .. tostring(err))
-        return nil, tostring(err)
+    local folder = CWTitleVehicle.Generator.FOLDER
+    local files, count = CWTitleVehicle.Generator.buildFiles()
+    for fileName, text in pairs(files) do
+        local ok, err = pcall(CWTitleVehicle.Generator.writeStorageFile, folder .. "/" .. fileName, text)
+        if not ok then
+            print("[CarWanna]: Could not write " .. folder .. "/" .. fileName .. ": " .. tostring(err))
+            return nil, tostring(err)
+        end
     end
-    local path = CWTitleVehicle.Generator.getStoragePath(fileName)
+    local path = CWTitleVehicle.Generator.getStoragePath(folder)
     print("[CarWanna]: Generated " .. count .. " pinkslips in " .. path)
     return count, path
 end

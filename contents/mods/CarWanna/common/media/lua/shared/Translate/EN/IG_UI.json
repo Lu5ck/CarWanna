@@ -13,6 +13,6 @@
     "IGUI_CW_Claim_NoRoom": "There isn't enough room for the vehicle here.",
     "IGUI_CW_Claim_Failed": "I couldn't claim the vehicle.",
     "IGUI_CW_Generate_Confirm": "Generate all Pinkslips for all Vehicles?",
-    "IGUI_CW_Generate_Done": "Generated %1 pinkslips.\\nYou can find the file in the CarWanna mod storage:\\n%2",
-    "IGUI_CW_Generate_Failed": "Could not write the pinkslip file:\\n%1"
+    "IGUI_CW_Generate_Done": "Generated %1 pinkslips.\\nYou can find the files in the CarWanna mod storage, laid out like a mod's media folder:\\n%2",
+    "IGUI_CW_Generate_Failed": "Could not write the pinkslip files:\\n%1"
 }
