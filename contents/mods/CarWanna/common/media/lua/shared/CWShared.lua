@@ -27,8 +27,9 @@ CWTitleVehicle.PLAYER_PINKSLIP = "Base.AutoTitle"
 CWTitleVehicle.REGISTRATION_FORM = "Base.AutoForm"
 -- Everything CarWanna writes on a pinkslip goes in modData[DATA_KEY].
 CWTitleVehicle.DATA_KEY = "CarWanna"
--- The id in mod.info, it names CarWanna's mod storage folder.
-CWTitleVehicle.MOD_ID = "CW"
+-- The id in 42/mod.info: getModStorage only opens the storage of a loaded mod,
+-- and generated pinkslip mods require it. It also names the mod storage folder.
+CWTitleVehicle.MOD_ID = "CarWanna"
 
 CWTitleVehicle.EVENT_REGISTERED = "OnCWVehicleRegistered"
 CWTitleVehicle.EVENT_CLAIMED = "OnCWVehicleClaimed"

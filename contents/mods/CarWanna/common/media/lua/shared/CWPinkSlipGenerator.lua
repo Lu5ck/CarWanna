@@ -1,8 +1,7 @@
 --[[  
     Generate premade pinkslips for every vehicle in the game, vanilla and
     modded, as a template mod in CarWanna's mod storage:
-        <Zomboid folder>/mod_storage/cw/CWPinkSlipTemplate/
-            mod.info
+        <Zomboid folder>/mod_storage/carwanna/CWPinkSlipTemplate/
             42/mod.info
             common/media/scripts/cw_pinkslips.txt                       the pinkslip items
             common/media/lua/shared/Translate/<language>/ItemName.json  their names
@@ -208,7 +207,6 @@ function CWTitleVehicle.Generator.buildFiles()
     local translation = media .. CWTitleVehicle.Generator.TRANSLATE_FOLDER .. "/" .. CWTitleVehicle.Generator.getLanguage() .. "/ItemName.json"
     local modInfo = CWTitleVehicle.Generator.buildModInfo(#scripts)
     local files = {
-        ["mod.info"] = modInfo,
         [CWTitleVehicle.Generator.VERSION_FOLDER .. "/mod.info"] = modInfo,
         [media .. CWTitleVehicle.Generator.SCRIPT_FILE] = CWTitleVehicle.Generator.buildScript(scripts, names),
         [translation] = CWTitleVehicle.Generator.buildTranslation(scripts, names),

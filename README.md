@@ -14,8 +14,7 @@ https://www.youtube.com/watch?v=dEaTzyuOmEM
 ## Folder layout
 ```
 contents/mods/CarWanna/
-    mod.info, poster.png, icon.png   root mod.info (versionMin=42.0), media/ only holds a placeholder
-    42/                              Build 42 mod.info, poster and icon
+    42/                              Build 42 mod.info (id CarWanna), poster and icon
     common/media/                    everything the mod loads
         registries.lua               registers the carwanna:pinkslip item tag
         lua/client                   context menus and the pinkslip tooltip
@@ -42,13 +41,12 @@ A pinkslip is an item that turns into a vehicle. Right click it in your inventor
 
 CarWanna does not ship premade pinkslips. An admin (or the player in single player) makes them in game: right click the world and pick **Admin [Mods] > Generate PinkSlips**, then answer **Yes** to "Generate all Pinkslips for all Vehicles?". CarWanna writes one pinkslip for every vehicle in the game, vanilla and modded (burnt and smashed wrecks left out), to its mod storage on that computer, as a template mod:
 ```
-<Zomboid folder>/mod_storage/cw/CWPinkSlipTemplate/
-    mod.info
+<Zomboid folder>/mod_storage/carwanna/CWPinkSlipTemplate/
     42/mod.info
     common/media/scripts/cw_pinkslips.txt                        the pinkslip items
     common/media/lua/shared/Translate/<language>/ItemName.json   their names
 ```
-Copy the `CWPinkSlipTemplate` folder to `<Zomboid folder>/mods` and turn the mod on next to CarWanna to add the pinkslips to the game, edit the files first to change or remove pinkslips. The template is named `CarWanna PinkSlip Template` with the id `CWPinkSlipTemplate` and requires CarWanna: rename the folder and change `name` and `id` in both `mod.info` files before you share it, so it does not clash with other generated pinkslip mods. Each pinkslip uses the format below with `Condition = 100`, `GasTank = 100` and `HasKey = true`, named `PinkSlip: <vehicle name>`.
+Copy the `CWPinkSlipTemplate` folder to `<Zomboid folder>/mods` and turn the mod on next to CarWanna to add the pinkslips to the game, edit the files first to change or remove pinkslips. The template is named `CarWanna PinkSlip Template` with the id `CWPinkSlipTemplate` and requires CarWanna: rename the folder and change `name` and `id` in its `42/mod.info` before you share it, so it does not clash with other generated pinkslip mods. Each pinkslip uses the format below with `Condition = 100`, `GasTank = 100` and `HasKey = true`, named `PinkSlip: <vehicle name>`.
 
 The names are written in the language the game runs in when you generate, to that language's folder (`EN`, `KO`, ...), because the game only has vehicle names in the language it runs in. The same name is also the item's `DisplayName`, which other languages fall back to. To add another language, generate again with the game in that language: the new language's folder is added next to the others, and the other files are written again, the same as long as the same vehicle mods are on.
 
