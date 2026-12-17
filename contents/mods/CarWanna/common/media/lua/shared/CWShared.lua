@@ -262,6 +262,31 @@ function CWTitleVehicle.getVehicleOwner(player, vehicle)
     return nil
 end
 
+--[[
+    The owner of the Another Vehicle Claim System (AVCS) claim on the vehicle,
+    nil when it is not claimed or AVCS is not on. A claimed vehicle can never
+    be registered, not even by its owner or with the admin override: AVCS would
+    keep the claim of a vehicle that is gone. Unclaim it in AVCS first.
+    AVCS keeps claims by the SQLID in the vehicle's mod data, a vehicle without
+    one was never claimed. The id is read here rather than with AVCS.getVehicleID,
+    which gives the vehicle an id when it has none.
+--]]
+function CWTitleVehicle.getClaimOwner(player, vehicle)
+    if not AVCS or not AVCS.checkPermission then
+        return nil
+    end
+    local vehicleID = vehicle:getModData().SQLID
+    if vehicleID == nil then
+        return nil
+    end
+    -- true when nobody claimed it, a table with the owner when somebody did
+    local claim = AVCS.checkPermission(player, vehicleID)
+    if type(claim) == "table" then
+        return claim.ownerid or "?"
+    end
+    return nil
+end
+
 -- A part that holds an item (door, tire, seat...), as opposed to a fixed part.
 function CWTitleVehicle.partHasItemType(part)
     return part:getItemType() ~= nil and not part:getItemType():isEmpty()
@@ -341,6 +366,8 @@ function CWTitleVehicle.inspectVehicle(player, vehicle, quiet)
         report.notAvailable = true
     end
 
+    report.claimOwner = CWTitleVehicle.getClaimOwner(player, vehicle)
+
     report.hasKey = player:getInventory():haveThisKeyId(vehicle:getKeyId()) ~= nil
     if not report.hasKey and sandbox.MustHaveKey then
         report.keyBlocks = true
@@ -403,6 +430,13 @@ function CWTitleVehicle.inspectVehicle(player, vehicle, quiet)
     -- Always on and not covered by the admin override: anything left inside would be deleted.
     if #report.containerHasItems > 0 or report.hasAnimals then
         report.itemsBlock = true
+        report.adminOverride = nil
+        report.notAvailable = true
+    end
+
+    -- Always on too, see getClaimOwner.
+    if report.claimOwner then
+        report.claimBlocks = true
         report.adminOverride = nil
         report.notAvailable = true
     end

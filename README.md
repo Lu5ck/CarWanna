@@ -112,6 +112,8 @@ With `Enable Vehicle Registration` on, players can right click a vehicle and pic
 
 The vehicle must be empty: no items in any container (hidden parts included), no tape or CD in the radio and no animals. This is always on and the admin override does not skip it, because items are never stored on the pinkslip.
 
+With [Another Vehicle Claim System](https://github.com/Lu5ck/AnotherVehicleClaimSystem) on, a claimed vehicle can not be registered, not even by its owner or an admin: unclaim it in AVCS first. This is always on too, because AVCS would keep the claim of a vehicle that is gone and count it against the owner's claim limit.
+
 A player made pinkslip records the whole vehicle and **Claim Vehicle** puts it back:
 - model, skin, color, rust and blood
 - every part, hidden (`nodisplay`) parts included: the installed item type, missing parts, condition, gas/air/fluid amounts, battery charge and the mechanic skill of the installer
@@ -137,6 +139,7 @@ end
 Useful entry points:
 - `CWTitleVehicle.inspectVehicle(player, vehicle)`: the registration checks, returns a report table
 - `CWTitleVehicle.getVehicleOwner(player, vehicle)`: claim mod hook, an owner blocks registration
+- `CWTitleVehicle.getClaimOwner(player, vehicle)`: the owner of the AVCS claim on the vehicle, a claim always blocks registration
 - `CWTitleVehicle.getPinkSlipData(pinkslip)`: the CarWanna data of a player made or premade pinkslip
 - `CWTitleVehicle.recordVehicle(data, vehicle)` and `CWTitleVehicle.buildSpawnRequest(player, pinkslip)`: vehicle to pinkslip data and back
 - `CWTitleVehicle.spawnVehicle(player, args)`: server side spawn, the `spawnVehicle` client command calls it

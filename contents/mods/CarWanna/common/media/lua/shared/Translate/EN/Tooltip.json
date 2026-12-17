@@ -8,6 +8,8 @@
     "Tooltip_CW_HasItems": "Has Items",
     "Tooltip_CW_HasAnimals": "Has Animals",
     "Tooltip_CW_Aegis": "Owned Vehicle",
+    "Tooltip_CW_Claimed": "Claimed Vehicle",
+    "Tooltip_CW_Unclaim": "Unclaim it before making a pinkslip",
     "Tooltip_CW_Key": "Vehicle Key",
     "Tooltip_CW_KeyYes": "Have",
     "Tooltip_CW_KeyNo": "Need",

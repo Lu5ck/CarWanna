@@ -95,6 +95,10 @@ function CWTitleVehicle.UI.buildTooltipText(vehicle, report)
     if report.owner then
         text = text .. " <LINE> <LINE> <RGB:1,1,1> " .. getText("Tooltip_CW_Aegis") .. " <LINE> <RGB:1,0,0> " .. tostring(report.owner)
     end
+    if report.claimOwner then
+        text = text .. " <LINE> <LINE> <RGB:1,1,1> " .. getText("Tooltip_CW_Claimed") .. " <LINE> <RGB:1,0,0> " .. tostring(report.claimOwner)
+        text = text .. " <LINE> <RGB:1,0,0> " .. getText("Tooltip_CW_Unclaim")
+    end
 
     text = text .. " <LINE> <LINE> <RGB:1,1,1> " .. getText("Tooltip_CW_Key")
     if report.hasKey then
