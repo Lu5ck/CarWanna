@@ -10,9 +10,15 @@
     The items use the premade pinkslip format (see README.md). Copy the folder
     to <Zomboid folder>/mods to add the pinkslips to the game; with the loot
     sandbox options on they also spawn as loot. Burnt and smashed wrecks are
-    left out. The names are in the language the game runs in, the game only
-    has vehicle names in that language. Generating again in another language
-    adds that language's names next to the others.
+    left out.
+
+    Names: every vehicle gets its name in the language the game runs in.
+    Modded vehicles also get their names in every other language the active
+    mods translate them to, read from the mods' IG_UI.json files. Vanilla
+    names can not be read that way (a mod's IG_UI.json hides the game's own
+    at the same path), so for vanilla vehicles generate again with the game
+    in another language. Names an earlier run wrote are kept unless this run
+    has a name for that vehicle and language.
 
     Admins run it from the world context menu:
         Admin [Mods] > Generate PinkSlips > Vanilla / Mod / Both
@@ -45,6 +51,10 @@ CWTitleVehicle.Generator.VANILLA_SOURCE = "pz-vanilla"
 CWTitleVehicle.Generator.VERSION_FOLDER = "42"
 CWTitleVehicle.Generator.MEDIA_FOLDER = "common/media"
 CWTitleVehicle.Generator.TRANSLATE_FOLDER = "lua/shared/Translate"
+-- Vehicle names in the game's IG_UI.json files: IGUI_VehicleName<script name>.
+CWTitleVehicle.Generator.VEHICLE_NAME_KEY = "IGUI_VehicleName"
+-- What a pinkslip is called, before the vehicle name.
+CWTitleVehicle.Generator.NAME_PREFIX = "PinkSlip: "
 -- Only items in this module are added to the loot tables.
 CWTitleVehicle.Generator.MODULE = "PinkSlip"
 
@@ -151,7 +161,7 @@ end
 
 -- The name a pinkslip shows, in the language the game runs in.
 function CWTitleVehicle.Generator.getPinkSlipName(script)
-    return "PinkSlip: " .. CWTitleVehicle.getVehicleScriptName(script)
+    return CWTitleVehicle.Generator.NAME_PREFIX .. CWTitleVehicle.getVehicleScriptName(script)
 end
 
 -- The item block of one pinkslip.
@@ -200,15 +210,209 @@ function CWTitleVehicle.Generator.jsonString(text)
     return '"' .. text .. '"'
 end
 
--- ItemName.json for the pinkslips: "PinkSlip.Van": "PinkSlip: <vehicle name>".
-function CWTitleVehicle.Generator.buildTranslation(scripts, names)
+-- ItemName.json for the pinkslips: "PinkSlip.Van": "PinkSlip: <vehicle name>",
+-- for the item keys that have a name in itemNames, in the order of keys.
+function CWTitleVehicle.Generator.buildTranslation(keys, itemNames)
     local lines = {}
-    for i, script in ipairs(scripts) do
-        local key = CWTitleVehicle.Generator.MODULE .. "." .. names[i]
-        table.insert(lines, "    " .. CWTitleVehicle.Generator.jsonString(key) .. ": "
-            .. CWTitleVehicle.Generator.jsonString(CWTitleVehicle.Generator.getPinkSlipName(script)))
+    for _, key in ipairs(keys) do
+        if itemNames[key] then
+            table.insert(lines, "    " .. CWTitleVehicle.Generator.jsonString(key) .. ": "
+                .. CWTitleVehicle.Generator.jsonString(itemNames[key]))
+        end
     end
     return "{\n" .. table.concat(lines, ",\n") .. "\n}\n"
+end
+
+-- What a JSON escape stands for. Line breaks and tabs become spaces, a name is one line.
+CWTitleVehicle.Generator.JsonEscapes = CWTitleVehicle.Generator.JsonEscapes or {
+    ['"'] = '"', ["'"] = "'", ["\\"] = "\\", ["/"] = "/", b = " ", f = " ", n = " ", r = " ", t = " ",
+}
+
+--[[
+    The quoted string that starts at position start of line: a JSON string, or a
+    single quoted one, which the game reads too. Returns its text and the position
+    after it; the text is false when it holds a character this Lua can not make.
+    Returns nil when the string does not end on the line.
+--]]
+function CWTitleVehicle.Generator.readQuoted(line, start)
+    local quote = string.sub(line, start, start)
+    local stops = quote == "'" and "[\\']" or '[\\"]'
+    local parts = {}
+    local usable = true
+    local pos = start + 1
+    while true do
+        local at = string.find(line, stops, pos)
+        if not at then
+            return nil
+        end
+        table.insert(parts, string.sub(line, pos, at - 1))
+        if string.sub(line, at, at) == quote then
+            return usable and table.concat(parts) or false, at + 1
+        end
+        local escaped = string.sub(line, at + 1, at + 1)
+        if escaped == "u" then
+            local ok, char = pcall(string.char, tonumber(string.sub(line, at + 2, at + 5), 16))
+            if ok then
+                table.insert(parts, char)
+            else
+                usable = false
+            end
+            pos = at + 6
+        else
+            table.insert(parts, CWTitleVehicle.Generator.JsonEscapes[escaped] or escaped)
+            pos = at + 2
+        end
+    end
+end
+
+--[[
+    Put the "key": "value" pairs of a translation file line whose key starts with
+    prefix in names. Like the game, a later file replaces a name but an empty value
+    does not. A pair must be on one line, which is how translation files are written.
+--]]
+function CWTitleVehicle.Generator.readTranslationLine(line, prefix, names)
+    local pos = 1
+    while true do
+        local start = string.find(line, "[\"']", pos)
+        if not start then
+            return
+        end
+        local key, afterKey = CWTitleVehicle.Generator.readQuoted(line, start)
+        if not afterKey then
+            return
+        end
+        pos = afterKey
+        local _, valueStart = string.find(line, "^%s*[:=]>?%s*[\"']", afterKey)
+        if valueStart then
+            local value, afterValue = CWTitleVehicle.Generator.readQuoted(line, valueStart)
+            if not afterValue then
+                return
+            end
+            pos = afterValue
+            if value then
+                value = string.match(value, "^%s*(.-)%s*$")
+            end
+            if key and value and value ~= "" and string.sub(key, 1, string.len(prefix)) == prefix then
+                names[key] = value
+            end
+        end
+    end
+end
+
+function CWTitleVehicle.Generator.readTranslationLines(reader, prefix, names)
+    local line = reader:readLine()
+    while line ~= nil do
+        -- prefix has no pattern characters that matter, this only skips other lines
+        if string.find(line, prefix) then
+            CWTitleVehicle.Generator.readTranslationLine(line, prefix, names)
+        end
+        line = reader:readLine()
+    end
+end
+
+-- Read the names of a translation file (see readTranslationLine) and close it.
+function CWTitleVehicle.Generator.readTranslationFile(reader, prefix, names)
+    local ok, err = pcall(CWTitleVehicle.Generator.readTranslationLines, reader, prefix, names)
+    reader:close()
+    if not ok then
+        print("[CarWanna]: Could not read a translation file: " .. tostring(err))
+    end
+end
+
+-- The folder names of the languages the game has, like EN and KO.
+function CWTitleVehicle.Generator.getLanguages()
+    local result = {}
+    local languages = Translator and Translator.getAvailableLanguage and Translator.getAvailableLanguage()
+    if languages then
+        for i = 0, languages:size() - 1 do
+            table.insert(result, tostring(languages:get(i):name()))
+        end
+    end
+    if #result == 0 then
+        table.insert(result, CWTitleVehicle.Generator.getLanguage())
+    end
+    return result
+end
+
+--[[
+    Vehicle names the active mods have, by language: { KO = { IGUI_VehicleNameVan = "..." } }.
+    Mods are read in load order like the game does. A mod's 42 folder file is read
+    when it has one, else its common folder file (the game reads both).
+--]]
+function CWTitleVehicle.Generator.readModVehicleNames()
+    local result = {}
+    local mods = getActivatedMods()
+    if not mods then
+        return result
+    end
+    for _, language in ipairs(CWTitleVehicle.Generator.getLanguages()) do
+        local path = "media/" .. CWTitleVehicle.Generator.TRANSLATE_FOLDER .. "/" .. language .. "/IG_UI.json"
+        for i = 0, mods:size() - 1 do
+            local reader = getModFileReader(mods:get(i), path, false)
+            if reader then
+                result[language] = result[language] or {}
+                CWTitleVehicle.Generator.readTranslationFile(reader, CWTitleVehicle.Generator.VEHICLE_NAME_KEY, result[language])
+            end
+        end
+    end
+    return result
+end
+
+-- The ItemName.json path of a language in a template mod folder.
+function CWTitleVehicle.Generator.getTranslationPath(language)
+    return CWTitleVehicle.Generator.MEDIA_FOLDER .. "/" .. CWTitleVehicle.Generator.TRANSLATE_FOLDER .. "/" .. language .. "/ItemName.json"
+end
+
+-- The item names an earlier run wrote for a language in the scope's template, by item key.
+function CWTitleVehicle.Generator.readWrittenNames(scope, language)
+    local names = {}
+    local reader = getModStorage(CWTitleVehicle.MOD_ID):reader(scope.id .. "/" .. CWTitleVehicle.Generator.getTranslationPath(language))
+    if reader then
+        CWTitleVehicle.Generator.readTranslationFile(reader, CWTitleVehicle.Generator.MODULE .. ".", names)
+    end
+    return names
+end
+
+--[[
+    ItemName.json text by language for the scripts and their item names:
+    every vehicle in the language the game runs in, modded vehicles in every
+    other language a mod names them in, and what an earlier run wrote.
+--]]
+function CWTitleVehicle.Generator.buildTranslations(scope, scripts, names)
+    local current = CWTitleVehicle.Generator.getLanguage()
+    local keys = {}
+    local byLanguage = { [current] = {} }
+    local hasModVehicles = false
+    for i, script in ipairs(scripts) do
+        keys[i] = CWTitleVehicle.Generator.MODULE .. "." .. names[i]
+        byLanguage[current][keys[i]] = CWTitleVehicle.Generator.getPinkSlipName(script)
+        hasModVehicles = hasModVehicles or not CWTitleVehicle.Generator.isVanillaScript(script)
+    end
+
+    if hasModVehicles then
+        for language, vehicleNames in pairs(CWTitleVehicle.Generator.readModVehicleNames()) do
+            if language ~= current then
+                for i, script in ipairs(scripts) do
+                    local vehicleName = vehicleNames[CWTitleVehicle.Generator.VEHICLE_NAME_KEY .. script:getName()]
+                    if vehicleName and not CWTitleVehicle.Generator.isVanillaScript(script) then
+                        byLanguage[language] = byLanguage[language] or {}
+                        byLanguage[language][keys[i]] = CWTitleVehicle.Generator.NAME_PREFIX .. vehicleName
+                    end
+                end
+            end
+        end
+    end
+
+    local result = {}
+    for language, itemNames in pairs(byLanguage) do
+        for key, name in pairs(CWTitleVehicle.Generator.readWrittenNames(scope, language)) do
+            if itemNames[key] == nil then
+                itemNames[key] = name
+            end
+        end
+        result[language] = CWTitleVehicle.Generator.buildTranslation(keys, itemNames)
+    end
+    return result
 end
 
 -- The game's language folder name, like EN or KO.
@@ -249,14 +453,13 @@ function CWTitleVehicle.Generator.buildFiles(scope)
             table.insert(names, allNames[i])
         end
     end
-    local media = CWTitleVehicle.Generator.MEDIA_FOLDER .. "/"
-    local translation = media .. CWTitleVehicle.Generator.TRANSLATE_FOLDER .. "/" .. CWTitleVehicle.Generator.getLanguage() .. "/ItemName.json"
-    local modInfo = CWTitleVehicle.Generator.buildModInfo(#scripts, scope)
     local files = {
-        [CWTitleVehicle.Generator.VERSION_FOLDER .. "/mod.info"] = modInfo,
-        [media .. scope.script] = CWTitleVehicle.Generator.buildScript(scripts, names),
-        [translation] = CWTitleVehicle.Generator.buildTranslation(scripts, names),
+        [CWTitleVehicle.Generator.VERSION_FOLDER .. "/mod.info"] = CWTitleVehicle.Generator.buildModInfo(#scripts, scope),
+        [CWTitleVehicle.Generator.MEDIA_FOLDER .. "/" .. scope.script] = CWTitleVehicle.Generator.buildScript(scripts, names),
     }
+    for language, text in pairs(CWTitleVehicle.Generator.buildTranslations(scope, scripts, names)) do
+        files[CWTitleVehicle.Generator.getTranslationPath(language)] = text
+    end
     return files, #scripts
 end
 
@@ -293,7 +496,12 @@ function CWTitleVehicle.Generator.generate(scopeName)
         return nil, "unknown option " .. tostring(scopeName)
     end
     local folder = scope.id
-    local files, count = CWTitleVehicle.Generator.buildFiles(scope)
+    -- building reads translation files and the earlier run's files, which can fail too
+    local built, files, count = pcall(CWTitleVehicle.Generator.buildFiles, scope)
+    if not built then
+        print("[CarWanna]: Could not build the pinkslip mod: " .. tostring(files))
+        return nil, tostring(files)
+    end
     if count == 0 then
         return 0
     end
