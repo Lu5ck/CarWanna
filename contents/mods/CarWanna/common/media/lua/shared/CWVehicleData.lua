@@ -599,10 +599,27 @@ function CWTitleVehicle.restoreVehicleState(car, state)
     if state.PreviouslyMoved ~= nil then car:setPreviouslyMoved(state.PreviouslyMoved) end
 end
 
--- Other mods' data on the vehicle.
+--[[
+    Vehicle mod data keys that identify one vehicle. A vehicle restored from a
+    pinkslip keeps its own value for these instead of taking the old vehicle's,
+    so a duplicated pinkslip can not make two vehicles share an id. SQLID is the
+    Another Vehicle Claim System id, AVCS gives the new vehicle its own when it
+    needs one. Other mods can add their keys.
+--]]
+CWTitleVehicle.VehicleIdKeys = CWTitleVehicle.VehicleIdKeys or { SQLID = true }
+
+-- Other mods' data on the vehicle, without the old vehicle's ids.
 function CWTitleVehicle.restoreVehicleModData(car, modData)
     if type(modData) ~= "table" then
         return
     end
-    CWTitleVehicle.replaceTable(car:getModData(), modData)
+    local target = car:getModData()
+    local ownIds = {}
+    for key in pairs(CWTitleVehicle.VehicleIdKeys) do
+        ownIds[key] = target[key]
+    end
+    CWTitleVehicle.replaceTable(target, modData)
+    for key in pairs(CWTitleVehicle.VehicleIdKeys) do
+        target[key] = ownIds[key]
+    end
 end

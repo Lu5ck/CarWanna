@@ -116,7 +116,7 @@ A player made pinkslip records the whole vehicle and **Claim Vehicle** puts it b
 - model, skin, color, rust and blood
 - every part, hidden (`nodisplay`) parts included: the installed item type, missing parts, condition, gas/air/fluid amounts, battery charge and the mechanic skill of the installer
 - details of each part item: times repaired, custom name, color and weight, its mod data
-- mod data on the vehicle and on each part, so data other mods keep there comes back
+- mod data on the vehicle and on each part, so data other mods keep there comes back, except ids of one vehicle: the AVCS id (`SQLID`) is not taken over and AVCS gives the new vehicle its own, so a duplicated pinkslip can not make two vehicles share a claim
 - doors (open, locked, lock broken), windows (open), headlight focus, radio settings and presets
 - headlights, lightbar and siren, alarm, hotwired and broken hotwiring, the mechanics id (so parts can not be reinstalled for experience again), and whether the vehicle was entered or moved before
 - engine quality, loudness and power
@@ -143,6 +143,7 @@ Useful entry points:
 - `CWTitleVehicle.spawnVehicle(player, args)`: server side spawn, the `spawnVehicle` client command calls it
 - `CWTitleVehicle.Generator.generate()`: write the pinkslip mod, `CWTitleVehicle.Generator.ItemParameters` holds the parameters every generated pinkslip gets and `TEMPLATE_ID`, `TEMPLATE_NAME` the mod's id and name
 - `CWTitleVehicle.PartWhitelist`, `CWTitleVehicle.VehicleBlacklist`: add part ids or vehicle types
+- `CWTitleVehicle.VehicleIdKeys`: vehicle mod data keys that identify one vehicle and are not restored from a pinkslip, add your mod's
 - `CWTitleVehicle.Loot.PinkSlipContainers`, `CWTitleVehicle.Loot.FormContainers`: add rooms and lists for loot
 - `CWTitleVehicle.Commands`: add commands to the `CW` client command module
 
