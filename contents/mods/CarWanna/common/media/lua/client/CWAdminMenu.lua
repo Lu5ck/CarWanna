@@ -73,7 +73,7 @@ function CWTitleVehicle.UI.onConfirmGeneratePinkSlips(target, button, playerObj)
     local count, result = CWTitleVehicle.Generator.generate()
     local text
     if count then
-        text = getText("IGUI_CW_Generate_Done", tostring(count), result)
+        text = getText("IGUI_CW_Generate_Done", tostring(count), result, CWTitleVehicle.Generator.getDocumentPath("mods"))
     else
         text = getText("IGUI_CW_Generate_Failed", tostring(result))
     end
