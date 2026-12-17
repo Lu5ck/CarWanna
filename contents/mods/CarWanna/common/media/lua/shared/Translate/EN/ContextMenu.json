@@ -1,5 +1,8 @@
 {
     "ContextMenu_CW_CreateTitle": "Create PinkSlip",
     "ContextMenu_CW_ClaimVehicle": "Claim Vehicle",
-    "ContextMenu_CW_GeneratePinkSlips": "Generate PinkSlips"
+    "ContextMenu_CW_GeneratePinkSlips": "Generate PinkSlips",
+    "ContextMenu_CW_GenerateVanilla": "Vanilla",
+    "ContextMenu_CW_GenerateMod": "Mod",
+    "ContextMenu_CW_GenerateBoth": "Both"
 }

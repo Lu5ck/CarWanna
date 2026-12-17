@@ -39,14 +39,25 @@ Server side code can call `CWTitleVehicle.spawnVehicle(player, args)` with the s
 ## Pinkslips
 A pinkslip is an item that turns into a vehicle. Right click it in your inventory and pick **Claim Vehicle** while standing outside, on the ground. Any item with the `carwanna:pinkslip` tag gets the option, no recipe is needed (Build 42 replaced the old `Claim Vehicle` recipe).
 
-CarWanna does not ship premade pinkslips. An admin (or the player in single player) makes them in game: right click the world and pick **Admin [Mods] > Generate PinkSlips**, then answer **Yes** to "Generate all Pinkslips for all Vehicles?". CarWanna writes one pinkslip for every vehicle in the game, vanilla and modded (burnt and smashed wrecks left out), to its mod storage on that computer, as a template mod:
+CarWanna does not ship premade pinkslips. An admin (or the player in single player) makes them in game: right click the world, pick **Admin [Mods] > Generate PinkSlips** and one of
+- **Vanilla**: the game's own vehicles
+- **Mod**: the vehicles added by mods (a vanilla vehicle a mod changes still counts as vanilla)
+- **Both**: all of them
+
+then answer **Yes**. CarWanna writes one pinkslip for each of those vehicles (burnt and smashed wrecks left out) to its mod storage on that computer, as a template mod:
 ```
-<Zomboid folder>/mod_storage/carwanna/CWPinkSlipTemplate/
+<Zomboid folder>/mod_storage/carwanna/<template id>/
     42/mod.info
-    common/media/scripts/cw_pinkslips.txt                        the pinkslip items
+    common/media/scripts/<script file>                           the pinkslip items
     common/media/lua/shared/Translate/<language>/ItemName.json   their names
 ```
-Copy the `CWPinkSlipTemplate` folder to `<Zomboid folder>/mods` and turn the mod on next to CarWanna to add the pinkslips to the game, edit the files first to change or remove pinkslips. The template is named `CarWanna PinkSlip Template` with the id `CWPinkSlipTemplate` and requires CarWanna: rename the folder and change `name` and `id` in its `42/mod.info` before you share it, so it does not clash with other generated pinkslip mods. Each pinkslip uses the format below with `Condition = 100`, `GasTank = 100` and `HasKey = true`, named `PinkSlip: <vehicle name>`.
+| Option | Template id and name | Script file |
+| --- | --- | --- |
+| Vanilla | `CWPinkSlipTemplateVanilla`, `CarWanna PinkSlip Template Vanilla` | `cw_pinkslips_vanilla.txt` |
+| Mod | `CWPinkSlipTemplateMod`, `CarWanna PinkSlip Template Mod` | `cw_pinkslips_mod.txt` |
+| Both | `CWPinkSlipTemplate`, `CarWanna PinkSlip Template` | `cw_pinkslips.txt` |
+
+Copy the template folder to `<Zomboid folder>/mods` and turn the mod on next to CarWanna to add the pinkslips to the game, edit the files first to change or remove pinkslips. Each template requires CarWanna: rename the folder and change `name` and `id` in its `42/mod.info` before you share it, so it does not clash with other generated pinkslip mods. The Vanilla and Mod templates can be used together, their script files have different names (the game only loads one of two mods' script files at the same path). A vehicle gets the same item name whichever option made its pinkslip, so use Both on its own, not next to the other two. Each pinkslip uses the format below with `Condition = 100`, `GasTank = 100` and `HasKey = true`, named `PinkSlip: <vehicle name>`.
 
 The names are written in the language the game runs in when you generate, to that language's folder (`EN`, `KO`, ...), because the game only has vehicle names in the language it runs in. The same name is also the item's `DisplayName`, which other languages fall back to. To add another language, generate again with the game in that language: the new language's folder is added next to the others, and the other files are written again, the same as long as the same vehicle mods are on.
 
@@ -141,7 +152,7 @@ Useful entry points:
 - `CWTitleVehicle.getPinkSlipData(pinkslip)`: the CarWanna data of a player made or premade pinkslip
 - `CWTitleVehicle.recordVehicle(data, vehicle)` and `CWTitleVehicle.buildSpawnRequest(player, pinkslip)`: vehicle to pinkslip data and back
 - `CWTitleVehicle.spawnVehicle(player, args)`: server side spawn, the `spawnVehicle` client command calls it
-- `CWTitleVehicle.Generator.generate()`: write the pinkslip mod, `CWTitleVehicle.Generator.ItemParameters` holds the parameters every generated pinkslip gets and `TEMPLATE_ID`, `TEMPLATE_NAME` the mod's id and name
+- `CWTitleVehicle.Generator.generate(option)`: write the pinkslip mod of `Vanilla`, `Mod` or `Both`, `CWTitleVehicle.Generator.Scopes` holds each option's vehicles, template id, name and script file and `CWTitleVehicle.Generator.ItemParameters` the parameters every generated pinkslip gets
 - `CWTitleVehicle.PartWhitelist`, `CWTitleVehicle.VehicleBlacklist`: add part ids or vehicle types
 - `CWTitleVehicle.VehicleIdKeys`: vehicle mod data keys that identify one vehicle and are not restored from a pinkslip, add your mod's
 - `CWTitleVehicle.Loot.PinkSlipContainers`, `CWTitleVehicle.Loot.FormContainers`: add rooms and lists for loot

@@ -12,7 +12,10 @@
     "IGUI_CW_Claim_Outside": "This won't work unless I'm standing on the ground outside...",
     "IGUI_CW_Claim_NoRoom": "There isn't enough room for the vehicle here.",
     "IGUI_CW_Claim_Failed": "I couldn't claim the vehicle.",
-    "IGUI_CW_Generate_Confirm": "Generate all Pinkslips for all Vehicles?",
+    "IGUI_CW_Generate_Confirm_Vanilla": "Generate Pinkslips for all vanilla Vehicles?",
+    "IGUI_CW_Generate_Confirm_Mod": "Generate Pinkslips for all mod Vehicles?",
+    "IGUI_CW_Generate_Confirm_Both": "Generate all Pinkslips for all Vehicles?",
+    "IGUI_CW_Generate_None": "There are no such vehicles to make pinkslips for.",
     "IGUI_CW_Generate_Done": "Generated %1 pinkslips as a template mod.\\nYou can find it in the CarWanna mod storage:\\n%2\\nCopy the folder to %3 to use it.\\nBefore you share it, rename the folder\\nand change the name and id in its mod.info.",
     "IGUI_CW_Generate_Failed": "Could not write the pinkslip mod:\\n%1"
 }

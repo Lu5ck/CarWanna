@@ -1,10 +1,11 @@
 --[[  
-    Generate premade pinkslips for every vehicle in the game, vanilla and
-    modded, as a template mod in CarWanna's mod storage:
-        <Zomboid folder>/mod_storage/carwanna/CWPinkSlipTemplate/
+    Generate premade pinkslips for the vanilla vehicles, the modded vehicles
+    or both, as a template mod in CarWanna's mod storage:
+        <Zomboid folder>/mod_storage/carwanna/<template id>/
             42/mod.info
-            common/media/scripts/cw_pinkslips.txt                       the pinkslip items
+            common/media/scripts/<script file>                          the pinkslip items
             common/media/lua/shared/Translate/<language>/ItemName.json  their names
+    See Generator.Scopes for the template id and script file of each option.
 
     The items use the premade pinkslip format (see README.md). Copy the folder
     to <Zomboid folder>/mods to add the pinkslips to the game; with the loot
@@ -13,21 +14,36 @@
     has vehicle names in that language. Generating again in another language
     adds that language's names next to the others.
 
-    Admins run it from the world context menu: Admin [Mods] > Generate PinkSlips.
+    Admins run it from the world context menu:
+        Admin [Mods] > Generate PinkSlips > Vanilla / Mod / Both
 --]]
 require "CWShared"
 
 CWTitleVehicle = CWTitleVehicle or {}
 CWTitleVehicle.Generator = CWTitleVehicle.Generator or {}
 
--- The generated mod is a template to rename before sharing: its mod id, which is
--- also its folder in the mod storage, and its name.
-CWTitleVehicle.Generator.TEMPLATE_ID = "CWPinkSlipTemplate"
-CWTitleVehicle.Generator.TEMPLATE_NAME = "CarWanna PinkSlip Template"
--- Where its files go in the mod folder.
+--[[
+    What each Generate PinkSlips option makes: which vehicles, and the template
+    mod they go in. A template is meant to be renamed before sharing; its id is
+    also its folder in the mod storage. Each option has its own id and script
+    file, so the Vanilla and Mod templates can be installed together: when two
+    mods have a script file at the same path, the game only loads one of them.
+--]]
+CWTitleVehicle.Generator.Scopes = CWTitleVehicle.Generator.Scopes or {
+    Vanilla = { vanilla = true, mod = false, id = "CWPinkSlipTemplateVanilla",
+        name = "CarWanna PinkSlip Template Vanilla", script = "scripts/cw_pinkslips_vanilla.txt" },
+    Mod = { vanilla = false, mod = true, id = "CWPinkSlipTemplateMod",
+        name = "CarWanna PinkSlip Template Mod", script = "scripts/cw_pinkslips_mod.txt" },
+    Both = { vanilla = true, mod = true, id = "CWPinkSlipTemplate",
+        name = "CarWanna PinkSlip Template", script = "scripts/cw_pinkslips.txt" },
+}
+-- The options in menu order.
+CWTitleVehicle.Generator.SCOPE_ORDER = CWTitleVehicle.Generator.SCOPE_ORDER or { "Vanilla", "Mod", "Both" }
+-- The game marks scripts it loaded from its own files with this instead of a mod id.
+CWTitleVehicle.Generator.VANILLA_SOURCE = "pz-vanilla"
+-- Where the files go in the mod folder.
 CWTitleVehicle.Generator.VERSION_FOLDER = "42"
 CWTitleVehicle.Generator.MEDIA_FOLDER = "common/media"
-CWTitleVehicle.Generator.SCRIPT_FILE = "scripts/cw_pinkslips.txt"
 CWTitleVehicle.Generator.TRANSLATE_FOLDER = "lua/shared/Translate"
 -- Only items in this module are added to the loot tables.
 CWTitleVehicle.Generator.MODULE = "PinkSlip"
@@ -50,6 +66,28 @@ CWTitleVehicle.Generator.ItemParameters = CWTitleVehicle.Generator.ItemParameter
 
 function CWTitleVehicle.Generator.compareScripts(a, b)
     return a:getFullName() < b:getFullName()
+end
+
+-- The id of the mod whose script file first defined the vehicle, or VANILLA_SOURCE
+-- for the game's own vehicles. A mod that only adds to a vanilla vehicle does not change it.
+function CWTitleVehicle.Generator.getScriptSource(script)
+    local bodies = script:getLoadedScriptBodies()
+    if bodies and bodies:size() > 0 then
+        -- mod id, body, mod id, body...
+        return bodies:get(0)
+    end
+    return nil
+end
+
+function CWTitleVehicle.Generator.isVanillaScript(script)
+    return CWTitleVehicle.Generator.getScriptSource(script) == CWTitleVehicle.Generator.VANILLA_SOURCE
+end
+
+function CWTitleVehicle.Generator.isInScope(script, scope)
+    if CWTitleVehicle.Generator.isVanillaScript(script) then
+        return scope.vanilla == true
+    end
+    return scope.mod == true
 end
 
 -- Every vehicle script that gets a pinkslip, sorted by full name.
@@ -184,10 +222,10 @@ end
 
 -- mod.info of the generated mod, it needs CarWanna to claim the pinkslips.
 -- The game reads a line holding "name=" or "require=" as that key, so the description has no "=".
-function CWTitleVehicle.Generator.buildModInfo(count)
+function CWTitleVehicle.Generator.buildModInfo(count, scope)
     local lines = {
-        "name=" .. CWTitleVehicle.Generator.TEMPLATE_NAME,
-        "id=" .. CWTitleVehicle.Generator.TEMPLATE_ID,
+        "name=" .. scope.name,
+        "id=" .. scope.id,
         "description=CarWanna pinkslips for " .. count .. " vehicles, generated in game. "
             .. "Rename the folder and change the name and id before you share it.",
         "require=\\" .. CWTitleVehicle.MOD_ID,
@@ -199,16 +237,24 @@ function CWTitleVehicle.Generator.buildModInfo(count)
     return table.concat(lines, "\n")
 end
 
--- The files to write, path in the mod folder = text, and how many pinkslips they hold.
-function CWTitleVehicle.Generator.buildFiles()
-    local scripts = CWTitleVehicle.Generator.getVehicleScripts()
-    local names = CWTitleVehicle.Generator.getItemNames(scripts)
+-- The files of a scope's template, path in the mod folder = text, and how many pinkslips they hold.
+function CWTitleVehicle.Generator.buildFiles(scope)
+    -- Names come from every vehicle, so a pinkslip has the same item name whichever option made it.
+    local allScripts = CWTitleVehicle.Generator.getVehicleScripts()
+    local allNames = CWTitleVehicle.Generator.getItemNames(allScripts)
+    local scripts, names = {}, {}
+    for i, script in ipairs(allScripts) do
+        if CWTitleVehicle.Generator.isInScope(script, scope) then
+            table.insert(scripts, script)
+            table.insert(names, allNames[i])
+        end
+    end
     local media = CWTitleVehicle.Generator.MEDIA_FOLDER .. "/"
     local translation = media .. CWTitleVehicle.Generator.TRANSLATE_FOLDER .. "/" .. CWTitleVehicle.Generator.getLanguage() .. "/ItemName.json"
-    local modInfo = CWTitleVehicle.Generator.buildModInfo(#scripts)
+    local modInfo = CWTitleVehicle.Generator.buildModInfo(#scripts, scope)
     local files = {
         [CWTitleVehicle.Generator.VERSION_FOLDER .. "/mod.info"] = modInfo,
-        [media .. CWTitleVehicle.Generator.SCRIPT_FILE] = CWTitleVehicle.Generator.buildScript(scripts, names),
+        [media .. scope.script] = CWTitleVehicle.Generator.buildScript(scripts, names),
         [translation] = CWTitleVehicle.Generator.buildTranslation(scripts, names),
     }
     return files, #scripts
@@ -237,12 +283,20 @@ function CWTitleVehicle.Generator.writeStorageFile(fileName, text)
 end
 
 --[[
-    Build the pinkslip mod and write it to the mod storage.
-    Returns the number of pinkslips and the mod folder's path, or nil and the error.
+    Build the pinkslip mod of an option (a Scopes key, Both when nil) and write
+    it to the mod storage. Returns the number of pinkslips and the mod folder's
+    path, 0 when there are no such vehicles (nothing is written), or nil and the error.
 --]]
-function CWTitleVehicle.Generator.generate()
-    local folder = CWTitleVehicle.Generator.TEMPLATE_ID
-    local files, count = CWTitleVehicle.Generator.buildFiles()
+function CWTitleVehicle.Generator.generate(scopeName)
+    local scope = CWTitleVehicle.Generator.Scopes[scopeName or "Both"]
+    if not scope then
+        return nil, "unknown option " .. tostring(scopeName)
+    end
+    local folder = scope.id
+    local files, count = CWTitleVehicle.Generator.buildFiles(scope)
+    if count == 0 then
+        return 0
+    end
     for fileName, text in pairs(files) do
         local ok, err = pcall(CWTitleVehicle.Generator.writeStorageFile, folder .. "/" .. fileName, text)
         if not ok then

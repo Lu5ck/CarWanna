@@ -1,5 +1,8 @@
 {
     "ContextMenu_CW_CreateTitle": "핑크 슬립 만들기",
     "ContextMenu_CW_ClaimVehicle": "차량 불러오기",
-    "ContextMenu_CW_GeneratePinkSlips": "핑크 슬립 생성"
+    "ContextMenu_CW_GeneratePinkSlips": "핑크 슬립 생성",
+    "ContextMenu_CW_GenerateVanilla": "바닐라",
+    "ContextMenu_CW_GenerateMod": "모드",
+    "ContextMenu_CW_GenerateBoth": "모두"
 }

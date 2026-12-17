@@ -1,10 +1,10 @@
 --[[
     Admin tools in the world context menu, under the "Admin [Mods]" submenu
     that other mods share:
-        Admin [Mods] > Generate PinkSlips
-    asks "Generate all Pinkslips for all Vehicles?" and writes a pinkslip
-    for every vehicle to CarWanna's mod storage (CWPinkSlipGenerator.lua).
-    The file is written on the admin's own computer.
+        Admin [Mods] > Generate PinkSlips > Vanilla / Mod / Both
+    asks for a Yes and writes a pinkslip for every vanilla vehicle, every
+    modded vehicle or both to CarWanna's mod storage (CWPinkSlipGenerator.lua).
+    The files are written on the admin's own computer.
 --]]
 require "ISUI/ISModalDialog"
 require "CWShared"
@@ -43,14 +43,20 @@ function CWTitleVehicle.UI.addAdminMenu(playerNum, context, worldObjects, test)
     if not CWTitleVehicle.UI.canUseAdminMenu(getSpecificPlayer(playerNum)) then
         return
     end
-    local subMenu = CWTitleVehicle.UI.getAdminSubMenu(context, worldObjects)
-    subMenu:addOption(getText("ContextMenu_CW_GeneratePinkSlips"), playerNum, CWTitleVehicle.UI.confirmGeneratePinkSlips)
+    local adminMenu = CWTitleVehicle.UI.getAdminSubMenu(context, worldObjects)
+    local option = adminMenu:addOption(getText("ContextMenu_CW_GeneratePinkSlips"), worldObjects, nil)
+    local generateMenu = ISContextMenu:getNew(adminMenu)
+    adminMenu:addSubMenu(option, generateMenu)
+    for _, scopeName in ipairs(CWTitleVehicle.Generator.SCOPE_ORDER) do
+        generateMenu:addOption(getText("ContextMenu_CW_Generate" .. scopeName), playerNum,
+            CWTitleVehicle.UI.confirmGeneratePinkSlips, scopeName)
+    end
 end
 
 -- A vanilla dialog, Yes / No when yesno is true, Ok otherwise.
--- onclick(target, button, playerObj) is called when it closes.
-function CWTitleVehicle.UI.showDialog(playerNum, text, yesno, onclick)
-    local dialog = ISModalDialog:new(0, 0, 250, 150, text, yesno, nil, onclick, playerNum, getSpecificPlayer(playerNum))
+-- onclick(target, button, playerObj, param) is called when it closes.
+function CWTitleVehicle.UI.showDialog(playerNum, text, yesno, onclick, param)
+    local dialog = ISModalDialog:new(0, 0, 250, 150, text, yesno, nil, onclick, playerNum, getSpecificPlayer(playerNum), param)
     dialog:initialise()
     dialog:addToUIManager()
     if JoypadState.players[playerNum + 1] then
@@ -59,17 +65,21 @@ function CWTitleVehicle.UI.showDialog(playerNum, text, yesno, onclick)
     return dialog
 end
 
-function CWTitleVehicle.UI.confirmGeneratePinkSlips(playerNum)
-    CWTitleVehicle.UI.showDialog(playerNum, getText("IGUI_CW_Generate_Confirm"), true, CWTitleVehicle.UI.onConfirmGeneratePinkSlips)
+-- scopeName is a CWTitleVehicle.Generator.Scopes key: Vanilla, Mod or Both.
+function CWTitleVehicle.UI.confirmGeneratePinkSlips(playerNum, scopeName)
+    CWTitleVehicle.UI.showDialog(playerNum, getText("IGUI_CW_Generate_Confirm_" .. scopeName), true,
+        CWTitleVehicle.UI.onConfirmGeneratePinkSlips, scopeName)
 end
 
-function CWTitleVehicle.UI.onConfirmGeneratePinkSlips(target, button, playerObj)
+function CWTitleVehicle.UI.onConfirmGeneratePinkSlips(target, button, playerObj, scopeName)
     if not button or button.internal ~= "YES" then
         return
     end
-    local count, result = CWTitleVehicle.Generator.generate()
+    local count, result = CWTitleVehicle.Generator.generate(scopeName)
     local text
-    if count then
+    if count == 0 then
+        text = getText("IGUI_CW_Generate_None")
+    elseif count then
         text = getText("IGUI_CW_Generate_Done", tostring(count), result, CWTitleVehicle.Generator.getDocumentPath("mods"))
     else
         text = getText("IGUI_CW_Generate_Failed", tostring(result))
