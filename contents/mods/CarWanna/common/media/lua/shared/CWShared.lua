@@ -48,6 +48,8 @@ CWTitleVehicle.PLAYER_PINKSLIP = "Base.AutoTitle"
 CWTitleVehicle.REGISTRATION_FORM = "Base.AutoForm"
 -- Everything CarWanna writes on a pinkslip goes in modData[DATA_KEY].
 CWTitleVehicle.DATA_KEY = "CarWanna"
+-- The id in mod.info, it names CarWanna's mod storage folder.
+CWTitleVehicle.MOD_ID = "CW"
 
 CWTitleVehicle.EVENT_REGISTERED = "OnCWVehicleRegistered"
 CWTitleVehicle.EVENT_CLAIMED = "OnCWVehicleClaimed"
@@ -217,8 +219,25 @@ function CWTitleVehicle.canClaimHere(player)
     return player:isOutside() and math.floor(player:getZ()) == 0
 end
 
+-- The translated name of a vehicle script, its script name when there is no translation.
+function CWTitleVehicle.getVehicleScriptName(script)
+    local key = "IGUI_VehicleName" .. script:getName()
+    local name = getText(key)
+    if name == nil or name == "" or name == key then
+        return script:getName()
+    end
+    return name
+end
+
 function CWTitleVehicle.getVehicleName(vehicle)
-    return getText("IGUI_VehicleName" .. vehicle:getScript():getName())
+    return CWTitleVehicle.getVehicleScriptName(vehicle:getScript())
+end
+
+-- Burnt and smashed wrecks: they can not be registered and get no generated pinkslip.
+-- The game leaves the same scripts out when it picks a random vehicle.
+function CWTitleVehicle.isWreck(scriptName)
+    local name = string.lower(scriptName or "")
+    return string.find(name, "burnt") ~= nil or string.find(name, "smashed") ~= nil
 end
 
 function CWTitleVehicle.hasPassengers(vehicle)
@@ -301,8 +320,7 @@ function CWTitleVehicle.inspectVehicle(player, vehicle, quiet)
         return report
     end
 
-    local scriptName = string.lower(vehicle:getScriptName() or "")
-    if string.find(scriptName, "burnt") or string.find(scriptName, "smashed") then
+    if CWTitleVehicle.isWreck(vehicle:getScriptName()) then
         report.hidden = true
         return report
     end

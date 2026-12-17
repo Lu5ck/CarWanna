@@ -8,5 +8,8 @@
     "IGUI_CW_Tooltip_HotWired": "훔친",
     "IGUI_CW_Tooltip_EngineQuality": "엔진 품질: ",
     "IGUI_CW_Tooltip_Missing": "잃어버린 부품: ",
-    "IGUI_CW_Tooltip_Broken": "깨진 부품: "
+    "IGUI_CW_Tooltip_Broken": "깨진 부품: ",
+    "IGUI_CW_Generate_Confirm": "모든 차량의 핑크 슬립을 생성하시겠습니까?",
+    "IGUI_CW_Generate_Done": "핑크 슬립 %1개를 생성했습니다.\\nCarWanna 모드 저장소에서 파일을 찾을 수 있습니다:\\n%2",
+    "IGUI_CW_Generate_Failed": "핑크 슬립 파일을 저장하지 못했습니다:\\n%1"
 }

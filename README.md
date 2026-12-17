@@ -39,6 +39,14 @@ Server side code can call `CWTitleVehicle.spawnVehicle(player, args)` with the s
 
 ## Pinkslips
 A pinkslip is an item that turns into a vehicle. Right click it in your inventory and pick **Claim Vehicle** while standing outside, on the ground. Any item with the `carwanna:pinkslip` tag gets the option, no recipe is needed (Build 42 replaced the old `Claim Vehicle` recipe).
+
+CarWanna does not ship premade pinkslips. An admin (or the player in single player) makes them in game: right click the world and pick **Admin [Mods] > Generate PinkSlips**, then answer **Yes** to "Generate all Pinkslips for all Vehicles?". CarWanna writes one pinkslip for every vehicle in the game, vanilla and modded (burnt and smashed wrecks left out), to its mod storage on that computer:
+```
+<Zomboid folder>/mod_storage/cw/cw_pinkslips.txt
+```
+Put the file in the `media/scripts` folder of a mod of your own to add the pinkslips to the game, edit it first to change or remove pinkslips. Each one uses the format below with `Condition = 100`, `GasTank = 100` and `HasKey = true`, named `PinkSlip: <vehicle name>`.
+
+A pinkslip item script looks like this:
 ```
 module PinkSlip {
     imports
@@ -65,13 +73,12 @@ module PinkSlip {
     }
 }
 ```
-The item name comes from `media/lua/shared/Translate/EN/ItemName.json`:
+The item name comes from `DisplayName` (generated pinkslips use it), or from `media/lua/shared/Translate/EN/ItemName.json`:
 ```
 {
     "PinkSlip.DodgeCC": "PinkSlip: Dodge Challenger"
 }
 ```
-(`DisplayName = ...` in the item script still works as a fallback.)
 
 Item parameters control the spawn conditions of the vehicle:
 ```
@@ -92,7 +99,7 @@ Item parameters control the spawn conditions of the vehicle:
 ```
 Naming convention for items is `VehicleName` or `VehicleName#` where the # is the skin a vehicle will spawn.
 
-Only items in the `PinkSlip` module are added to the loot tables.
+Only items in the `PinkSlip` module are added to the loot tables, so the loot options do nothing until such pinkslips are installed.
 
 ## Vehicle registration
 With `Enable Vehicle Registration` on, players can right click a vehicle and pick **Create PinkSlip** to turn it back into a pinkslip (`Base.AutoTitle`). The server checks the vehicle again before the pinkslip is made, so the sandbox requirements (key, parts, condition, blacklist) can not be skipped by a modified client.
@@ -127,6 +134,7 @@ Useful entry points:
 - `CWTitleVehicle.getPinkSlipData(pinkslip)`: the CarWanna data of a player made or premade pinkslip
 - `CWTitleVehicle.recordVehicle(data, vehicle)` and `CWTitleVehicle.buildSpawnRequest(player, pinkslip)`: vehicle to pinkslip data and back
 - `CWTitleVehicle.spawnVehicle(player, args)`: server side spawn, the `spawnVehicle` client command calls it
+- `CWTitleVehicle.Generator.generate()`: write the pinkslip file, `CWTitleVehicle.Generator.ItemParameters` holds the parameters every generated pinkslip gets
 - `CWTitleVehicle.PartWhitelist`, `CWTitleVehicle.VehicleBlacklist`: add part ids or vehicle types
 - `CWTitleVehicle.Loot.PinkSlipContainers`, `CWTitleVehicle.Loot.FormContainers`: add rooms and lists for loot
 - `CWTitleVehicle.Commands`: add commands to the `CW` client command module
@@ -142,6 +150,3 @@ Events.OnCWVehicleRegistered.Add(function(player, vehicle, pinkslip) end)
 Events.OnCWVehicleClaimed.Add(function(player, vehicle, pinkslip) end)
 ```
 Mod data on the vehicle and its parts is already carried over by the pinkslip, the events are for anything else.
-
-## Tools
-The `Tools` folder holds the PowerShell generators used to build pinkslip definitions. The ConfigGenerator emits Build 42 item syntax; the shop/recipe generators in `CSV2Recipe` still emit Build 41 `recipe` blocks.

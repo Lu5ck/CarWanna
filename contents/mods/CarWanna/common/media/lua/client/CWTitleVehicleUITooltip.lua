@@ -98,7 +98,7 @@ function CWTitleVehicle.generateTooltip(pinkslip)
     local tooltipStart = pinkSlipData["VehicleName"]
     local script = CWTitleVehicle.getVehicleScript(pinkSlipData["VehicleID"])
     if script then
-        tooltipStart = getText("IGUI_VehicleName" .. script:getName())
+        tooltipStart = CWTitleVehicle.getVehicleScriptName(script)
     else
         tooltipStart = tostring(tooltipStart) .. " <" .. getText("IGUI_CW_Tooltip_Invalid") .. ">"
     end
