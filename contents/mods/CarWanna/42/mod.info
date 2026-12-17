@@ -1,8 +1,8 @@
 name=CarWanna
-id=CW
-description=Multiplayer Vehicle Spawning Library
+id=CarWanna
+description=Store vehicles to paper, restore vehicles from paper
 poster=poster.png
 icon=icon.png
 category=vehicle
-author=Xyberviri
+author=Xyberviri / Lu5ck
 versionMin=42.0
