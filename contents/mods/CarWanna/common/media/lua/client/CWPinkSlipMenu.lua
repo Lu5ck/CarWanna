@@ -1,7 +1,4 @@
 --[[
-    CarWanna, Multiplayer car spawning library for Project Zomboid.
-    Copyright (C) 2022  Xyberviri
-
     Inventory context menu "Claim Vehicle" for pinkslips.
     Build 42 replacement for the Build 41 "Claim Vehicle" recipe: every item
     tagged carwanna:pinkslip gets the option.

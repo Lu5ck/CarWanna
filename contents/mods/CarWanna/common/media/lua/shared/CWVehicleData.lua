@@ -1,7 +1,4 @@
 --[[
-    CarWanna, Multiplayer car spawning library for Project Zomboid.
-    Copyright (C) 2022  Xyberviri
-
     Record the state of a vehicle on a player made pinkslip, and put that
     state back on the vehicle spawned from it.
 

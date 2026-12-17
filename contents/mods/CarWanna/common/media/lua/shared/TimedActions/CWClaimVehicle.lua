@@ -1,7 +1,4 @@
 --[[
-    CarWanna, Multiplayer car spawning library for Project Zomboid.
-    Copyright (C) 2022  Xyberviri
-
     Claim a pinkslip: turn any item tagged carwanna:pinkslip back into its
     vehicle. This replaces the Build 41 "Claim Vehicle" recipe.
 
