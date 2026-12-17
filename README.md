@@ -57,7 +57,7 @@ then answer **Yes**. CarWanna writes one pinkslip for each of those vehicles (bu
 | Mod | `CWPinkSlipTemplateMod`, `CarWanna PinkSlip Template Mod` | `cw_pinkslips_mod.txt` |
 | Both | `CWPinkSlipTemplate`, `CarWanna PinkSlip Template` | `cw_pinkslips.txt` |
 
-Copy the template folder to `<Zomboid folder>/mods` and turn the mod on next to CarWanna to add the pinkslips to the game, edit the files first to change or remove pinkslips. Each template requires CarWanna: rename the folder and change `name` and `id` in its `42/mod.info` before you share it, so it does not clash with other generated pinkslip mods. The Vanilla and Mod templates can be used together, their script files have different names (the game only loads one of two mods' script files at the same path). A vehicle gets the same item name whichever option made its pinkslip, so use Both on its own, not next to the other two. Each pinkslip uses the format below with `Condition = 100`, `GasTank = 100` and `HasKey = true`, named `PinkSlip: <vehicle name>`.
+Copy the template folder to `<Zomboid folder>/mods` and turn the mod on next to CarWanna to add the pinkslips to the game, edit the files first to change or remove pinkslips. Each template requires CarWanna: rename the folder and change `name` and `id` in its `42/mod.info` before you share it, so it does not clash with other generated pinkslip mods. The Vanilla and Mod templates can be used together, their script files have different names (the game only loads one of two mods' script files at the same path). A vehicle gets the same item name whichever option made its pinkslip, so use Both on its own, not next to the other two. Each pinkslip uses the format below with `Condition = 100` and `GasTank = 100`, named `PinkSlip: <vehicle name>`. `HasKey` is `true` for vehicles that need a key (see Keys below) and `false` for the rest.
 
 Every vehicle gets its name in the language the game runs in when you generate, written to that language's folder (`EN`, `KO`, ...). Modded vehicles also get their names in every other language the active mods translate them to: CarWanna reads the `IG_UI.json` vehicle names (`IGUI_VehicleName<script name>`) of every active mod in every language, in the game's load order, so translation pack mods count too. Vanilla vehicles only get the language the game runs in, because the game's own translation files can not be read reliably from Lua (a mod's `IG_UI.json` hides the game's file at the same path). To add vanilla names in another language, generate again with the game in that language: names an earlier run wrote are kept unless the new run has a name for that vehicle and language. The name in the game's language is also the item's `DisplayName`, which languages without a name fall back to.
 
@@ -100,7 +100,7 @@ Item parameters control the spawn conditions of the vehicle:
         VehicleID = Base.Van,       /* REQUIRED: the vehicle to spawn */
         Condition = 100,            /* Optional Default: random, this value overrides the repair all of upgraded vehicles */
         GasTank = 100,              /* Optional Default: random, this is the fuel used by the vehicle */
-        HasKey = true,              /* Optional Default: false, spawn a key for the vehicle */
+        HasKey = true,              /* Optional Default: false, spawn a key for the vehicle, never for vehicles without an engine or doors */
         Upgraded = false,           /* Optional Default: false, add parts that are not normally found on the vehicle and fully repair the vehicle if condition is not set */
         OtherTank = 100,            /* Optional Default: random, stored fuel, ie trailers, mostly KI5 (FuelTank is also accepted) */
         TirePSI = 30,               /* Optional Default: random, tire pressure */
@@ -134,6 +134,11 @@ A player made pinkslip records the whole vehicle and **Claim Vehicle** puts it b
 
 Keys are not recorded: the player's key is taken and a new key is made for the new vehicle. The new vehicle gets a new vehicle id.
 
+### Keys
+A vehicle needs a key when it has an engine (to start it) or a door: every door can be locked, the hood too. Vehicles with neither, like the plain trailers, have no key: `Must have Key` does not ask for one, the tooltip shows the key as not needed, and no key is made when such a vehicle is claimed, whatever its pinkslip says. The animal trailers have a gate, so they need a key.
+
+A vehicle in the world shows its doors directly. A vehicle script, which is all the generator has, does not show its doors to Lua, so a script part counts as a door when it has the `ActorOpen` or `Lock` animation. Every vanilla door has `ActorOpen` and no other part does. A mod door made without the vanilla door templates and without those animations is missed by the generator, but not by registration or claiming.
+
 Everything CarWanna records is kept in one table on the pinkslip, `pinkslip:getModData().CarWanna`, using the same field names as the premade pinkslip parameters above (`VehicleID`, `Skin`, `EngineQuality`...) plus the recorded parts and state. Premade pinkslips have no such table: the game copies their item script parameters straight into the item's mod data. `CWTitleVehicle.getPinkSlipData(pinkslip)` returns the right table for both.
 
 ## Using CarWanna from other mods
@@ -152,9 +157,10 @@ Useful entry points:
 - `CWTitleVehicle.getPinkSlipData(pinkslip)`: the CarWanna data of a player made or premade pinkslip
 - `CWTitleVehicle.recordVehicle(data, vehicle)` and `CWTitleVehicle.buildSpawnRequest(player, pinkslip)`: vehicle to pinkslip data and back
 - `CWTitleVehicle.spawnVehicle(player, args)`: server side spawn, the `spawnVehicle` client command calls it
-- `CWTitleVehicle.Generator.generate(option)`: write the pinkslip mod of `Vanilla`, `Mod` or `Both`, `CWTitleVehicle.Generator.Scopes` holds each option's vehicles, template id, name and script file and `CWTitleVehicle.Generator.ItemParameters` the parameters every generated pinkslip gets
+- `CWTitleVehicle.Generator.generate(option)`: write the pinkslip mod of `Vanilla`, `Mod` or `Both`, `CWTitleVehicle.Generator.Scopes` holds each option's vehicles, template id, name and script file and `CWTitleVehicle.Generator.ItemParameters` the parameters every generated pinkslip gets (an entry can name a `CWTitleVehicle.Generator` function in `fn` that gets the vehicle script, as `HasKey` does with `getHasKey`)
 - `CWTitleVehicle.PartWhitelist`, `CWTitleVehicle.VehicleBlacklist`: add part ids or vehicle types
 - `CWTitleVehicle.VehicleIdKeys`: vehicle mod data keys that identify one vehicle and are not restored from a pinkslip, add your mod's
+- `CWTitleVehicle.vehicleNeedsKey(vehicle)` and `CWTitleVehicle.scriptNeedsKey(script)`: whether a vehicle has an engine or a door, `CWTitleVehicle.KeyPartIds` holds the part ids that need a key and `CWTitleVehicle.DoorAnims` the animations that mark a door in a script
 - `CWTitleVehicle.Loot.PinkSlipContainers`, `CWTitleVehicle.Loot.FormContainers`: add rooms and lists for loot
 - `CWTitleVehicle.Commands`: add commands to the `CW` client command module
 

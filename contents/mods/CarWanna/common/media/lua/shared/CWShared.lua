@@ -220,6 +220,45 @@ function CWTitleVehicle.isWreck(scriptName)
     return string.find(name, "burnt") ~= nil or string.find(name, "smashed") ~= nil
 end
 
+-- A vehicle needs a key when it has an engine or a door: every door can be locked.
+-- Other mods can add part ids that need a key here.
+CWTitleVehicle.KeyPartIds = CWTitleVehicle.KeyPartIds or { Engine = true }
+-- A vehicle script does not show its doors to Lua, but every door part has the
+-- animation of a character opening it, which windows and other parts do not.
+CWTitleVehicle.DoorAnims = CWTitleVehicle.DoorAnims or { "ActorOpen", "Lock" }
+
+function CWTitleVehicle.isDoorScriptPart(scriptPart)
+    for _, anim in ipairs(CWTitleVehicle.DoorAnims) do
+        if scriptPart:getAnimById(anim) then
+            return true
+        end
+    end
+    return false
+end
+
+-- Whether vehicles of this script need a key, for pinkslips made without a vehicle.
+function CWTitleVehicle.scriptNeedsKey(script)
+    if not script then return false end
+    for i = 0, script:getPartCount() - 1 do
+        local scriptPart = script:getPart(i)
+        if CWTitleVehicle.KeyPartIds[scriptPart:getId()] or CWTitleVehicle.isDoorScriptPart(scriptPart) then
+            return true
+        end
+    end
+    return false
+end
+
+-- Whether this vehicle needs a key. Its parts are there even when their items are not installed.
+function CWTitleVehicle.vehicleNeedsKey(vehicle)
+    for i = 0, vehicle:getPartCount() - 1 do
+        local part = vehicle:getPartByIndex(i)
+        if CWTitleVehicle.KeyPartIds[part:getId()] or part:getDoor() then
+            return true
+        end
+    end
+    return false
+end
+
 function CWTitleVehicle.hasPassengers(vehicle)
     for i = 0, vehicle:getMaxPassengers() - 1 do
         if vehicle:getCharacter(i) then
@@ -348,10 +387,13 @@ function CWTitleVehicle.inspectVehicle(player, vehicle, quiet)
 
     report.claimOwner = CWTitleVehicle.getClaimOwner(player, vehicle)
 
-    report.hasKey = player:getInventory():haveThisKeyId(vehicle:getKeyId()) ~= nil
-    if not report.hasKey and sandbox.MustHaveKey then
-        report.keyBlocks = true
-        report.notAvailable = true
+    report.needsKey = CWTitleVehicle.vehicleNeedsKey(vehicle)
+    if report.needsKey then
+        report.hasKey = player:getInventory():haveThisKeyId(vehicle:getKeyId()) ~= nil
+        if not report.hasKey and sandbox.MustHaveKey then
+            report.keyBlocks = true
+            report.notAvailable = true
+        end
     end
 
     report.hotwired = vehicle:isHotwired()

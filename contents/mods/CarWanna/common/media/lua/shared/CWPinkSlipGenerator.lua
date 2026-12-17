@@ -58,8 +58,16 @@ CWTitleVehicle.Generator.NAME_PREFIX = "PinkSlip: "
 -- Only items in this module are added to the loot tables.
 CWTitleVehicle.Generator.MODULE = "PinkSlip"
 
+-- HasKey of a pinkslip: a key comes with vehicles that have an engine or a door.
+function CWTitleVehicle.Generator.getHasKey(script)
+    return CWTitleVehicle.scriptNeedsKey(script) and "true" or "false"
+end
+
 -- Parameters every generated pinkslip gets, after DisplayName and VehicleID.
 -- DisplayName is only used where ItemName.json has no name for the item.
+-- An entry can name a CWTitleVehicle.Generator function in fn instead of a value: it is
+-- looked up for each pinkslip and called with the vehicle script, so replacing it later works.
+-- A value can also be a function, called the same way.
 -- Other mods can change or add entries before generating.
 CWTitleVehicle.Generator.ItemParameters = CWTitleVehicle.Generator.ItemParameters or {
     { "DisplayCategory", "CarWanna" },
@@ -70,7 +78,7 @@ CWTitleVehicle.Generator.ItemParameters = CWTitleVehicle.Generator.ItemParameter
     { "Tooltip", "Tooltip_ClaimOutSide" },
     { "Condition", "100" },
     { "GasTank", "100" },
-    { "HasKey", "true" },
+    { "HasKey", fn = "getHasKey" },
     { "Tags", "carwanna:pinkslip" },
 }
 
@@ -174,7 +182,13 @@ function CWTitleVehicle.Generator.buildItem(script, itemName)
         CWTitleVehicle.Generator.scriptLine("VehicleID", script:getFullName()),
     }
     for _, parameter in ipairs(CWTitleVehicle.Generator.ItemParameters) do
-        table.insert(lines, CWTitleVehicle.Generator.scriptLine(parameter[1], parameter[2]))
+        local value = parameter[2]
+        if parameter.fn then
+            value = CWTitleVehicle.Generator[parameter.fn](script)
+        elseif type(value) == "function" then
+            value = value(script)
+        end
+        table.insert(lines, CWTitleVehicle.Generator.scriptLine(parameter[1], value))
     end
     table.insert(lines, "    }")
     return table.concat(lines, "\n")

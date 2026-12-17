@@ -28,7 +28,7 @@
     "Sandbox_CarWanna_NeedForm_tooltip": "Requires a TC 96-182: Vehicle Registration form to turn a vehicle into a pinkslip.",
     "Sandbox_CarWanna_FormLoot_tooltip": "Add TC 96-182 registration form to loot tables.",
     "Sandbox_CarWanna_FormChance_tooltip": "Chance that this form will be found in the game world.",
-    "Sandbox_CarWanna_MustHaveKey_tooltip": "Requires a player to have the vehicle key in order convert it into a pinkslip.",
+    "Sandbox_CarWanna_MustHaveKey_tooltip": "Requires a player to have the vehicle key in order convert it into a pinkslip. Vehicles without an engine or doors have no key.",
     "Sandbox_CarWanna_AllowHotwire_tooltip": "Allows players to convert hotwired vehicles into pinkslips. <LINE> NOTE: These vehicles will hotwired when claimed.",
     "Sandbox_CarWanna_MustHaveAllParts_tooltip": "Vehicle can not be missing any parts, this might prevent some modded vehicles from being converted. \\n Whitelisted parts are excluded.",
     "Sandbox_CarWanna_PartWhiteList_tooltip": "These parts do not have to be repaired or installed. \\n Example: GasTank;Heater;GloveBox",

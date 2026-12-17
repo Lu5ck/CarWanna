@@ -34,7 +34,9 @@ CW_fueltankPartNames = CW_fueltankPartNames or {"1000FuelTank","500FuelTank"}
 CWTitleVehicle.FuelTankPartNames = CW_fueltankPartNames
 
 -- Give the vehicle key to the player (B42: the server owns the inventory).
+-- No key for a vehicle without an engine or doors, even when the pinkslip asks for one.
 function CWTitleVehicle.giveKey(player, car, sq)
+    if not CWTitleVehicle.vehicleNeedsKey(car) then return end
     local newCarKey = car:createVehicleKey()
     if not newCarKey then return end
 

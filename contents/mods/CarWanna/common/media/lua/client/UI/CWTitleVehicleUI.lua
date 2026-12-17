@@ -64,7 +64,9 @@ function CWTitleVehicle.UI.buildTooltipText(vehicle, report)
     end
 
     text = text .. " <LINE> <LINE> <RGB:1,1,1> " .. getText("Tooltip_CW_Key")
-    if report.hasKey then
+    if not report.needsKey then
+        text = text .. " <LINE> <RGB:0,1,0> " .. getText("Tooltip_CW_KeyNone")
+    elseif report.hasKey then
         text = text .. " <LINE> <RGB:0,1,0> " .. getText("Tooltip_CW_KeyYes")
     else
         local keyColor = report.keyBlocks and "<RGB:1,0,0> " or "<RGB:1,1,0> "

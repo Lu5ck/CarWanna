@@ -1376,7 +1376,7 @@ module PinkSlip {
         Tooltip = Tooltip_ClaimOutSide,
         Condition = 100,
         GasTank = 100,
-        HasKey = true,
+        HasKey = false,
         Tags = carwanna:pinkslip,
     }
 
@@ -1392,7 +1392,7 @@ module PinkSlip {
         Tooltip = Tooltip_ClaimOutSide,
         Condition = 100,
         GasTank = 100,
-        HasKey = true,
+        HasKey = false,
         Tags = carwanna:pinkslip,
     }
 
@@ -1408,7 +1408,7 @@ module PinkSlip {
         Tooltip = Tooltip_ClaimOutSide,
         Condition = 100,
         GasTank = 100,
-        HasKey = true,
+        HasKey = false,
         Tags = carwanna:pinkslip,
     }
 

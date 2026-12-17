@@ -86,10 +86,13 @@ function CWCreateVehicleTitle:complete()
     pinkSlip:setName("PinkSlip: " .. pinkSlipData["VehicleName"] .. " (used)")
     pinkSlip:setCustomName(true)
 
-    local key = inventory:haveThisKeyId(vehicle:getKeyId())
-    if key then
-        pinkSlipData["HasKey"] = true
-        CWTitleVehicle.removeItem(key)
+    -- A vehicle without an engine or doors has no key: none is taken or made.
+    if CWTitleVehicle.vehicleNeedsKey(vehicle) then
+        local key = inventory:haveThisKeyId(vehicle:getKeyId())
+        if key then
+            pinkSlipData["HasKey"] = true
+            CWTitleVehicle.removeItem(key)
+        end
     end
 
     --Get rid of the form if required.
